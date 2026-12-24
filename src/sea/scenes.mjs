@@ -697,13 +697,13 @@ export function seaMap() {
 }
 
 export function nsInset() {
-  // schematic of the three-school loop: KL → Epsom → Adcote Matrix → (Seremban lunch) → KTJ → KL (not to scale)
+  // schematic of the three-school loop: KL → Epsom → (Seremban lunch) → KTJ → Adcote Matrix → KL (not to scale)
   const W = 900, H = 350;
-  const N = { kl: [90, 150], epsom: [310, 80], adcote: [560, 170], ktj: [810, 80] };
+  const N = { kl: [90, 150], epsom: [310, 80], ktj: [560, 170], adcote: [810, 80] };
   const E = [
-    ['kl', 'epsom', '约 40 分钟(学校官网)'],
-    ['epsom', 'adcote', '约 25–30 分钟(估)'],
-    ['adcote', 'ktj', '午饭在芙蓉 · 共约 50 分钟(估)'],
+    ['kl', 'epsom', '约 45–60 分钟(含早高峰)'],
+    ['epsom', 'ktj', '午饭 + 约 30–40 分钟(估)'],
+    ['ktj', 'adcote', '约 35–40 分钟(衔接偏紧)'],
   ];
   const lines = E.map(([a, b, t]) => {
     const [x1, y1] = N[a], [x2, y2] = N[b];
@@ -714,13 +714,13 @@ export function nsInset() {
     const off = 16;
     return `<path d="M${x1} ${y1}L${x2} ${y2}" class="ns-e${known ? '' : ' est'}"/><text x="${n1((x1 + x2) / 2 + nx * off)}" y="${n1((y1 + y2) / 2 + ny * off + 4)}" text-anchor="middle" class="ns-t${known ? '' : ' est'}">${t}</text>`;
   });
-  // return leg KTJ → KL, drawn as a curve along the bottom
-  lines.push(`<path d="M${N.ktj[0]} ${N.ktj[1]}Q450 450 ${N.kl[0]} ${N.kl[1]}" class="ns-e est" fill="none"/><text x="450" y="304" text-anchor="middle" class="ns-t est">回吉隆坡 · 约 1–1.5 小时(估,晚高峰)</text>`);
-  const lab = { kl: ['吉隆坡市区', '07:45 出发 · 约 18:00 回'], epsom: ['① 爱普森学院', '09:00–10:30 · 恩斯德克'], adcote: ['② 阿德科特马特里克斯学校', '11:00–12:30 · 斯里仙达央'], ktj: ['③ 端姑嘉化学院', '15:00–16:30 · 文丁'] };
-  const top = new Set(['epsom', 'ktj']);
+  // return leg Adcote Matrix → KL, drawn as a curve along the bottom
+  lines.push(`<path d="M${N.adcote[0]} ${N.adcote[1]}Q450 450 ${N.kl[0]} ${N.kl[1]}" class="ns-e est" fill="none"/><text x="450" y="304" text-anchor="middle" class="ns-t est">回吉隆坡 · 约 1–1.5 小时(估,晚高峰)</text>`);
+  const lab = { kl: ['吉隆坡市区', '09:15 出发 · 约 18:15 回'], epsom: ['① 爱普森学院', '10:30–12:00 · 恩斯德克'], ktj: ['② 端姑嘉化学院', '14:00–15:00 · 文丁'], adcote: ['③ 阿德科特马特里克斯学校', '15:30–16:30 · 斯里仙达央'] };
+  const top = new Set(['epsom', 'adcote']);
   const nodes = Object.keys(N).map((k) => {
     const isSch = k !== 'kl';
     return `<g transform="translate(${N[k][0]} ${N[k][1]})"><circle r="${isSch ? 13 : 9}" class="ns-n${isSch ? ' sch' : ''}"/><text y="${top.has(k) ? -36 : 38}" text-anchor="middle" class="ns-l">${lab[k][0]}</text><text y="${top.has(k) ? -19 : 56}" text-anchor="middle" class="ns-s">${lab[k][1]}</text></g>`;
   });
-  return `<svg class="art ns-art" viewBox="0 0 ${W} ${H}" role="img" aria-label="森美兰三所学校的一天路线:吉隆坡、爱普森学院、阿德科特马特里克斯学校、端姑嘉化学院,再回吉隆坡"><rect class="ns-bg" width="${W}" height="${H}" rx="6"/>${lines.join('')}${nodes.join('')}<text x="26" y="${H - 14}" class="mp-note">示意图:标「学校官网」的车程来自学校官网,其余为估算,以导航为准;KTJ 与其他两校之间的车程未查到官方数据</text></svg>`;
+  return `<svg class="art ns-art" viewBox="0 0 ${W} ${H}" role="img" aria-label="森美兰三所学校的一天路线:吉隆坡、爱普森学院、端姑嘉化学院、阿德科特马特里克斯学校,再回吉隆坡"><rect class="ns-bg" width="${W}" height="${H}" rx="6"/>${lines.join('')}${nodes.join('')}<text x="26" y="${H - 14}" class="mp-note">示意图:按 2026 年 12 月已确认预约顺序绘制;车程为估算,以导航为准(KTJ 至 Adcote 衔接偏紧)</text></svg>`;
 }

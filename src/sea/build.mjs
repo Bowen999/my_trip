@@ -59,7 +59,7 @@ const fwHtml = (h) => {
 const linkify = (h) => h.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>|<a [\s\S]*?<\/a>|<[^>]*>)/).map((p, i) => (i % 2 ? p : p
   .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => (m === 'admissions@epsomschool.com' ? m : `<a href="mailto:${m}">${m}</a>`)) // that address is the outdated one: no link
   .replace(/\+60 ?\d{1,2} ?\d{3,4} ?\d{3,4}/g, (m) => { const n = m.replace(/\s/g, ''); return n === '+60162267831' ? `<a href="https://wa.me/60162267831" target="_blank" rel="noopener noreferrer">${m}</a>` : `<a href="tel:${n}">${m}</a>`; })
-  .replace(/(?<![\w@./-])(matrixschools\.edu\.my\/[\w/-]*|ktj\.edu\.my)(?![\w@-])/g, (m) => `<a href="https://${m}" target="_blank" rel="noopener noreferrer">${m}</a>`))).join('');
+  .replace(/(?<![\w@./-])(matrixschools\.edu\.my\/[\w/-]*|ktj\.edu\.my|imigresen-online\.imi\.gov\.my\/mdac\/main|eservices\.ica\.gov\.sg\/sgarrivalcard\/?|evisa\.imigrasi\.go\.id|allindonesia\.imigrasi\.go\.id|lovebali\.baliprov\.go\.id)(?![\w@-])/g, (m) => `<a href="https://${m}" target="_blank" rel="noopener noreferrer">${m}</a>`))).join('');
 const fwJs = (j) => j.replace(/'([^'\\\n]*[一-鿿][^'\\\n]*)'/g, (m, a) => `'${fwText(a)}'`);
 const js = fwJs(fs.readFileSync(path.join(root, 'app.js'), 'utf8')) + '\n' + fwJs(fs.readFileSync(path.join(here, 'app-sea.js'), 'utf8'));
 
@@ -445,16 +445,16 @@ function chSchools() {
     })
   ).join('');
   const steps = `<ol class="steps say">
-    <li><b class="lbl">先发邮件</b>下面有英文模板。每所学校发一封,写明日期、人数、孩子年级和想问的事。</li>
-    <li><b class="lbl">等回复</b>学校通常工作日回复。1–2 周没回,再发一封,或用官网的在线表单。</li>
-    <li><b class="lbl">定顺序</b>三所都放在第 4 天(1/27 周三)一天:Epsom 09:00 → Adcote Matrix 11:00 → Seremban 午饭 13:00 → KTJ 15:00,每所约 90 分钟。要请三所都给出这一天的具体时段;约不到就先舍掉排在最后的 KTJ,其余两所照常去,再按最终顺序订包车。</li>
-    <li><b class="lbl">出发前一周</b>再确认一次时间和地点,让孩子把想问的问题写在小本子上。</li></ol>`;
+    <li><b class="lbl">已预约确认</b>三所学校均已约在 1/27(周三):① 爱普森学院 10:30–12:00(联系人 Cecilia Yeoh,sinxi.yeoh@epsomcollege.edu.my)、② 端姑嘉化学院 14:00–15:00(registrar@ktj.edu.my)、③ 阿德科特马特里克斯学校 15:30–16:30(Melissa Loo,melissa.l@matrixschools.edu.my,中文导览 Ms Jeeveta)。</li>
+    <li><b class="lbl">再核两个时间点</b>发邮件向爱普森再确认是 10:30 还是 11:30(12/8 日历邀请邮件标题带旧 GMT-7 标注,并顺便核对申请年级为 2028 年 9 月 Year 10);另 KTJ 到 Adcote 车程约 35–40 分钟,建议提前联系两校微调(KTJ 约 14:40 结束或 Adcote 顺延至 15:45–16:00)。</li>
+    <li><b class="lbl">补报车牌与行前阅读</b>包车确定后第一时间把车牌号发至 registrar@ktj.edu.my(KTJ 预约表暂填待定),入校前阅读 KTJ 访客保护行为准则;并确认是已登记的 4 人还是全员 7 人前往。</li>
+    <li><b class="lbl">出发前一周</b>带齐所有入校访客的<b>护照原件</b>、孩子近两年英文成绩单、特长材料、预约确认邮件和打印的问题清单。</li></ol>`;
   return `<section class="block wrap ch-school" id="schools" aria-labelledby="schools-h">
-  ${chead('schools', '03', '第三部分 · 森美兰探校', '森美兰探校', GUIDE ? '三所学校都在森美兰州,排在 1 月 27 日(周三)一天走完:每所约 90 分钟,校园参观 + 招生咨询。真正要花功夫的是预约,所以这一章先教你怎么约、怎么问。' : '三所学校都在森美兰州,排在 1 月 27 日(周三)一天走完:每所约 90 分钟,校园参观 + 招生咨询。下面是三所学校的位置和简介,以及当天要带的东西。')}
+  ${chead('schools', '03', '第三部分 · 森美兰探校', '森美兰探校', GUIDE ? '三所学校都在森美兰州,已预约在 1 月 27 日(周三)一天走完:① 10:30–12:00 爱普森学院 → ② 14:00–15:00 端姑嘉化学院 → ③ 15:30–16:30 阿德科特马特里克斯学校。下面汇总已确认信息、待办微调、提问清单与带件要求。' : '三所学校都在森美兰州,已预约在 1 月 27 日(周三)一天走完:① 10:30–12:00 爱普森学院 → ② 14:00–15:00 端姑嘉化学院 → ③ 15:30–16:30 阿德科特马特里克斯学校。下面是三所学校的位置和简介,以及当天要带的东西。')}
   <div class="rv"><h3 class="sub-h" style="margin-top:0">位置与车程 <small>地图</small></h3><div class="mapbox ns" id="nsbox">${nsInset()}</div><p class="map-hint">示意图可左右滑动。</p></div>
   <h3 class="sub-h">三所学校 <small>学校</small></h3>
   ${cards}
-  ${GUIDE ? sec({ id: 'sc-how', no: '3.1', title: '怎么预约', sub: '四步走', body: steps + mail('mail-school', '邮件模板(英文)', C.MAIL_SCHOOL), open: true }) : ''}
+  ${GUIDE ? sec({ id: 'sc-how', no: '3.1', title: '预约状态与出发前确认', sub: '三校均已约好', body: steps + mail('mail-school', '补充确认邮件模板(英文)', C.MAIL_SCHOOL), open: true }) : ''}
   ${GUIDE ? sec({ id: 'sc-ask', no: '3.2', title: '探校提问清单', sub: '可勾选,会记住', body: checklist('school', C.SCHOOL_CHECK, '已问到') }) : ''}
   ${sec({ id: 'sc-docs', no: GUIDE ? '3.3' : '3.1', title: '要带的东西', sub: '', body: `<ul class="pts say">${C.SCHOOL_DOCS.filter((x) => GUIDE || !ONSITE_ONLY.test(x)).map((x) => `<li>${x}</li>`).join('')}</ul>`, open: !GUIDE })}
 </section>`;
