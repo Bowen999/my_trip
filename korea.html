@@ -312,7 +312,7 @@
       background: var(--map-bg);
     }
     #map .leaflet-tile-pane {
-      filter: sepia(0.08) saturate(0.92) brightness(1.02);
+      filter: sepia(0.06) saturate(0.92) contrast(0.98) brightness(1.01);
     }
 
     /* Mobile Floating Chip Strip (<1024px) */
@@ -1381,7 +1381,15 @@
         }).setView([37.50, 126.78], 11);
         updateMinZoom();
 
-        var osmPrimary = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        var googlePrimary = L.tileLayer('https://{s}.google.com/vt/lyrs=m&hl=zh-CN&scale=2&x={x}&y={y}&z={z}', {
+          subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+          tileSize: 256,
+          detectRetina: false,
+          minZoom: 7,
+          maxZoom: 19,
+          attribution: '&copy; Google Maps'
+        });
+        var osmFallback = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 19
         });
@@ -1390,15 +1398,38 @@
           subdomains: 'abc',
           maxZoom: 19
         });
-        var fellBack = false;
-        osmPrimary.on('tileerror', function () {
-          if (!fellBack) {
-            fellBack = true;
-            map.removeLayer(osmPrimary);
+        var primaryLoaded = 0;
+        var primaryErrors = 0;
+        var fallbackTier = 0;
+        var osmLoaded = 0;
+        var osmErrors = 0;
+
+        googlePrimary.on('tileload', function () {
+          primaryLoaded += 1;
+        });
+        googlePrimary.on('tileerror', function () {
+          primaryErrors += 1;
+          if (fallbackTier === 0 && primaryLoaded === 0 && primaryErrors >= 3) {
+            fallbackTier = 1;
+            map.removeLayer(googlePrimary);
+            osmFallback.addTo(map);
+            showToast('已切换至备用地图（当前网络无法访问中文底图）');
+          }
+        });
+
+        osmFallback.on('tileload', function () {
+          osmLoaded += 1;
+        });
+        osmFallback.on('tileerror', function () {
+          osmErrors += 1;
+          if (fallbackTier === 1 && osmLoaded === 0 && osmErrors >= 3) {
+            fallbackTier = 2;
+            map.removeLayer(osmFallback);
             hotFallback.addTo(map);
           }
         });
-        osmPrimary.addTo(map);
+
+        googlePrimary.addTo(map);
 
         PLACES.forEach(function (place) {
           var icon = L.divIcon({
