@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>首尔 3 日 · 路线地图（12/26 – 12/28）</title>
+  <title>首尔 · 地点地图</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <style>
     :root {
@@ -20,9 +20,9 @@
       --peach-ink: #3d2f26;
       --border: rgba(43, 44, 44, 0.11);
       --border-strong: rgba(43, 44, 44, 0.22);
-      --day1: #e46465;
-      --day2: #5b8ec9;
-      --day3: #6e9f52;
+      --cat-airport: #e46465;
+      --cat-hotel: #6e9f52;
+      --cat-gangnam: #5b8ec9;
       --shadow: 0 4px 18px rgba(43, 44, 44, 0.09);
       --shadow-lg: 0 12px 32px rgba(43, 44, 44, 0.16);
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Hiragino Sans GB", "Noto Sans SC", "Inter", system-ui, sans-serif;
@@ -55,10 +55,10 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
-    /* Top Header (80px desktop) */
+    /* Top Header */
     .app-header {
       flex: 0 0 auto;
-      min-height: 76px;
+      min-height: 74px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       padding: 12px 22px;
@@ -95,7 +95,7 @@
     .brand-titles { min-width: 0; }
     .brand-titles h1 {
       margin: 0;
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
@@ -159,7 +159,7 @@
       color: var(--muted);
       font-size: 0.81rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -175,7 +175,7 @@
       box-shadow: 0 1px 3px rgba(43, 44, 44, 0.1);
     }
 
-    .day-dot {
+    .cat-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -211,55 +211,51 @@
       padding: 14px 14px 28px;
     }
 
-    .day-group { margin-bottom: 18px; }
-    .day-group:last-child { margin-bottom: 0; }
-    .day-group.hidden { display: none; }
-
-    .day-group-hdr {
+    .sidebar-hdr {
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
       letter-spacing: 0.02em;
-      padding: 4px 6px 8px;
+      padding: 2px 6px 10px;
     }
 
-    .stop-list {
+    .place-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .stop-item {
+    .place-item {
       width: 100%;
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
       gap: 10px;
       transition: background 0.14s, border-color 0.14s, transform 0.12s;
     }
-    .stop-item:hover { background: var(--hover); }
-    .stop-item.active {
+    .place-item:hover { background: var(--hover); }
+    .place-item.active {
       background: var(--active);
       border-color: var(--border-strong);
       box-shadow: inset 3px 0 0 var(--ink);
     }
 
-    .stop-badge {
+    .place-badge {
       flex: 0 0 auto;
       width: 28px;
       height: 28px;
       border-radius: 50%;
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -267,35 +263,27 @@
       margin-top: 1px;
     }
 
-    .stop-meta { min-width: 0; flex: 1; }
-    .stop-name {
+    .place-meta { min-width: 0; flex: 1; }
+    .place-name {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.32;
     }
-    .stop-time {
+    .place-sub {
       font-size: 0.77rem;
       color: var(--muted);
       margin-top: 2px;
     }
-    .stop-alert {
+    .place-alert {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--peach-ink);
       background: var(--gold);
       padding: 1px 7px;
       border-radius: 5px;
-    }
-
-    .transit-hint {
-      font-size: 0.74rem;
-      color: var(--muted);
-      padding: 2px 0 2px 22px;
-      border-left: 1.5px dashed var(--border-strong);
-      margin: 2px 0 2px 23px;
     }
 
     /* Map Stage */
@@ -423,11 +411,11 @@
       border: 1px solid rgba(61, 47, 38, 0.16);
       border-radius: 999px;
       padding: 6px 14px;
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       box-shadow: var(--shadow);
       max-width: calc(100% - 80px);
       flex-wrap: wrap;
@@ -443,7 +431,7 @@
       border-radius: 50%;
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -482,56 +470,30 @@
     }
     .board-view.hidden { display: none; }
 
-    .board-grid {
+    .board-wrap {
       max-width: 1120px;
       margin: 0 auto;
+    }
+
+    .board-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      align-items: stretch;
     }
-
-    .board-col {
-      background: rgba(251, 248, 242, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .board-col.hidden { display: none; }
-
-    .board-col-hdr {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .board-col-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-    .board-col-date {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .board-cards { display: flex; flex-direction: column; gap: 10px; }
 
     .b-card {
-      position: relative;
       width: 100%;
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 14px;
-      box-shadow: 0 2px 6px rgba(43, 44, 44, 0.05);
+      border-radius: 15px;
+      padding: 15px 16px;
+      box-shadow: 0 2px 8px rgba(43, 44, 44, 0.05);
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
     }
     .b-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-strong); }
@@ -541,46 +503,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
     }
     .b-pin-dot {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-family: var(--mono);
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #ffffff;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
-    .b-time { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
-    .b-title { font-weight: 700; font-size: 0.96rem; color: var(--ink); margin: 2px 0; }
-    .b-ko { font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
+    .b-area { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .b-title { font-weight: 700; font-size: 1rem; color: var(--ink); line-height: 1.32; }
+    .b-ko { font-size: 0.78rem; color: var(--muted); margin-top: -3px; }
     .b-tip {
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       color: var(--peach-ink);
       background: var(--bg);
       border: 1px dashed var(--border-strong);
-      border-radius: 8px;
-      padding: 6px 9px;
-      line-height: 1.45;
+      border-radius: 9px;
+      padding: 8px 10px;
+      line-height: 1.48;
     }
-
-    .b-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+    .b-addr-preview {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
       font-size: 0.76rem;
-      font-weight: 600;
       color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 10px;
-      margin: -2px auto;
-      width: fit-content;
+      line-height: 1.45;
+      word-break: break-word;
     }
 
     /* Detail Drawer (Desktop 420px Right / Mobile 76% Bottom Sheet) */
@@ -630,7 +584,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .drawer-day-pill {
+    .drawer-cat-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -665,12 +619,12 @@
     }
 
     .d-title { margin: 0 0 3px; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
-    .d-ko { margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); }
-    .d-area-time {
+    .d-ko { margin: 0 0 8px; font-size: 0.84rem; color: var(--muted); }
+    .d-area-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--muted);
       background: var(--track);
@@ -871,7 +825,7 @@
       .sidebar { display: none; }
       .chip-strip { display: flex; }
       .quick-zoom { top: 58px; right: 10px; }
-      .board-grid { grid-template-columns: 1fr; max-width: 600px; }
+      .board-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 
       .drawer {
         top: auto;
@@ -900,7 +854,7 @@
       }
       .brand-col { justify-content: space-between; gap: 8px; }
       .brand-titles h1 { font-size: 1.06rem; }
-      .brand-sub { font-size: 0.75rem; }
+      .brand-sub { font-size: 0.76rem; }
       .back-pill { padding: 5px 10px; font-size: 0.78rem; min-height: 32px; }
 
       .controls-col {
@@ -920,6 +874,7 @@
       .map-legend { left: 10px; bottom: max(14px, env(safe-area-inset-bottom)); padding: 5px 11px; font-size: 0.72rem; gap: 8px; }
       .zoom-bar { right: 10px; bottom: max(14px, env(safe-area-inset-bottom)); }
       .board-view { padding: 14px 12px max(36px, env(safe-area-inset-bottom)); }
+      .board-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -930,22 +885,22 @@
     <div class="brand-col">
       <a class="back-pill" href="/my-trip/timeline">← 总日程</a>
       <div class="brand-titles">
-        <h1>首尔 3 日 · 路线地图</h1>
-        <p class="brand-sub">12/26 – 12/28 · 仁川 · 龙山 · 江南</p>
+        <h1>首尔 · 地点地图</h1>
+        <p class="brand-sub">仁川机场 · 龙山 · 江南</p>
       </div>
     </div>
 
     <div class="controls-col">
       <div class="seg-dark" role="tablist" aria-label="视图切换">
         <button type="button" id="btn-view-map" class="active" data-view="map" role="tab" aria-selected="true">🗺️ 地图</button>
-        <button type="button" id="btn-view-board" data-view="board" role="tab" aria-selected="false">📋 路线卡片</button>
+        <button type="button" id="btn-view-board" data-view="board" role="tab" aria-selected="false">📋 地点卡片</button>
       </div>
 
-      <div class="seg-light" role="group" aria-label="按日期筛选">
-        <button type="button" class="active" data-day="all">全部</button>
-        <button type="button" data-day="1"><span class="day-dot" style="background:var(--day1);"></span>12/26</button>
-        <button type="button" data-day="2"><span class="day-dot" style="background:var(--day2);"></span>12/27</button>
-        <button type="button" data-day="3"><span class="day-dot" style="background:var(--day3);"></span>12/28</button>
+      <div class="seg-light" role="group" aria-label="按类别筛选">
+        <button type="button" class="active" data-cat="all">全部</button>
+        <button type="button" data-cat="airport"><span class="cat-dot" style="background:var(--cat-airport);"></span>机场</button>
+        <button type="button" data-cat="hotel"><span class="cat-dot" style="background:var(--cat-hotel);"></span>酒店</button>
+        <button type="button" data-cat="gangnam"><span class="cat-dot" style="background:var(--cat-gangnam);"></span>江南</button>
       </div>
     </div>
   </header>
@@ -955,22 +910,22 @@
 
     <!-- Map View (#/map) -->
     <div class="map-view" id="view-map">
-      <aside class="sidebar" id="sidebar" aria-label="首尔路线列表"></aside>
+      <aside class="sidebar" id="sidebar" aria-label="首尔地点列表"></aside>
 
       <div class="map-stage">
-        <div class="chip-strip" id="chip-strip" aria-label="快速选站"></div>
+        <div class="chip-strip" id="chip-strip" aria-label="快速选点"></div>
 
         <div class="quick-zoom" role="group" aria-label="快捷视野">
           <button type="button" class="qz-btn" id="qz-city">🏙️ 首尔市区</button>
-          <button type="button" class="qz-btn active" id="qz-all">✈️ 含仁川机场</button>
+          <button type="button" class="qz-btn active" id="qz-all">✈️ 全部位置</button>
         </div>
 
-        <div id="map" role="application" aria-label="首尔互动地图"></div>
+        <div id="map" role="application" aria-label="首尔地点互动地图"></div>
 
         <div class="map-legend">
-          <span class="leg-dot-wrap"><span class="day-dot" style="background:var(--day1);"></span>12/26 抵达</span>
-          <span class="leg-dot-wrap"><span class="day-dot" style="background:var(--day2);"></span>12/27 江南</span>
-          <span class="leg-dot-wrap"><span class="day-dot" style="background:var(--day3);"></span>12/28 离境</span>
+          <span class="leg-dot-wrap"><span class="cat-dot" style="background:var(--cat-airport);"></span>机场</span>
+          <span class="leg-dot-wrap"><span class="cat-dot" style="background:var(--cat-hotel);"></span>酒店</span>
+          <span class="leg-dot-wrap"><span class="cat-dot" style="background:var(--cat-gangnam);"></span>江南</span>
         </div>
 
         <div class="zoom-bar" aria-label="地图缩放">
@@ -982,22 +937,24 @@
 
     <!-- Card Board View (#/board) -->
     <main class="board-view hidden" id="view-board">
-      <div class="board-grid" id="board-grid"></div>
+      <div class="board-wrap">
+        <div class="board-grid" id="board-grid"></div>
+      </div>
     </main>
   </div>
 
   <!-- Detail Drawer / Mobile Bottom Sheet -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="站点详情">
+  <aside class="drawer" id="drawer" aria-label="地点详情">
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-top">
-      <span class="drawer-day-pill" id="d-pill"></span>
+      <span class="drawer-cat-pill" id="d-pill"></span>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭">×</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
     <div class="drawer-foot">
-      <button type="button" class="step-btn" id="step-prev">← 上一站</button>
-      <button type="button" class="step-btn" id="step-next">下一站 →</button>
+      <button type="button" class="step-btn" id="step-prev">← 上一个</button>
+      <button type="button" class="step-btn" id="step-next">下一个 →</button>
     </div>
   </aside>
 
@@ -1006,201 +963,165 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     (function () {
-      var DAY_META = {
-        1: { label: '12/26（周六）抵达休整', short: '12/26 抵达', color: '#e46465' },
-        2: { label: '12/27（周日）江南皮肤科 + 免税', short: '12/27 江南', color: '#5b8ec9' },
-        3: { label: '12/28（周一）离境飞天津', short: '12/28 离境', color: '#6e9f52' }
+      var CAT_META = {
+        airport: { label: '机场', color: '#e46465' },
+        hotel:   { label: '酒店', color: '#6e9f52' },
+        gangnam: { label: '江南', color: '#5b8ec9' }
       };
 
-      var STOPS = [
+      var PLACES = [
         {
-          id: 'icn-arrive',
-          day: 1,
-          code: '1·1',
-          name: '仁川国际机场 T1（抵达）',
-          shortName: '仁川机场 T1',
+          id: 'icn-t1',
+          num: '1',
+          cat: 'airport',
+          name: '仁川国际机场 T1',
+          shortName: '仁川T1',
           en: 'Incheon International Airport Terminal 1',
           ko: '인천국제공항 제1여객터미널',
-          area: '仁川机场',
-          time: '12/26（周六）05:30 KST',
+          area: '仁川 · 机场',
           lat: 37.44957,
           lng: 126.45212,
           pinLat: 37.44957,
           pinLng: 126.45212,
-          alertChip: '05:30 落地',
-          highlight: 'TW532 05:30 落地 · 机上用笔填纸质入境卡 · ⚠️ 6030 机场巴士已长期停运（改 AREX 或 6001 5B 站台）',
+          alertChip: '抵达 TW532 · 离境 GS7994',
+          highlight: '往返均在 T1 航站楼 · ⚠️ 6030 机场巴士已长期停运（改 AREX 或 6001 巴士 5B 站台）· 离境预留 4F 免税提货时间',
           addrEn: 'Terminal 1, 272 Gonghang-ro, Jung-gu, Incheon 22382, South Korea',
           addrZh: '韩国仁川广域市中区空港路 272 号（云西洞）第 1 航站楼',
           addrKo: '인천광역시 중구 공항로 272 (운서동) 제1여객터미널 (22382)',
           naverQuery: '인천국제공항 제1여객터미널',
-          transitFromPrev: null,
-          transitShort: null,
+          transit: '往返首尔市区推荐乘 AREX 机场快线至孔德站/首尔站换短途打车（~55–70 分钟，准点不堵）；直打出租车至龙山约 50–65 分钟（~₩55,000–70,000 + 过路费 ~₩6k）；或 T1 5B 站台乘 6001 机场巴士至新龙山站（₩17,000）。',
           tips: [
-            'Trinity Airways（原德威）TW532，PNR WJG2NY；过边检后沿“交通中心 / 机场铁路”指示牌步行即达达拉休。',
-            '韩国请用 Naver Map / KakaoMap（Google Maps 步行与驾车导航不可用）。',
-            'iPhone Apple Pay 交通卡（Mobile T-money）仅支持 Mastercard / Amex / 银联充值（不支持 Visa）。'
+            '抵达航班：Trinity Airways（原德威）TW532（PNR WJG2NY），机上自备笔填纸质入境卡；过边检后沿“交通中心 / 机场铁路”步行 5–7 分钟即达达拉休胶囊酒店。',
+            '离境航班：天津航空 GS7994 飞天津 T1（PNR PEN5XY），手提严限约 7 kg；随身充电宝须装独立透明自封袋。',
+            '免税提货：离境本人持护照原件 + 登机牌 + 提货券，提前 1–1.5 小时至 T1 4F 综合免税提货处领取（东区 Gate 11 / 西区 Gate 43–45；若在 101–132 卫星楼登机口则去卫星楼 4F Gate 119 旁）。',
+            '韩国导航请用 Naver Map / KakaoMap；iPhone Apple Pay 交通卡（Mobile T-money）仅支持 Mastercard / Amex / 银联充值。'
           ],
-          pdfUrl: '/my-trip/pdfs/ws321-tw532-yeg-icn.pdf',
-          pdfLabel: '📄 TW532 机票 PDF'
+          pdfLinks: [
+            { url: '/my-trip/pdfs/ws321-tw532-yeg-icn.pdf', label: '📄 TW532 抵达机票 PDF' },
+            { url: '/my-trip/pdfs/gs7994-icn-tsn.pdf', label: '📄 GS7994 离境机票 PDF' }
+          ],
+          pdfMissingLabel: null
         },
         {
           id: 'darakhyu',
-          day: 1,
-          code: '1·2',
-          name: '达拉休胶囊酒店 T1',
-          shortName: '达拉休胶囊房',
+          num: '2',
+          cat: 'hotel',
+          name: '仁川机场 T1 达拉休胶囊酒店',
+          shortName: '达拉休',
           en: 'Darakhyu Incheon Airport Terminal 1 (East / West)',
           ko: '다락휴 인천공항 제1여객터미널',
-          area: 'T1 交通中心 1F 陆侧',
-          time: '12/26（周六）08:00 – 13:00 KST',
+          area: '仁川 T1 · 酒店',
           lat: 37.44727,
           lng: 126.45271,
           pinLat: 37.44650,
           pinLng: 126.45180,
-          alertChip: '限1人 · 先过边检',
-          highlight: '位于 T1 交通中心 1F 陆侧公共区（须先过韩国边检再入住）· 限 1 人 · 抵达先核对东/西区前台',
+          alertChip: '陆侧 1F · 限 1 人',
+          highlight: '位于 T1 交通中心 1F 陆侧公共区（须先过韩国边检再入住）· 限 1 人 · 抵达核对东/西区前台',
           addrEn: '1F Transportation Center (East & West Wings, Landside), Incheon Airport T1, 272 Gonghang-ro, Jung-gu, Incheon 22382',
           addrZh: '仁川国际机场第 1 航站楼交通中心 1 层（东区/西区，陆侧非隔离区）',
           addrKo: '인천광역시 중구 공항로 272 제1여객터미널 교통센터 1층 (동편·서편, 일반구역)',
           naverQuery: '다락휴 인천공항 제1여객터미널',
-          transitFromPrev: 'T1 1F 到达大厅室内步行 5–7 分钟至交通中心 1F（楼下 B1 即 AREX 车站）。',
-          transitShort: '室内步行 5–7 分钟',
+          transit: '从 T1 1F 到达大厅过边检后，室内步行 5–7 分钟直达交通中心 1F（楼下 B1 即 AREX 机场铁路车站）。',
           tips: [
             '5 小时日间单人淋浴房：英文预订号 26197878 / 韩文 1798085574RM（已付 KRW 58,000）。',
-            '入住前不提供行李寄存；免费取消截止韩国时间 12/25 18:00。',
-            '前台 24 小时电话：+82-32-743-5000。'
+            '入住前不提供行李寄存；前台 24 小时电话：+82-32-743-5000。'
           ],
-          pdfUrl: null,
+          pdfLinks: [],
           pdfMissingLabel: '📄 暂缺 PDF（仅确认邮件）'
         },
         {
           id: 'novotel',
-          day: 1,
-          code: '1·3',
+          num: '3',
+          cat: 'hotel',
           name: '首尔龙山诺富特大使酒店',
           shortName: '龙山诺富特',
           en: 'Novotel Ambassador Seoul Yongsan (Seoul Dragon City)',
           ko: '노보텔 앰배서더 서울 용산 (서울드래곤시티)',
-          area: '龙山区 · 龙山站',
-          time: '12/26 15:00 入住 – 12/28（2 晚）',
+          area: '龙山 · 酒店',
           lat: 37.53197,
           lng: 126.96187,
           pinLat: 37.53197,
           pinLng: 126.96187,
-          alertChip: '2 晚大本营',
-          highlight: '1 号线/KTX 龙山站 3 号口空中连廊 Dragon Bridge 直达（~3 分钟）· 早到可寄存行李',
+          alertChip: '龙山站 3 号口连廊',
+          highlight: '1 号线 / KTX 龙山站 3 号口空中连廊 Dragon Bridge 直达（~3 分钟）· 早到可寄存行李',
           addrEn: '95 Cheongpa-ro 20-gil, Yongsan-gu, Seoul 04367, South Korea (Seoul Dragon City)',
           addrZh: '韩国首尔特别市龙山区青坡路20街 95 号（首尔龙城）',
           addrKo: '서울특별시 용산구 청파로20길 95 (한강로3가 40-969, 서울드래곤시티) (04367)',
           naverQuery: '노보텔 앰배서더 서울 용산',
-          transitFromPrev: '带大箱推荐：AREX 至孔德站/首尔站换短途打车（共 ~55–70 分钟）或直接打车 50–65 分钟（~₩55,000–70,000 + 过路费 ~₩6k）；6001 巴士 5B 站台至新龙山站 70–80 分钟（₩17,000）+ 步行 8–10 分钟。',
-          transitShort: 'AREX+打车 ~60m / 直打 50–65m',
+          transit: '机场方向：AREX 至孔德站/首尔站换短途打车（~55–70 分钟）或直接打车 50–65 分钟；6001 巴士至新龙山站后步行 8–10 分钟。大堂正门可直接上下出租车，过汉南大桥去江南约 15–25 分钟。',
           tips: [
-            'Agoda 1784534805（高级大床房 2 晚，不可退）；前台 24h +82 2-2223-7000。',
-            '大堂正门可直接上下出租车，次日去江南非常顺路。'
+            'Agoda 订单号 1784534805（高级大床房 2 晚，不可退）。',
+            '前台 24 小时电话：+82 2-2223-7000。'
           ],
-          pdfUrl: '/my-trip/pdfs/novotel-seoul-1784534805.pdf',
-          pdfLabel: '📄 诺富特酒店 PDF'
+          pdfLinks: [
+            { url: '/my-trip/pdfs/novotel-seoul-1784534805.pdf', label: '📄 诺富特酒店 PDF' }
+          ],
+          pdfMissingLabel: null
         },
         {
           id: 'the-heal',
-          day: 2,
-          code: '2·1',
+          num: '4',
+          cat: 'gangnam',
           name: '德希尔皮肤科总店（더힐피부과의원）',
           shortName: '德希尔皮肤科',
           en: 'THE HEAL Dermatology Sinsa (Main Branch)',
           ko: '더힐피부과의원 신사본점',
-          area: '江南 · 新沙站',
-          time: '12/27（周日）10:00 预约',
+          area: '江南新沙 · 皮肤科',
           lat: 37.51990,
           lng: 127.01907,
           pinLat: 37.51990,
           pinLng: 127.01907,
-          alertChip: '周日上 3 楼!',
-          highlight: '⚠️ 周日 1 楼不开放，进楼后直接乘电梯上 3 楼报到！随身携带护照原件（核验预约及退税单）',
+          alertChip: '12/27 10:00 · 周日上 3 楼',
+          highlight: '2026.12.27 10:00 预约 · ⚠️ 周日 1 楼不开放，请前往 3 楼！随身携带护照原件（核验预约及退税单）',
           addrEn: '1F & 3F, Shinsa Square, 652 Gangnam-daero (504-11 Sinsa-dong), Gangnam-gu, Seoul 06027, South Korea (Sun: 1F closed, go to 3F)',
           addrZh: '首尔特别市江南区江南大路652(新沙洞504-11) 1楼（周日1楼不开放，请前往3楼）',
           addrKo: '서울특별시 강남구 강남대로 652 (신사동 504-11) 1층, 3층',
           naverQuery: '서울특별시 강남구 강남대로 652',
-          transitFromPrev: '推荐打车：周日 09:15–09:20 从诺富特大堂出发，过汉南大桥 15–25 分钟（~₩10,000–14,000）；地铁：龙山京义中央线→玉水换 3 号线至新沙站 6 号口直行 ~200m（32–38 分钟）。',
-          transitShort: '打车 15–25m（~₩10k–14k）',
+          transit: '地铁 3 号线 / 新盆唐线新沙站（신사역）6 号口向汉南大桥方向直行约 200 米（步行 3–5 分钟）；从龙山诺富特打车过汉南大桥约 15–25 分钟（~₩10,000–14,000）。',
           tips: [
-            '预约时间：2026.12.27（周日）10:00；周日营业 09:30–16:00（无午休，+82 2-541-9790）。',
-            '地铁 3 号线 / 新盆唐线新沙站（신사역）6 号口向汉南大桥方向直行约 200 米（3–5 分钟）。'
+            '预约时间：2026.12.27 10:00；周日营业 09:30–16:00（无午休）。',
+            '诊所电话：+82 2-541-9790。'
           ],
-          pdfUrl: null,
+          pdfLinks: [],
           pdfMissingLabel: null
         },
         {
           id: 'hyundai-df',
-          day: 2,
-          code: '2·2',
-          name: '江南现代免税店（现代百货贸易中心店）',
+          num: '5',
+          cat: 'gangnam',
+          name: '江南现代免税店（贸易中心店）',
           shortName: '现代免税店',
           en: 'Hyundai Department Store Duty Free Trade Center',
           ko: '현대백화점면세점 무역센터점',
-          area: '江南 · 三成 / COEX',
-          time: '12/27（周日）午后 · 10:30–20:30',
+          area: '江南三成 · 免税店',
           lat: 37.50861,
           lng: 127.05975,
           pinLat: 37.50861,
           pinLng: 127.05975,
-          alertChip: '带护照+航班',
-          highlight: '必须携带护照原件 + 12/28 GS7994 航班信息 · 先上 10F 办外国人会员 / 领满减券',
+          alertChip: '8–10F · 10F 办会员',
+          highlight: '携带护照原件 + 离境航班信息（GS7994）· 先上 10F 办外国人会员领满减券 · 营业 10:30–20:30',
           addrEn: '8F–10F, Hyundai Department Store Trade Center, 517 Teheran-ro (159-7 Samseong-dong), Gangnam-gu, Seoul 06164, South Korea',
           addrZh: '韩国首尔特别市江南区德黑兰路 517 号（三成洞 159-7）现代百货贸易中心店 8–10 层',
           addrKo: '서울특별시 강남구 테헤란로 517 (삼성동 159-7), 현대백화점 무역센터점 8층~10층 (06164)',
           naverQuery: '현대백화점면세점 무역센터점',
-          transitFromPrev: '德希尔打车 10–15 分钟（~₩9,000–12,000，~5 km）；或地铁 20–25 分钟至 2 号线三成站 5 号口直通百货 B1。',
-          transitShort: '打车 10–15m（~₩9k–12k）',
+          transit: '地铁 2 号线三成站（삼성역）5 号口直通现代百货 B1，乘电梯至 8–10F；从德希尔皮肤科打车约 10–15 分钟（~₩9,000–12,000，~5 km）；回龙山诺富特打车约 20–30 分钟或乘 9 号线急行换 1 号线。',
           tips: [
-            '楼层：8F 奢品大牌 / 9F 美妆香氛 / 10F 韩国本土品牌、酒烟、电子与会员客服台。',
-            '提货规则：本土品牌多可现场带走（>100ml 液体次日须托运）；进口奢品/美妆/香水于 12/28 在 ICN T1 4F 提货处领取（Gate 11 / 43–45 或卫星楼 Gate 119）。',
-            '回龙山诺富特：打车 20–30 分钟（~₩14,000–20,000）；遇晚高峰乘 9 号线急行（奉恩寺→鹭梁津）换 1 号线至龙山站 3 号口（32–38 分钟）。'
+            '楼层分布：8F 奢品大牌 / 9F 美妆香氛 / 10F 韩国本土品牌、酒烟、电子与会员客服台。',
+            '提货规则：本土品牌多可现场带走（>100ml 液体离境须托运）；进口奢品 / 美妆 / 香水于离境当日在仁川机场 T1 4F 免税提货处领取。'
           ],
-          pdfUrl: null,
+          pdfLinks: [],
           pdfMissingLabel: null
-        },
-        {
-          id: 'icn-depart',
-          day: 3,
-          code: '3·1',
-          name: '仁川国际机场 T1（离境）',
-          shortName: '仁川 T1 离境',
-          en: 'Incheon International Airport Terminal 1 (Departure)',
-          ko: '인천국제공항 제1여객터미널',
-          area: '仁川机场 · 飞天津',
-          time: '12/28（周一）12:00 KST GS7994',
-          lat: 37.44957,
-          lng: 126.45212,
-          pinLat: 37.45160,
-          pinLng: 126.45620,
-          alertChip: '07:45 乘 AREX',
-          highlight: '07:45–08:00 乘 AREX 从龙山出发防周一早堵 · 预留 4F 免税提货排队 · 充电宝独立透明自封袋',
-          addrEn: 'Terminal 1, 272 Gonghang-ro, Jung-gu, Incheon 22382, South Korea',
-          addrZh: '韩国仁川广域市中区空港路 272 号（云西洞）第 1 航站楼',
-          addrKo: '인천광역시 중구 공항로 272 (운서동) 제1여객터미널 (22382)',
-          naverQuery: '인천국제공항 제1여객터미널',
-          transitFromPrev: '推荐 AREX（龙山→首尔站/孔德→ICN T1，60–70 分钟准点不堵）；周一早打车奥林匹克大路易堵（60–90 分钟）；或新龙山站乘 6001（₩17,000）。',
-          transitShort: 'AREX 60–70m（07:45 出发）',
-          tips: [
-            '天津航空 GS7994（12:00 → 12:50 TSN T1，PNR PEN5XY），手提严限约 7 kg；目标 09:00–09:30 到机场。',
-            '免税提货：本人持护照原件 + 登机牌 + 提货券，起飞前 1–1.5 小时到 T1 4F 综合免税提货处（东区 Gate 11 / 西区 Gate 43–45；若在 101–132 号卫星楼登机口则去卫星楼 4F Gate 119 旁）。'
-          ],
-          pdfUrl: '/my-trip/pdfs/gs7994-icn-tsn.pdf',
-          pdfLabel: '📄 GS7994 机票 PDF'
         }
       ];
 
       var state = {
         view: 'map',
-        day: 'all',
+        cat: 'all',
         activeId: null
       };
 
       var map = null;
       var markers = {};
-      var routeLines = {};
 
       var elViewMap = document.getElementById('view-map');
       var elViewBoard = document.getElementById('view-board');
@@ -1253,23 +1174,22 @@
         document.body.removeChild(ta);
       }
 
-      function getVisibleStops() {
-        if (state.day === 'all') return STOPS.slice();
-        var d = Number(state.day);
-        return STOPS.filter(function (s) { return s.day === d; });
+      function getVisiblePlaces() {
+        if (state.cat === 'all') return PLACES.slice();
+        return PLACES.filter(function (p) { return p.cat === state.cat; });
       }
 
-      function buildPinHtml(stop, isActive) {
-        var color = DAY_META[stop.day].color;
+      function buildPinHtml(place, isActive) {
+        var color = CAT_META[place.cat].color;
         return '<div class="k-pin' + (isActive ? ' is-active' : '') + '" style="background:' + color + ';">' +
-          stop.code +
-          (isActive ? '<span class="k-pin-label">' + stop.shortName + '</span>' : '') +
+          place.num +
+          (isActive ? '<span class="k-pin-label">' + place.shortName + '</span>' : '') +
           '</div>';
       }
 
       function initMap() {
         if (typeof L === 'undefined') {
-          document.getElementById('map').innerHTML = '<div style="padding:40px;text-align:center;color:#6e5a4a;">地图脚本离线未加载，请切换上方「路线卡片」查看完整地址与导航链接。</div>';
+          document.getElementById('map').innerHTML = '<div style="padding:40px;text-align:center;color:#6e5a4a;">地图脚本离线未加载，请切换上方「地点卡片」查看完整地址与导航链接。</div>';
           return;
         }
         map = L.map('map', { zoomControl: false, attributionControl: true }).setView([37.50, 126.78], 11);
@@ -1293,94 +1213,62 @@
         });
         osmPrimary.addTo(map);
 
-        // Polylines per day (Day 2 loops Novotel -> THE HEAL -> Hyundai DF -> Novotel)
-        var sById = {};
-        STOPS.forEach(function (s) { sById[s.id] = s; });
-
-        routeLines[1] = L.polyline([
-          [sById['icn-arrive'].pinLat, sById['icn-arrive'].pinLng],
-          [sById['darakhyu'].pinLat, sById['darakhyu'].pinLng],
-          [sById['novotel'].pinLat, sById['novotel'].pinLng]
-        ], { color: DAY_META[1].color, weight: 3.5, opacity: 0.82, dashArray: '7 7' }).addTo(map);
-
-        routeLines[2] = L.polyline([
-          [sById['novotel'].pinLat, sById['novotel'].pinLng],
-          [sById['the-heal'].pinLat, sById['the-heal'].pinLng],
-          [sById['hyundai-df'].pinLat, sById['hyundai-df'].pinLng],
-          [sById['novotel'].pinLat, sById['novotel'].pinLng]
-        ], { color: DAY_META[2].color, weight: 4, opacity: 0.88 }).addTo(map);
-
-        routeLines[3] = L.polyline([
-          [sById['novotel'].pinLat, sById['novotel'].pinLng],
-          [sById['icn-depart'].pinLat, sById['icn-depart'].pinLng]
-        ], { color: DAY_META[3].color, weight: 3.5, opacity: 0.8, dashArray: '4 8' }).addTo(map);
-
-        STOPS.forEach(function (stop) {
+        PLACES.forEach(function (place) {
           var icon = L.divIcon({
             className: 'k-pin-wrap',
-            html: buildPinHtml(stop, false),
+            html: buildPinHtml(place, false),
             iconSize: [34, 34],
             iconAnchor: [17, 17]
           });
-          var mk = L.marker([stop.pinLat, stop.pinLng], { icon: icon }).addTo(map);
-          mk.on('click', function () { selectStop(stop.id, true); });
-          markers[stop.id] = mk;
+          var mk = L.marker([place.pinLat, place.pinLng], { icon: icon }).addTo(map);
+          mk.on('click', function () { selectPlace(place.id, true); });
+          markers[place.id] = mk;
         });
 
-        fitAllStops();
+        fitAllPlaces();
       }
 
-      function fitAllStops() {
+      function fitAllPlaces() {
         if (!map) return;
-        var pts = STOPS.map(function (s) { return [s.pinLat, s.pinLng]; });
+        var pts = PLACES.map(function (p) { return [p.pinLat, p.pinLng]; });
         map.fitBounds(L.latLngBounds(pts), { padding: [52, 52], maxZoom: 13 });
         elQzAll.classList.add('active');
         elQzCity.classList.remove('active');
       }
 
-      function fitCityStops() {
+      function fitCityPlaces() {
         if (!map) return;
-        var pts = STOPS.filter(function (s) { return s.lng > 126.8; }).map(function (s) { return [s.pinLat, s.pinLng]; });
+        var pts = PLACES.filter(function (p) { return p.lng > 126.8; }).map(function (p) { return [p.pinLat, p.pinLng]; });
         map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 13 });
         elQzCity.classList.add('active');
         elQzAll.classList.remove('active');
       }
 
-      function fitDay(day) {
+      function fitCategory(cat) {
         if (!map) return;
-        if (day === 'all') { fitAllStops(); return; }
-        var d = Number(day);
-        var pts = [];
-        if (d === 2) {
-          pts = STOPS.filter(function (s) { return s.id === 'novotel' || s.day === 2; }).map(function (s) { return [s.pinLat, s.pinLng]; });
-        } else if (d === 3) {
-          pts = STOPS.filter(function (s) { return s.id === 'novotel' || s.day === 3; }).map(function (s) { return [s.pinLat, s.pinLng]; });
+        if (cat === 'all') { fitAllPlaces(); return; }
+        var vis = PLACES.filter(function (p) { return p.cat === cat; });
+        if (vis.length === 1) {
+          map.flyTo([vis[0].pinLat, vis[0].pinLng], 15, { duration: 0.45 });
         } else {
-          pts = STOPS.filter(function (s) { return s.day === 1; }).map(function (s) { return [s.pinLat, s.pinLng]; });
+          var pts = vis.map(function (p) { return [p.pinLat, p.pinLng]; });
+          map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 14 });
         }
-        map.fitBounds(L.latLngBounds(pts), { padding: [56, 56], maxZoom: 14 });
-        elQzCity.classList.toggle('active', d === 2);
-        elQzAll.classList.toggle('active', d !== 2);
+        elQzCity.classList.toggle('active', cat === 'gangnam');
+        elQzAll.classList.toggle('active', cat === 'all');
       }
 
-      function updateMapLayers() {
+      function updateMapMarkers() {
         if (!map) return;
-        var d = state.day === 'all' ? null : Number(state.day);
-        [1, 2, 3].forEach(function (dayNum) {
-          var showLine = d === null || d === dayNum;
-          if (routeLines[dayNum]) {
-            routeLines[dayNum].setStyle({ opacity: showLine ? (dayNum === 2 ? 0.88 : 0.82) : 0.08 });
-          }
-        });
-        STOPS.forEach(function (stop) {
-          var mk = markers[stop.id];
+        PLACES.forEach(function (place) {
+          var mk = markers[place.id];
           if (!mk) return;
-          var visible = d === null || stop.day === d || (d >= 2 && stop.id === 'novotel');
+          var visible = state.cat === 'all' || place.cat === state.cat;
           mk.setOpacity(visible ? 1 : 0.22);
-          mk.setZIndexOffset(stop.id === state.activeId ? 800 : (visible ? 200 : 0));
+          mk.setZIndexOffset(place.id === state.activeId ? 800 : (visible ? 200 : 0));
           mk.setIcon(L.divIcon({
             className: 'k-pin-wrap',
-            html: buildPinHtml(stop, stop.id === state.activeId),
+            html: buildPinHtml(place, place.id === state.activeId),
             iconSize: [34, 34],
             iconAnchor: [17, 17]
           }));
@@ -1388,140 +1276,106 @@
       }
 
       function renderSidebarAndChips() {
+        var vis = getVisiblePlaces();
         elSidebar.innerHTML = '';
         elChipStrip.innerHTML = '';
 
-        [1, 2, 3].forEach(function (dayNum) {
-          var dayStops = STOPS.filter(function (s) { return s.day === dayNum; });
-          var grp = document.createElement('div');
-          grp.className = 'day-group' + (state.day !== 'all' && Number(state.day) !== dayNum ? ' hidden' : '');
+        var hdr = document.createElement('div');
+        hdr.className = 'sidebar-hdr';
+        hdr.innerHTML = '<span>地点列表</span><span>' + vis.length + ' 处</span>';
+        elSidebar.appendChild(hdr);
 
-          var hdr = document.createElement('div');
-          hdr.className = 'day-group-hdr';
-          hdr.innerHTML = '<span class="day-dot" style="background:' + DAY_META[dayNum].color + ';"></span>' + DAY_META[dayNum].label;
-          grp.appendChild(hdr);
+        var list = document.createElement('div');
+        list.className = 'place-list';
 
-          var list = document.createElement('div');
-          list.className = 'stop-list';
+        vis.forEach(function (place) {
+          var color = CAT_META[place.cat].color;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'place-item' + (place.id === state.activeId ? ' active' : '');
+          btn.innerHTML =
+            '<span class="place-badge" style="background:' + color + ';">' + place.num + '</span>' +
+            '<div class="place-meta">' +
+              '<div class="place-name">' + place.name + '</div>' +
+              '<div class="place-sub">' + place.area + '</div>' +
+              (place.alertChip ? '<span class="place-alert">' + place.alertChip + '</span>' : '') +
+            '</div>';
+          btn.addEventListener('click', function () { selectPlace(place.id, true); });
+          list.appendChild(btn);
 
-          dayStops.forEach(function (stop) {
-            if (stop.transitShort) {
-              var th = document.createElement('div');
-              th.className = 'transit-hint';
-              th.textContent = '↓ ' + stop.transitShort;
-              list.appendChild(th);
-            }
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'stop-item' + (stop.id === state.activeId ? ' active' : '');
-            btn.innerHTML =
-              '<span class="stop-badge" style="background:' + DAY_META[dayNum].color + ';">' + stop.code + '</span>' +
-              '<div class="stop-meta">' +
-                '<div class="stop-name">' + stop.name + '</div>' +
-                '<div class="stop-time">' + stop.time + '</div>' +
-                (stop.alertChip ? '<span class="stop-alert">' + stop.alertChip + '</span>' : '') +
-              '</div>';
-            btn.addEventListener('click', function () { selectStop(stop.id, true); });
-            list.appendChild(btn);
-          });
-
-          grp.appendChild(list);
-          elSidebar.appendChild(grp);
-        });
-
-        getVisibleStops().forEach(function (stop) {
           var chip = document.createElement('button');
           chip.type = 'button';
-          chip.className = 'chip-btn' + (stop.id === state.activeId ? ' active' : '');
-          chip.innerHTML = '<span class="day-dot" style="background:' + DAY_META[stop.day].color + ';"></span>' + stop.code + ' ' + stop.shortName;
-          chip.addEventListener('click', function () { selectStop(stop.id, true); });
+          chip.className = 'chip-btn' + (place.id === state.activeId ? ' active' : '');
+          chip.innerHTML = '<span class="cat-dot" style="background:' + color + ';"></span>' + place.num + ' ' + place.shortName;
+          chip.addEventListener('click', function () { selectPlace(place.id, true); });
           elChipStrip.appendChild(chip);
         });
+
+        elSidebar.appendChild(list);
       }
 
       function renderBoard() {
+        var vis = getVisiblePlaces();
         elBoardGrid.innerHTML = '';
-        [1, 2, 3].forEach(function (dayNum) {
-          var col = document.createElement('section');
-          col.className = 'board-col' + (state.day !== 'all' && Number(state.day) !== dayNum ? ' hidden' : '');
-          var dayStops = STOPS.filter(function (s) { return s.day === dayNum; });
 
-          var hdr = document.createElement('div');
-          hdr.className = 'board-col-hdr';
-          hdr.innerHTML =
-            '<div class="board-col-title"><span class="day-dot" style="background:' + DAY_META[dayNum].color + ';"></span>' + DAY_META[dayNum].label + '</div>' +
-            '<span class="board-col-date">' + dayStops.length + ' 站</span>';
-          col.appendChild(hdr);
-
-          var wrap = document.createElement('div');
-          wrap.className = 'board-cards';
-
-          dayStops.forEach(function (stop) {
-            if (stop.transitShort) {
-              var arr = document.createElement('div');
-              arr.className = 'b-arrow';
-              arr.textContent = '↓ ' + stop.transitShort;
-              wrap.appendChild(arr);
-            }
-            var card = document.createElement('button');
-            card.type = 'button';
-            card.className = 'b-card';
-            card.innerHTML =
-              '<div class="b-card-top">' +
-                '<span class="b-pin-dot" style="background:' + DAY_META[dayNum].color + ';">' + stop.code + ' · ' + stop.area + '</span>' +
-                '<span class="b-time">' + stop.time + '</span>' +
-              '</div>' +
-              '<div class="b-title">' + stop.name + '</div>' +
-              '<div class="b-ko">' + stop.ko + '</div>' +
-              '<div class="b-tip">' + stop.highlight + '</div>';
-            card.addEventListener('click', function () { selectStop(stop.id, true); });
-            wrap.appendChild(card);
-          });
-
-          col.appendChild(wrap);
-          elBoardGrid.appendChild(col);
+        vis.forEach(function (place) {
+          var cm = CAT_META[place.cat];
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'b-card';
+          card.innerHTML =
+            '<div class="b-card-top">' +
+              '<span class="b-pin-dot" style="background:' + cm.color + ';">' + place.num + ' · ' + cm.label + '</span>' +
+              '<span class="b-area">' + place.area + '</span>' +
+            '</div>' +
+            '<div class="b-title">' + place.name + '</div>' +
+            '<div class="b-ko">' + place.ko + '</div>' +
+            '<div class="b-tip">' + place.highlight + '</div>' +
+            '<div class="b-addr-preview">' + place.addrZh + '</div>';
+          card.addEventListener('click', function () { selectPlace(place.id, true); });
+          elBoardGrid.appendChild(card);
         });
       }
 
-      function renderDrawer(stop) {
-        var dm = DAY_META[stop.day];
-        elDrawerPill.style.background = dm.color;
-        elDrawerPill.textContent = stop.code + ' · ' + dm.short;
+      function renderDrawer(place) {
+        var cm = CAT_META[place.cat];
+        elDrawerPill.style.background = cm.color;
+        elDrawerPill.textContent = place.num + ' · ' + cm.label;
 
-        var naverUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(stop.naverQuery);
-        var googleUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(stop.lat + ',' + stop.lng);
+        var naverUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(place.naverQuery);
+        var googleUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.lat + ',' + place.lng);
 
         var html =
-          '<h2 class="d-title">' + stop.name + '</h2>' +
-          '<p class="d-ko">' + stop.en + ' · ' + stop.ko + '</p>' +
-          '<div class="d-area-time">' + stop.area + ' · ' + stop.time + '</div>' +
-          '<div class="tip-tag">' + stop.highlight + '</div>';
+          '<h2 class="d-title">' + place.name + '</h2>' +
+          '<p class="d-ko">' + place.en + ' · ' + place.ko + '</p>' +
+          '<div class="d-area-tag">' + place.area + '</div>' +
+          '<div class="tip-tag">' + place.highlight + '</div>';
 
         html +=
           '<div class="d-section">' +
             '<div class="d-label">三语地址 · EN / 中文 / 한국어</div>' +
             '<div class="d-card">' +
-              '<div class="addr-row"><span class="lang-tag">EN</span><span class="addr-txt is-en">' + stop.addrEn + '</span></div>' +
-              '<div class="addr-row"><span class="lang-tag">中</span><span class="addr-txt is-zh">' + stop.addrZh + '</span></div>' +
-              '<div class="addr-row addr-row-ko"><span class="lang-tag">한</span><span class="addr-txt">' + stop.addrKo + '</span></div>' +
+              '<div class="addr-row"><span class="lang-tag">EN</span><span class="addr-txt is-en">' + place.addrEn + '</span></div>' +
+              '<div class="addr-row"><span class="lang-tag">中</span><span class="addr-txt is-zh">' + place.addrZh + '</span></div>' +
+              '<div class="addr-row addr-row-ko"><span class="lang-tag">한</span><span class="addr-txt">' + place.addrKo + '</span></div>' +
               '<button type="button" class="btn-copy" id="btn-copy-ko">📋 复制韩文地址</button>' +
             '</div>' +
           '</div>';
 
-        if (stop.transitFromPrev) {
+        if (place.transit) {
           html +=
             '<div class="d-section">' +
-              '<div class="d-label">如何前往</div>' +
-              '<div class="d-card">' + stop.transitFromPrev + '</div>' +
+              '<div class="d-label">交通与位置</div>' +
+              '<div class="d-card">' + place.transit + '</div>' +
             '</div>';
         }
 
-        if (stop.tips && stop.tips.length) {
+        if (place.tips && place.tips.length) {
           html +=
             '<div class="d-section">' +
               '<div class="d-label">实用备忘</div>' +
               '<div class="d-card"><ul class="d-bullets">' +
-                stop.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
+                place.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
               '</ul></div>' +
             '</div>';
         }
@@ -1530,10 +1384,12 @@
           '<a class="btn-ink" href="' + naverUrl + '" target="_blank" rel="noopener">Naver Map ↗</a>' +
           '<a class="btn-outline" href="' + googleUrl + '" target="_blank" rel="noopener">Google Maps ↗</a>';
 
-        if (stop.pdfUrl) {
-          html += '<a class="btn-outline" href="' + stop.pdfUrl + '" target="_blank" rel="noopener">' + stop.pdfLabel + '</a>';
-        } else if (stop.pdfMissingLabel) {
-          html += '<span class="btn-pdf-miss">' + stop.pdfMissingLabel + '</span>';
+        if (place.pdfLinks && place.pdfLinks.length) {
+          place.pdfLinks.forEach(function (pdf) {
+            html += '<a class="btn-outline" href="' + pdf.url + '" target="_blank" rel="noopener">' + pdf.label + '</a>';
+          });
+        } else if (place.pdfMissingLabel) {
+          html += '<span class="btn-pdf-miss">' + place.pdfMissingLabel + '</span>';
         }
 
         if (state.view === 'board') {
@@ -1545,34 +1401,34 @@
 
         var copyBtn = document.getElementById('btn-copy-ko');
         if (copyBtn) {
-          copyBtn.addEventListener('click', function () { copyText(stop.addrKo); });
+          copyBtn.addEventListener('click', function () { copyText(place.addrKo); });
         }
         var gotoMap = document.getElementById('btn-goto-map');
         if (gotoMap) {
           gotoMap.addEventListener('click', function () {
             setView('map', true);
-            if (map) map.flyTo([stop.pinLat, stop.pinLng], 15, { duration: 0.45 });
+            if (map) map.flyTo([place.pinLat, place.pinLng], 15, { duration: 0.45 });
           });
         }
 
-        var vis = getVisibleStops();
-        var idx = vis.findIndex(function (s) { return s.id === stop.id; });
+        var vis = getVisiblePlaces();
+        var idx = vis.findIndex(function (p) { return p.id === place.id; });
         elStepPrev.disabled = idx <= 0;
         elStepNext.disabled = idx < 0 || idx >= vis.length - 1;
       }
 
-      function selectStop(id, openDrawerFlag) {
-        var stop = STOPS.find(function (s) { return s.id === id; });
-        if (!stop) return;
+      function selectPlace(id, openDrawerFlag) {
+        var place = PLACES.find(function (p) { return p.id === id; });
+        if (!place) return;
         state.activeId = id;
         renderSidebarAndChips();
-        updateMapLayers();
+        updateMapMarkers();
         if (map && state.view === 'map') {
-          var targetZoom = Math.max(map.getZoom(), stop.lng < 126.6 ? 15 : 14);
-          map.flyTo([stop.pinLat, stop.pinLng], targetZoom, { duration: 0.45 });
+          var targetZoom = Math.max(map.getZoom(), place.lng < 126.6 ? 15 : 14);
+          map.flyTo([place.pinLat, place.pinLng], targetZoom, { duration: 0.45 });
         }
         if (openDrawerFlag) {
-          renderDrawer(stop);
+          renderDrawer(place);
           elDrawer.classList.add('open');
           elBackdrop.classList.add('open');
         }
@@ -1602,15 +1458,15 @@
         }
       }
 
-      function setDay(day) {
-        state.day = day;
+      function setCategory(cat) {
+        state.cat = cat;
         document.querySelectorAll('.seg-light button').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-day') === day);
+          b.classList.toggle('active', b.getAttribute('data-cat') === cat);
         });
         renderSidebarAndChips();
         renderBoard();
-        updateMapLayers();
-        fitDay(day);
+        updateMapMarkers();
+        fitCategory(cat);
       }
 
       // Wire Controls
@@ -1624,26 +1480,26 @@
       document.querySelectorAll('.seg-light button').forEach(function (btn) {
         btn.addEventListener('click', function () {
           closeDrawer();
-          setDay(btn.getAttribute('data-day'));
+          setCategory(btn.getAttribute('data-cat'));
         });
       });
 
-      elQzCity.addEventListener('click', fitCityStops);
-      elQzAll.addEventListener('click', fitAllStops);
+      elQzCity.addEventListener('click', fitCityPlaces);
+      elQzAll.addEventListener('click', fitAllPlaces);
       document.getElementById('zoom-in').addEventListener('click', function () { if (map) map.zoomIn(); });
       document.getElementById('zoom-out').addEventListener('click', function () { if (map) map.zoomOut(); });
       document.getElementById('drawer-close').addEventListener('click', closeDrawer);
       elBackdrop.addEventListener('click', closeDrawer);
 
       elStepPrev.addEventListener('click', function () {
-        var vis = getVisibleStops();
-        var idx = vis.findIndex(function (s) { return s.id === state.activeId; });
-        if (idx > 0) selectStop(vis[idx - 1].id, true);
+        var vis = getVisiblePlaces();
+        var idx = vis.findIndex(function (p) { return p.id === state.activeId; });
+        if (idx > 0) selectPlace(vis[idx - 1].id, true);
       });
       elStepNext.addEventListener('click', function () {
-        var vis = getVisibleStops();
-        var idx = vis.findIndex(function (s) { return s.id === state.activeId; });
-        if (idx >= 0 && idx < vis.length - 1) selectStop(vis[idx + 1].id, true);
+        var vis = getVisiblePlaces();
+        var idx = vis.findIndex(function (p) { return p.id === state.activeId; });
+        if (idx >= 0 && idx < vis.length - 1) selectPlace(vis[idx + 1].id, true);
       });
 
       document.addEventListener('keydown', function (e) {
