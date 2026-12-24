@@ -36,7 +36,13 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         # Always revalidate, so a rebuilt page shows up on a normal refresh (304 if unchanged).
         self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Robots-Tag", "noindex, nofollow")
         super().end_headers()
+
+    def list_directory(self, path):
+        # Never expose directory listings (e.g. /pdfs/).
+        self.send_error(404)
+        return None
 
     def send_head(self):
         path = urlsplit(self.path).path
