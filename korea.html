@@ -48,12 +48,15 @@
     body {
       display: flex;
       flex-direction: column;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
+    button { font-family: inherit; touch-action: manipulation; }
+    a, button { -webkit-tap-highlight-color: transparent; }
 
     /* Top Header */
     .app-header {
@@ -297,6 +300,7 @@
 
     #map {
       width: 100%;
+      isolation: isolate; /* keep Leaflet's own layers below the details panel */
       height: 100%;
       background: var(--map-bg);
     }
@@ -567,12 +571,22 @@
 
     .drawer-handle {
       display: none;
+      width: 100%;
+      height: 24px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+    .drawer-handle::before {
+      content: "";
+      display: block;
       width: 40px;
       height: 4px;
-      background: rgba(43, 44, 44, 0.22);
+      margin: 0 auto;
       border-radius: 999px;
-      margin: 9px auto 2px;
-      flex-shrink: 0;
+      background: rgba(43, 44, 44, 0.26);
     }
 
     .drawer-top {
@@ -820,11 +834,17 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Tablet & Mobile (<1024px) */
+    /* Tablet & Mobile (<1024px): bottom sheet, half height first, swipe up to expand */
     @media (max-width: 1023px) {
       .sidebar { display: none; }
       .chip-strip { display: flex; }
-      .quick-zoom { top: 58px; right: 10px; }
+      .chip-btn { height: 44px; }
+      .quick-zoom { top: 66px; right: 10px; }
+      .qz-btn { height: 44px; }
+      .zoom-bar button { width: 44px; height: 44px; }
+      .zoom-bar, .map-legend { bottom: calc(26px + env(safe-area-inset-bottom)); }
+      .seg-dark button, .seg-light button { min-height: 38px; }
+      .back-pill { min-height: 40px; }
       .board-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 
       .drawer {
@@ -833,48 +853,83 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        height: 76dvh;
+        height: 50vh;
+        height: 50dvh;
         border-left: none;
         border-top: 1px solid var(--border-strong);
         border-radius: 18px 18px 0 0;
         transform: translateY(104%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .drawer.open { transform: translateY(0); }
+      .drawer.expanded { height: 88vh; height: 88dvh; }
+      .drawer.dragging { transition: none; }
       .drawer-handle { display: block; }
+      .drawer-handle, .drawer-top { touch-action: none; }
+      .drawer-top { padding-top: 0; }
+      .drawer-close { width: 44px; height: 44px; }
+      .drawer-body { overscroll-behavior: contain; }
+      .drawer:not(.expanded) .drawer-body { overflow: hidden; touch-action: none; }
+      .btn-copy, .btn-ink, .btn-outline, .step-btn { min-height: 44px; }
+
+      /* Half sheet over the map: leave the map usable */
+      .drawer-backdrop.pass { display: none; }
     }
 
-    /* Compact Phone (375px–430px / <=640px) */
+    /* Phone portrait */
     @media (max-width: 640px) {
       .app-header {
-        min-height: auto;
-        padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        min-height: 0;
         gap: 8px;
+        padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
       }
-      .brand-col { justify-content: space-between; gap: 8px; }
-      .brand-titles h1 { font-size: 1.06rem; }
-      .brand-sub { font-size: 0.76rem; }
-      .back-pill { padding: 5px 10px; font-size: 0.78rem; min-height: 32px; }
+      .brand-col, .controls-col { display: contents; }
+      .brand-titles h1 { font-size: 1rem; }
+      .brand-sub, .wide-only { display: none; }
+      .back-pill { padding: 0 10px; font-size: 0.78rem; }
+      .seg-dark button { padding: 0 12px; }
+      .seg-light { grid-column: 1 / -1; display: flex; }
+      .seg-light button { flex: 1; justify-content: center; padding: 0 6px; }
 
-      .controls-col {
-        justify-content: space-between;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        gap: 6px;
-      }
-      .controls-col::-webkit-scrollbar { display: none; }
-      .seg-dark button { padding: 5px 10px; font-size: 0.77rem; min-height: 32px; }
-      .seg-light button { padding: 5px 9px; font-size: 0.76rem; min-height: 32px; }
-
-      .quick-zoom { top: 56px; right: 10px; gap: 5px; }
-      .qz-btn { height: 34px; padding: 0 10px; font-size: 0.75rem; }
-      .map-legend { left: 10px; bottom: max(14px, env(safe-area-inset-bottom)); padding: 5px 11px; font-size: 0.72rem; gap: 8px; }
-      .zoom-bar { right: 10px; bottom: max(14px, env(safe-area-inset-bottom)); }
+      /* Header filters already show the colour key; put view buttons in thumb reach */
+      .map-legend { display: none; }
+      .quick-zoom { top: auto; right: auto; left: 10px; bottom: calc(26px + env(safe-area-inset-bottom)); }
+      .sheet-open .quick-zoom { bottom: 51vh; bottom: calc(50dvh + 10px); }
+      .sheet-open #qz-city { display: none; }
       .board-view { padding: 14px 12px max(36px, env(safe-area-inset-bottom)); }
-      .board-grid { grid-template-columns: 1fr; }
+      .board-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Phone landscape: slim header, details as a side panel */
+    @media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+      .app-header {
+        display: flex;
+        min-height: 0;
+        padding: 5px max(12px, env(safe-area-inset-right)) 5px max(12px, env(safe-area-inset-left));
+      }
+      .controls-col { flex-wrap: nowrap; }
+      .brand-sub, .wide-only, .map-legend { display: none; }
+      .brand-titles h1 { font-size: 0.95rem; }
+      .chip-strip { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); }
+      .quick-zoom { top: auto; right: auto; left: max(10px, env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .zoom-bar { right: max(10px, env(safe-area-inset-right)); }
+      .drawer, .drawer.expanded {
+        top: 0;
+        left: auto;
+        width: min(380px, 52vw);
+        height: auto;
+        padding-right: env(safe-area-inset-right);
+        border-top: none;
+        border-left: 1px solid var(--border-strong);
+        border-radius: 0;
+        transform: translateX(104%);
+      }
+      .drawer.open { transform: translateX(0); }
+      .drawer-handle { display: none; }
+      .drawer-top { padding: 6px 14px; touch-action: auto; }
+      .drawer-body, .drawer:not(.expanded) .drawer-body { overflow-y: auto; touch-action: auto; }
     }
   </style>
 </head>
@@ -892,8 +947,8 @@
 
     <div class="controls-col">
       <div class="seg-dark" role="tablist" aria-label="视图切换">
-        <button type="button" id="btn-view-map" class="active" data-view="map" role="tab" aria-selected="true">🗺️ 地图</button>
-        <button type="button" id="btn-view-board" data-view="board" role="tab" aria-selected="false">📋 地点卡片</button>
+        <button type="button" id="btn-view-map" class="active" data-view="map" role="tab" aria-selected="true"><span class="wide-only">🗺️ </span>地图</button>
+        <button type="button" id="btn-view-board" data-view="board" role="tab" aria-selected="false"><span class="wide-only">📋 地点</span>卡片</button>
       </div>
 
       <div class="seg-light" role="group" aria-label="按类别筛选">
@@ -916,8 +971,8 @@
         <div class="chip-strip" id="chip-strip" aria-label="快速选点"></div>
 
         <div class="quick-zoom" role="group" aria-label="快捷视野">
+          <button type="button" class="qz-btn active" id="qz-best" aria-label="最佳视野：框住当前全部地点">🎯 最佳视野</button>
           <button type="button" class="qz-btn" id="qz-city">🏙️ 首尔市区</button>
-          <button type="button" class="qz-btn active" id="qz-all">✈️ 全部位置</button>
         </div>
 
         <div id="map" role="application" aria-label="首尔地点互动地图"></div>
@@ -946,7 +1001,7 @@
   <!-- Detail Drawer / Mobile Bottom Sheet -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="地点详情">
-    <div class="drawer-handle" aria-hidden="true"></div>
+    <button type="button" class="drawer-handle" id="drawer-handle" aria-label="展开或收起详情" aria-expanded="false"></button>
     <div class="drawer-top">
       <span class="drawer-cat-pill" id="d-pill"></span>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭">×</button>
@@ -1120,6 +1175,11 @@
         activeId: null
       };
 
+      // South Korea incl. Baengnyeong (W), Jeju / Marado (S) and Dokdo (E)
+      var KOREA_BOUNDS = [[33.0, 124.5], [38.7, 132.0]];
+      var mqCompact = window.matchMedia('(max-width: 1023px)');
+      var mqSide = window.matchMedia('(max-width: 1023px) and (max-height: 500px) and (orientation: landscape)');
+
       var map = null;
       var markers = {};
 
@@ -1136,7 +1196,8 @@
       var elStepNext = document.getElementById('step-next');
       var elToast = document.getElementById('toast');
       var elQzCity = document.getElementById('qz-city');
-      var elQzAll = document.getElementById('qz-all');
+      var elQzBest = document.getElementById('qz-best');
+      var elHandle = document.getElementById('drawer-handle');
       var toastTimer = null;
 
       function showToast(msg) {
@@ -1192,7 +1253,15 @@
           document.getElementById('map').innerHTML = '<div style="padding:40px;text-align:center;color:#6e5a4a;">地图脚本离线未加载，请切换上方「地点卡片」查看完整地址与导航链接。</div>';
           return;
         }
-        map = L.map('map', { zoomControl: false, attributionControl: true }).setView([37.50, 126.78], 11);
+        map = L.map('map', {
+          zoomControl: false,
+          attributionControl: true,
+          maxBounds: KOREA_BOUNDS,
+          maxBoundsViscosity: 1,
+          bounceAtZoomLimits: false,
+          zoomSnap: 0.25
+        }).setView([37.50, 126.78], 11);
+        updateMinZoom();
 
         var osmPrimary = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
@@ -1225,37 +1294,86 @@
           markers[place.id] = mk;
         });
 
-        fitAllPlaces();
+        map.on('dragstart', function () { markView(null); });
+        map.on('click', function () { if (mqCompact.matches) closeDrawer(); });
+        map.on('resize', function () {
+          updateMinZoom();
+          if (elQzBest.classList.contains('active')) fitBest(false);
+        });
+        var elMap = map.getContainer();
+        elMap.addEventListener('wheel', function () { markView(null); }, { passive: true });
+        elMap.addEventListener('touchstart', function (e) { if (e.touches.length > 1) markView(null); }, { passive: true });
+
+        fitBest(false);
       }
 
-      function fitAllPlaces() {
-        if (!map) return;
-        var pts = PLACES.map(function (p) { return [p.pinLat, p.pinLng]; });
-        map.fitBounds(L.latLngBounds(pts), { padding: [52, 52], maxZoom: 13 });
-        elQzAll.classList.add('active');
-        elQzCity.classList.remove('active');
+      // Smallest zoom at which the whole viewport still sits inside Korea
+      function updateMinZoom() {
+        var size = map.getSize();
+        if (size.x && size.y) map.setMinZoom(map.getBoundsZoom(KOREA_BOUNDS, true));
+      }
+
+      function markView(name) {
+        elQzBest.classList.toggle('active', name === 'best');
+        elQzCity.classList.toggle('active', name === 'city');
+      }
+
+      // Part of the map not covered by floating controls (or by the open details panel)
+      function getClearArea(withDrawer) {
+        var box = map.getContainer().getBoundingClientRect();
+        var area = { top: 0, left: 0, right: box.width, bottom: box.height };
+        var chips = elChipStrip.getBoundingClientRect();
+        if (chips.height) area.top = chips.bottom - box.top;
+        if (withDrawer && mqSide.matches) {
+          area.right = Math.min(area.right, box.right - elDrawer.offsetWidth - box.left);
+        } else if (withDrawer) {
+          area.bottom = Math.min(area.bottom, window.innerHeight * 0.5 - box.top);
+        } else {
+          var qz = elQzBest.getBoundingClientRect();
+          if (qz.top > box.top + box.height / 2) area.bottom = qz.top - box.top;
+          else area.top = Math.max(area.top, qz.bottom - box.top);
+        }
+        return area;
+      }
+
+      function fitPlaces(places, maxZoom, animate) {
+        var pts = places.map(function (p) { return [p.pinLat, p.pinLng]; });
+        var size = map.getSize();
+        var a = getClearArea(false);
+        var side = mqCompact.matches ? 34 : 60;
+        map.fitBounds(L.latLngBounds(pts), {
+          paddingTopLeft: [side, a.top + (mqCompact.matches ? 28 : 40)],
+          paddingBottomRight: [mqCompact.matches ? 60 : side, size.y - a.bottom + 26],
+          maxZoom: maxZoom,
+          animate: animate
+        });
+      }
+
+      // One-tap best view: frame every place in the current category
+      function fitBest(animate) {
+        markView('best');
+        if (!map || state.view !== 'map') return;
+        fitPlaces(getVisiblePlaces(), state.cat === 'all' ? 13 : 15, animate);
+      }
+
+      function focusPlace(place) {
+        markView(null);
+        var zoom = Math.max(map.getZoom(), place.lng < 126.6 ? 15 : 14);
+        var target = L.latLng(place.pinLat, place.pinLng);
+        if (mqCompact.matches) {
+          var a = getClearArea(true);
+          var size = map.getSize();
+          // +12: leave room for the name label above the pin
+          var offset = L.point(size.x / 2 - (a.left + a.right) / 2, size.y / 2 - (a.top + a.bottom) / 2 - 12);
+          target = map.unproject(map.project(target, zoom).add(offset), zoom);
+        }
+        map.flyTo(target, zoom, { duration: 0.45 });
       }
 
       function fitCityPlaces() {
         if (!map) return;
-        var pts = PLACES.filter(function (p) { return p.lng > 126.8; }).map(function (p) { return [p.pinLat, p.pinLng]; });
-        map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 13 });
-        elQzCity.classList.add('active');
-        elQzAll.classList.remove('active');
-      }
-
-      function fitCategory(cat) {
-        if (!map) return;
-        if (cat === 'all') { fitAllPlaces(); return; }
-        var vis = PLACES.filter(function (p) { return p.cat === cat; });
-        if (vis.length === 1) {
-          map.flyTo([vis[0].pinLat, vis[0].pinLng], 15, { duration: 0.45 });
-        } else {
-          var pts = vis.map(function (p) { return [p.pinLat, p.pinLng]; });
-          map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 14 });
-        }
-        elQzCity.classList.toggle('active', cat === 'gangnam');
-        elQzAll.classList.toggle('active', cat === 'all');
+        fitPlaces(PLACES.filter(function (p) { return p.lng > 126.8; }), 13);
+        markView('city');
       }
 
       function updateMapMarkers() {
@@ -1312,6 +1430,9 @@
         });
 
         elSidebar.appendChild(list);
+
+        var on = elChipStrip.querySelector('.chip-btn.active');
+        if (on) elChipStrip.scrollLeft = on.offsetLeft - (elChipStrip.clientWidth - on.offsetWidth) / 2;
       }
 
       function renderBoard() {
@@ -1407,7 +1528,8 @@
         if (gotoMap) {
           gotoMap.addEventListener('click', function () {
             setView('map', true);
-            if (map) map.flyTo([place.pinLat, place.pinLng], 15, { duration: 0.45 });
+            setExpanded(false);
+            if (map) focusPlace(place);
           });
         }
 
@@ -1424,19 +1546,72 @@
         renderSidebarAndChips();
         updateMapMarkers();
         if (map && state.view === 'map') {
-          var targetZoom = Math.max(map.getZoom(), place.lng < 126.6 ? 15 : 14);
-          map.flyTo([place.pinLat, place.pinLng], targetZoom, { duration: 0.45 });
+          focusPlace(place);
         }
         if (openDrawerFlag) {
           renderDrawer(place);
+          elDrawerBody.scrollTop = 0;
+          if (!elDrawer.classList.contains('open')) setExpanded(false);
           elDrawer.classList.add('open');
           elBackdrop.classList.add('open');
+          document.body.classList.add('sheet-open');
         }
       }
 
       function closeDrawer() {
         elDrawer.classList.remove('open');
         elBackdrop.classList.remove('open');
+        document.body.classList.remove('sheet-open');
+      }
+
+      function setExpanded(on) {
+        elDrawer.classList.toggle('expanded', on);
+        elHandle.setAttribute('aria-expanded', on ? 'true' : 'false');
+        elBackdrop.classList.toggle('pass', !on && state.view === 'map');
+        if (!on) elDrawerBody.scrollTop = 0;
+      }
+
+      // Swipe the sheet: up expands, down collapses, further down closes
+      function initSheetDrag() {
+        var drag = null;
+        elDrawer.addEventListener('pointerdown', function (e) {
+          if (!mqCompact.matches || mqSide.matches || !e.isPrimary || e.button) return;
+          var expanded = elDrawer.classList.contains('expanded');
+          if (expanded && elDrawerBody.contains(e.target)) return; // body scrolls when expanded
+          if (e.target.closest('.drawer-foot, .drawer-close')) return;
+          drag = { id: e.pointerId, y: e.clientY, h: elDrawer.offsetHeight, moved: false, expanded: expanded };
+        });
+        elDrawer.addEventListener('pointermove', function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dy = e.clientY - drag.y;
+          if (!drag.moved) {
+            if (Math.abs(dy) < 8) return;
+            drag.moved = true;
+            elDrawer.setPointerCapture(e.pointerId);
+            elDrawer.classList.add('dragging');
+          }
+          elDrawer.style.height = Math.max(80, Math.min(window.innerHeight * 0.88, drag.h - dy)) + 'px';
+        });
+        function end(e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var d = drag;
+          drag = null;
+          if (!d.moved) return;
+          var dy = e.type === 'pointercancel' ? 0 : e.clientY - d.y;
+          elDrawer.classList.remove('dragging');
+          void elDrawer.offsetHeight;
+          elDrawer.style.height = '';
+          if (dy < -40) setExpanded(true);
+          else if (dy > 40) {
+            if (d.expanded && dy < window.innerHeight * 0.5) setExpanded(false);
+            else closeDrawer();
+          }
+        }
+        elDrawer.addEventListener('pointerup', end);
+        elDrawer.addEventListener('pointercancel', end);
+        elHandle.addEventListener('click', function () {
+          setExpanded(!elDrawer.classList.contains('expanded'));
+        });
       }
 
       function setView(view, updateHash) {
@@ -1450,7 +1625,9 @@
         elViewBoard.classList.toggle('hidden', state.view !== 'board');
 
         if (state.view === 'map' && map) {
-          setTimeout(function () { map.invalidateSize(); }, 60);
+          map.invalidateSize({ pan: false });
+          updateMinZoom();
+          if (elQzBest.classList.contains('active')) fitBest(false);
         }
         if (updateHash) {
           var h = state.view === 'board' ? '#/board' : '#/map';
@@ -1466,7 +1643,7 @@
         renderSidebarAndChips();
         renderBoard();
         updateMapMarkers();
-        fitCategory(cat);
+        fitBest();
       }
 
       // Wire Controls
@@ -1485,9 +1662,12 @@
       });
 
       elQzCity.addEventListener('click', fitCityPlaces);
-      elQzAll.addEventListener('click', fitAllPlaces);
-      document.getElementById('zoom-in').addEventListener('click', function () { if (map) map.zoomIn(); });
-      document.getElementById('zoom-out').addEventListener('click', function () { if (map) map.zoomOut(); });
+      elQzBest.addEventListener('click', function () {
+        if (mqCompact.matches) closeDrawer();
+        fitBest();
+      });
+      document.getElementById('zoom-in').addEventListener('click', function () { if (map) { markView(null); map.zoomIn(); } });
+      document.getElementById('zoom-out').addEventListener('click', function () { if (map) { markView(null); map.zoomOut(); } });
       document.getElementById('drawer-close').addEventListener('click', closeDrawer);
       elBackdrop.addEventListener('click', closeDrawer);
 
@@ -1511,6 +1691,7 @@
       });
 
       // Boot
+      initSheetDrag();
       renderSidebarAndChips();
       renderBoard();
       initMap();
