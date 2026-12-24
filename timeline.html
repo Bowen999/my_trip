@@ -242,6 +242,22 @@
     }
     .pdf-pill:hover { background: #DBEAFE; border-color: var(--primary); text-decoration: none; }
 
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.12s;
+    }
+    .map-pill:hover { background: var(--primary-hover); text-decoration: none; color: #FFFFFF; }
+
     .pdf-missing {
       display: inline-flex;
       align-items: center;
@@ -874,7 +890,7 @@
       .agenda-top { flex-direction: column; align-items: flex-start; gap: 7px; }
       .agenda-actions { width: 100%; gap: 6px; }
 
-      .pdf-pill, .pdf-missing { min-height: 36px; padding: 5px 11px; font-size: 0.8rem; }
+      .pdf-pill, .pdf-missing, .map-pill { min-height: 36px; padding: 5px 11px; font-size: 0.8rem; }
       .pdf-hub > summary, summary { min-height: 40px; padding: 8px 11px; }
       .pdf-hub-link, .pdf-hub-missing, .pdf-hub-sea { min-height: 40px; padding: 7px 10px; font-size: 0.83rem; }
 
@@ -1355,12 +1371,12 @@
               <div class="agenda-top">
                 <div class="agenda-title">🚿 达拉休胶囊房 → 🏨 首尔龙山诺富特</div>
                 <div class="agenda-actions">
-                  <span class="badge badge-ok">已确认</span>
+                  <a class="map-pill" href="/my-trip/korea">🗺️ 首尔地图与行程 →</a>
                   <span class="pdf-missing" title="仅 HTML 确认邮件，无 PDF">📄 达拉休 暂缺</span>
                   <a class="pdf-pill" href="/my-trip/pdfs/novotel-seoul-1784534805.pdf" target="_blank" rel="noopener">📄 诺富特 PDF</a>
                 </div>
               </div>
-              <p class="agenda-line"><strong>达拉休（12/26 08:00–13:00）：</strong>先过韩国边检再入 T1 交通中心 1F 陆侧单人房洗漱；下午赴龙山诺富特住 2 晚。</p>
+              <p class="agenda-line"><strong>12/26：</strong>先过韩国边检再入 T1 交通中心 1F 达拉休洗漱（08:00–13:00），下午赴龙山诺富特；<strong>12/27：</strong>10:00 德希尔皮肤科（3F）+ 江南现代免税店。</p>
               <details>
                 <summary>详情 / 预订号与电话</summary>
                 <div class="details-body">

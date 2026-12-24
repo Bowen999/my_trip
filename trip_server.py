@@ -10,6 +10,8 @@ ROUTES = {
     "/guide/": "/guide.html",
     "/timeline": "/timeline.html",    # 41-day holiday calendar timeline & pre-trip checklist
     "/timeline/": "/timeline.html",
+    "/korea": "/korea.html",    # Seoul 3-day interactive travel map & route cards
+    "/korea/": "/korea.html",
     "/new-england": "/new-england.html",   # New England road trip (organiser edition only)
     "/new-england/": "/new-england.html",
     "/la": "/la.html",    # LA × Disneyland 4 days (single edition)
