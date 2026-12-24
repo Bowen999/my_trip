@@ -254,6 +254,28 @@ footer details.ph-box > summary small { font-weight: 500; opacity: .7; margin-le
 footer details.ph-box[open] > summary { border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); margin-bottom: 10px; }
 footer .ph-credits { margin: 6px 0 16px; padding-left: 1.2em; font-size: .78rem; line-height: 1.7; opacity: .9; }
 footer .ph-credits li { margin: 2px 0; }
+/* ---- guide-only collapsed PDF voucher drawers (mobile-first, 375px–430px safe) ---- */
+details.pdf-box { margin-top: 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-2); padding: 0 14px; min-width: 0; max-width: 100%; box-sizing: border-box; }
+details.pdf-box > summary { cursor: pointer; padding: 12px 0; min-height: 44px; font-weight: 700; font-size: .88rem; line-height: 1.5; color: var(--ink); list-style-position: inside; overflow-wrap: anywhere; }
+details.pdf-box > summary .pdf-cnt { display: inline-block; margin-left: 6px; font-size: .76rem; font-weight: 600; color: var(--ink-3); }
+details.pdf-box[open] > summary { border-bottom: 1px solid var(--rule-2); margin-bottom: 10px; }
+.pdf-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; min-width: 0; }
+.pdf-grp { padding: 0 0 10px; min-width: 0; }
+.pdf-grp h4 { font-size: .78rem; font-weight: 700; color: var(--ink-3); margin: 4px 0 6px; letter-spacing: .04em; }
+.pdf-link, .pdf-miss { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; min-height: 38px; max-width: 100%; min-width: 0; box-sizing: border-box; border-radius: 8px; font-size: .8rem; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; white-space: normal; }
+.pdf-link { background: var(--card); border: 1px solid color-mix(in srgb, var(--c, var(--forest)) 45%, var(--rule)); color: var(--ink); font-weight: 600; transition: transform .12s, border-color .12s; }
+.pdf-link:hover { border-color: var(--c, var(--forest)); transform: translateY(-1px); }
+.pdf-link .pdf-tag { flex: none; font-size: .72rem; font-weight: 700; color: var(--c, var(--forest)); white-space: nowrap; }
+.pdf-miss { background: transparent; border: 1px dashed var(--rule); color: var(--ink-3); }
+.pdf-miss .pdf-tag { flex: none; font-size: .7rem; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--rule-2); color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 760px) {
+  details.pdf-box { padding: 0 12px; }
+  .pdf-link, .pdf-miss { min-height: 44px; padding: 9px 12px; font-size: .84rem; }
+}
+@media (max-width: 480px) {
+  .pdf-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pdf-link, .pdf-miss { width: 100%; justify-content: flex-start; }
+}
 `;
 
 const spk = (target) => `<button class="spk" type="button" data-speak="${target}" aria-label="朗读这一部分" title="朗读这一部分">${ico('speaker')}</button>`;
@@ -382,6 +404,29 @@ function stayBox(d) {
   <ul class="h-pts">${h.pts.map((x) => `<li>${x}</li>`).join('')}</ul>
   ${h.addr ? `<div class="h-addr nosay"><span class="h-ad-l">给司机看的地址</span><span class="h-ad" id="${id}" lang="en">${h.addr}</span><span class="h-zh">${h.zh}</span><button class="pill" type="button" data-copy="${id}">${ico('copy')}复制地址</button></div>` : ''}</div>`;
 }
+function pdfPill(it) {
+  if (it.file) {
+    return `<a class="pdf-link" href="/my-trip/pdfs/${esc(it.file)}" target="_blank" rel="noopener"><span class="pdf-tag">📄 PDF</span><span>${esc(it.label)}</span></a>`;
+  }
+  return `<span class="pdf-miss"${it.why ? ` title="${esc(it.why)}"` : ''}><span class="pdf-tag">暂缺</span><span>${esc(it.label)}${it.why ? `（${esc(it.why)}）` : ''}</span></span>`;
+}
+function dayPdfBox(n) {
+  if (!GUIDE) return '';
+  const items = C.DAY_PDFS[n];
+  if (!items || !items.length) return '';
+  const have = items.filter((x) => x.file).length;
+  const miss = items.length - have;
+  const cnt = [have ? `${have} 份已备` : '', miss ? `${miss} 项暂缺` : ''].filter(Boolean).join(' · ');
+  return `<details class="pdf-box nosay"><summary><span>📄 本日订单凭证 PDF</span><span class="pdf-cnt">${cnt}（点击展开）</span></summary><div class="pdf-list">${items.map(pdfPill).join('')}</div></details>`;
+}
+function allPdfBox() {
+  if (!GUIDE) return '';
+  const all = C.ALL_PDF_GROUPS.flatMap((g) => g.items);
+  const have = all.filter((x) => x.file).length;
+  const miss = all.length - have;
+  const body = C.ALL_PDF_GROUPS.map((g) => `<div class="pdf-grp"><h4>${esc(g.g)}</h4><div class="pdf-list">${g.items.map(pdfPill).join('')}</div></div>`).join('');
+  return `<details class="pdf-box nosay" id="pdf-all"><summary><span>📄 全部东南亚段订单 PDF 凭证</span><span class="pdf-cnt">${have} 份已备 · ${miss} 项暂缺（点击展开）</span></summary>${body}</details>`;
+}
 function dayBody(d) {
   return `<div class="dday">
   ${capLine(d.photo, '')}
@@ -389,6 +434,7 @@ function dayBody(d) {
   ${phGallery([d.photo, ...(d.gallery || [])])}
   <ol class="tl">${d.steps.map(([t, x]) => `<li class="tl-i say"><span class="tl-t lbl">${t}</span><div class="tl-x">${hlSights(x)}</div></li>`).join('')}</ol>
   <div class="dgrid"><div class="dbox"><b class="l lbl">${ico('plane')}飞机</b>${hlSights(d.fly)}</div><div class="dbox"><b class="l lbl">${ico('car')}交通</b>${hlSights(d.ride)}</div><div class="dbox"><b class="l lbl">${ico('bed')}酒店</b>${stayBox(d)}</div><div class="dbox"><b class="l lbl">${ico('eat')}吃</b>${hlSights(d.eat)}</div></div>
+  ${dayPdfBox(d.n)}
   ${box('warn', '小心', 'warn', hlSights(d.warn))}
   ${box('alt', '备选方案', 'shuffle', hlSights(d.alt))}
   ${box('fun', '小 Tip', 'info', hlSights(d.fun))}
@@ -503,7 +549,7 @@ function chPlan() {
   if (!GUIDE) return chPlanT();
   const timeline = `<div class="when-line">${C.TIMELINE.map(([a, b]) => `<div class="wl say"><b class="lbl">${a}</b><p>${b}</p></div>`).join('')}</div>`;
   const flights = `<table class="price"><caption class="sr">飞行安排</caption>${C.FLIGHTS.map(([a, b, c]) => `<tr class="say"><td class="lbl">${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
-  <p class="note" style="margin-top:10px">航班时刻和航司会变,以出票信息为准。</p>`;
+  <p class="note" style="margin-top:10px">航班时刻和航司会变,以出票信息为准。</p>${allPdfBox()}`;
   return `<section class="block wrap ch-plan" id="plan" aria-labelledby="plan-h">
   ${chead('plan', '05', '第五部分 · 计划与准备', '出发前要做的事', '什么时候做什么、航班怎么订、行李里放什么。入境要求在页面顶部的「最新状态」。')}
   ${sec({ id: 'p-time', no: '5.1', title: '倒计时', sub: '从现在开始', body: timeline, open: true })}

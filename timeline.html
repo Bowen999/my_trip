@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026–2027 寒假行程日程表 · Edmonton 往返（12/24 – 02/02）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2026–2027 寒假行程（12/24 – 02/02）</title>
   <style>
     :root {
       --bg: #F8FAFC;
@@ -48,17 +48,23 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 68px;
+      scroll-padding-top: 64px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
-    body { margin: 0; padding: 0 0 64px; }
-    a { color: var(--primary); text-decoration: none; }
+    body {
+      margin: 0;
+      padding: 0 0 max(64px, env(safe-area-inset-bottom));
+      overflow-x: clip;
+    }
+    a { color: var(--primary); text-decoration: none; overflow-wrap: anywhere; }
     a:hover { text-decoration: underline; }
 
     code, .mono {
@@ -126,7 +132,7 @@
       padding: 24px 20px 0;
     }
 
-    section { margin-top: 40px; }
+    section { margin-top: 38px; }
     section:first-of-type { margin-top: 0; }
 
     .section-head {
@@ -135,26 +141,26 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 9px;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border-strong);
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
 
-    .section-sub { font-size: 0.84rem; color: var(--text-muted); }
+    .section-sub { font-size: 0.83rem; color: var(--text-muted); }
 
     /* Hero & 4-Phase Strip */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px 24px 20px;
+      padding: 22px 24px 20px;
       box-shadow: var(--shadow);
     }
 
@@ -164,22 +170,22 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .hero h1 {
-      margin: 0 0 5px;
-      font-size: 1.5rem;
+      margin: 0 0 4px;
+      font-size: 1.48rem;
       line-height: 1.28;
       letter-spacing: -0.02em;
     }
 
     .hero-meta { margin: 0; font-size: 0.89rem; color: var(--text-muted); }
 
-    .tz-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .tz-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tz-chip {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: var(--surface-soft);
       color: var(--text-body);
       padding: 2px 8px;
@@ -198,7 +204,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 13px;
+      padding: 11px 13px;
       color: inherit;
       transition: border-color 0.15s, transform 0.15s;
     }
@@ -214,11 +220,11 @@
       padding: 1px 7px;
       border-radius: 999px;
     }
-    .phase-dt { font-family: var(--mono); font-size: 0.79rem; color: var(--text-muted); margin-left: 5px; }
+    .phase-dt { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-left: 5px; }
     .phase-title { font-weight: 700; font-size: 0.94rem; margin: 5px 0 2px; }
     .phase-route { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
 
-    /* PDF Pill Button & Quick Hub Drawer */
+    /* PDF Pill Buttons, Missing Placeholders & Quick Hub */
     .pdf-row {
       display: flex;
       flex-wrap: wrap;
@@ -230,7 +236,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--primary);
       background: var(--primary-bg);
@@ -246,6 +252,21 @@
       text-decoration: none;
     }
 
+    .pdf-missing {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: default;
+    }
+
     .pdf-hub {
       margin-top: 14px;
       background: var(--bg);
@@ -254,7 +275,7 @@
     }
     .pdf-hub > summary {
       padding: 10px 14px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text);
     }
     .pdf-hub-grid {
@@ -265,7 +286,7 @@
     }
     .pdf-hub-col h4 {
       margin: 0 0 7px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       font-weight: 700;
     }
@@ -283,7 +304,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 7px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--text);
       transition: border-color 0.12s, background 0.12s;
     }
@@ -293,10 +314,31 @@
       color: var(--primary);
       text-decoration: none;
     }
+    .pdf-hub-missing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 9px;
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
     .pdf-hub-meta {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pdf-hub-meta-miss {
+      font-size: 0.71rem;
       color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
       white-space: nowrap;
     }
 
@@ -407,7 +449,11 @@
       text-align: center;
     }
 
-    .cal-scroll { overflow-x: auto; }
+    .cal-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
     .cal-board { min-width: 784px; }
 
     .cal-dow-row {
@@ -602,6 +648,7 @@
       background: #F8FBFF;
     }
 
+    .agenda-row > div, .mini-card, .phase-pill, .ms-item { min-width: 0; }
     .agenda-when { border-right: 1px solid var(--border); padding-right: 12px; }
     .agenda-date { font-family: var(--mono); font-weight: 700; font-size: 0.9rem; color: var(--primary); line-height: 1.3; }
     .agenda-time { font-family: var(--mono); font-size: 0.81rem; color: var(--text-body); margin-top: 2px; line-height: 1.4; }
@@ -675,7 +722,7 @@
       background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
       color: #FFFFFF;
       border-radius: 13px;
-      padding: 18px 20px;
+      padding: 17px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -683,7 +730,7 @@
       gap: 12px;
       margin-bottom: 12px;
     }
-    .sea-hero h4 { margin: 0 0 3px; font-size: 1.05rem; color: #FFFFFF; }
+    .sea-hero h4 { margin: 0 0 3px; font-size: 1.04rem; color: #FFFFFF; }
     .sea-hero p { margin: 0; font-size: 0.85rem; color: #DBEAFE; }
 
     .sea-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -726,12 +773,7 @@
     .mini-line { margin: 0 0 4px; font-size: 0.86rem; color: var(--text-body); }
     .mini-line:last-of-type { margin-bottom: 0; }
 
-    .school-strip {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 6px;
-    }
+    .school-strip { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
     .school-row {
       background: var(--violet-bg);
       border: 1px solid var(--violet-border);
@@ -855,24 +897,108 @@
     }
 
     @media (max-width: 640px) {
-      .container { padding: 14px 12px 0; }
-      .hero { padding: 18px 16px; }
-      .hero h1 { font-size: 1.26rem; }
+      html { font-size: 14.5px; scroll-padding-top: 58px; }
+      .nav-inner {
+        height: 48px;
+        padding: 0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+        justify-content: flex-start;
+      }
       .nav-brand { display: none; }
-      .nav-inner { padding: 0 8px; justify-content: center; }
-      .route-strip { grid-template-columns: 1fr; }
-      .agenda-row { grid-template-columns: 1fr; gap: 8px; padding: 12px 13px; }
+      .nav-links {
+        width: 100%;
+        gap: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-links a {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+        font-size: 0.86rem;
+      }
+
+      .container {
+        padding: 14px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      }
+      section { margin-top: 28px; }
+      .hero { padding: 16px 14px; border-radius: 14px; }
+      .hero h1 { font-size: 1.24rem; }
+      .route-strip { grid-template-columns: 1fr; gap: 8px; }
+      .phase-pill { padding: 11px 12px; }
+
+      /* Touch-friendly controls & PDF pills */
+      .sched-toolbar { gap: 8px; }
+      .seg-control { width: 100%; }
+      .seg-btn { flex: 1; min-height: 38px; padding: 7px 10px; font-size: 0.85rem; }
+      .month-filters { width: 100%; gap: 6px; }
+      .m-btn { min-height: 36px; padding: 6px 12px; font-size: 0.82rem; }
+
+      /* Compact mobile spanning-bar calendar (scroll strictly inside .cal-scroll) */
+      .cal-board { min-width: 616px; }
+      .cal-week-row { min-height: 88px; }
+      .cal-week-row.quiet-week-row { min-height: 68px; }
+      .cal-day-hdr { min-height: 28px; padding: 2px 5px; font-size: 0.74rem; }
+      .span-bar { min-height: 26px; padding: 3px 6px; font-size: 0.72rem; }
+      .selected-bar { padding: 9px 12px; font-size: 0.83rem; }
+      .selected-bar-btn { min-height: 36px; padding: 6px 12px; }
+
+      /* Clean stacked schedule & SE Asia cards */
+      .agenda-row { grid-template-columns: 1fr; gap: 8px; padding: 13px 13px; }
       .agenda-when {
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding-right: 0;
-        padding-bottom: 6px;
+        padding-bottom: 7px;
         display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
-        gap: 8px;
+        align-items: center;
+        gap: 6px 10px;
       }
+      .agenda-time { margin-top: 0; }
       .agenda-tz { margin-top: 0; }
+      .agenda-top { flex-direction: column; align-items: flex-start; gap: 7px; }
+      .agenda-actions, .pdf-row { width: 100%; gap: 6px; }
+
+      .pdf-pill, .pdf-missing {
+        min-height: 36px;
+        padding: 5px 11px;
+        font-size: 0.8rem;
+      }
+      .pdf-hub > summary, summary { min-height: 40px; padding: 8px 11px; }
+      .pdf-hub-link, .pdf-hub-missing { min-height: 40px; padding: 7px 10px; font-size: 0.83rem; }
+
+      .sea-hero { padding: 16px 14px; }
+      .sea-actions { width: 100%; }
+      .btn-sea, .btn-sea-ghost { flex: 1; justify-content: center; min-height: 42px; padding: 9px 12px; }
+
+      /* Zero-horizontal-scroll stacked Entry Table on narrow phones */
+      .table-wrap { overflow-x: visible; }
+      .entry-table { min-width: 0; }
+      .entry-table thead { display: none; }
+      .entry-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 3px 10px;
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .entry-table tbody tr:last-child { border-bottom: none; }
+      .entry-table tbody td { border: none; padding: 0; font-size: 0.84rem; }
+      .entry-table tbody td:nth-child(1) { grid-column: 1; font-size: 0.9rem; }
+      .entry-table tbody td:nth-child(2) { grid-column: 2; color: var(--text-muted); font-size: 0.78rem; align-self: center; }
+      .entry-table tbody td:nth-child(3) { grid-column: 1 / -1; color: var(--text-body); }
+      .entry-table tbody td:nth-child(4) { grid-column: 1; color: var(--text-muted); font-size: 0.8rem; align-self: center; }
+      .entry-table tbody td:nth-child(5) { grid-column: 2; justify-self: end; font-weight: 600; }
+
+      /* Touch-friendly checklist controls */
+      .checklist-toolbar { padding: 11px 12px; gap: 9px; }
+      .filter-pills { width: 100%; gap: 6px; }
+      .filter-btn { min-height: 36px; padding: 6px 11px; font-size: 0.81rem; }
+      .progress-box { width: 100%; justify-content: space-between; }
+      .btn-reset { min-height: 36px; padding: 6px 10px; }
+      .check-item { padding: 12px 13px; gap: 11px; }
+      .check-item input[type="checkbox"] { width: 22px; height: 22px; }
+      .confirm-panel { padding: 14px 15px; }
     }
 
     @media print {
@@ -894,14 +1020,14 @@
   <!-- Sticky Navigation -->
   <nav class="top-nav" aria-label="主导航">
     <div class="nav-inner">
-      <div class="nav-brand">2026–2027 寒假行程</div>
+      <div class="nav-brand">2026–2027 寒假</div>
       <div class="nav-links">
-        <a href="#overview">路线总览</a>
-        <a href="#timeline">日程表</a>
-        <a href="#se-asia">东南亚专页</a>
-        <a href="#checklist">行前清单</a>
+        <a href="#overview">概览</a>
+        <a href="#timeline">日程</a>
+        <a href="#se-asia">东南亚</a>
+        <a href="#checklist">清单</a>
         <a href="#pending">待确认</a>
-        <a href="#pdf-hub">📄 订单 PDF</a>
+        <a href="#pdf-hub">📄 PDF</a>
       </div>
     </div>
   </nav>
@@ -913,8 +1039,8 @@
       <div class="hero">
         <div class="hero-top">
           <div>
-            <h1>2026–2027 寒假行程总览 · Edmonton 往返</h1>
-            <p class="hero-meta">2026/12/24 – 2027/02/02（共 41 天）· 含 02/08 PhD Candidacy Exam · 全程按<strong>当地时间</strong>标注</p>
+            <h1>2026–2027 寒假行程</h1>
+            <p class="hero-meta">12/24 – 02/02 · 41 天 · 含 02/08 PhD Candidacy · 当地时间</p>
             <div class="tz-row">
               <span class="tz-chip">YEG UTC-6</span>
               <span class="tz-chip">YVR UTC-7</span>
@@ -922,65 +1048,73 @@
               <span class="tz-chip">首尔 UTC+9</span>
             </div>
           </div>
-          <span class="badge badge-ok">实时核验：2026/12/24</span>
+          <span class="badge badge-ok">已核验 12/24</span>
         </div>
 
         <div class="route-strip">
           <a class="phase-pill" href="#phase-1">
-            <div><span class="phase-num">阶段 1</span><span class="phase-dt">12/24 – 12/28</span></div>
-            <div class="phase-title">去程经首尔回国</div>
-            <div class="phase-route">YEG → YVR → 首尔（2 晚）→ 天津</div>
+            <div><span class="phase-num">1</span><span class="phase-dt">12/24 – 12/28</span></div>
+            <div class="phase-title">去程经首尔</div>
+            <div class="phase-route">YEG → YVR → 首尔 → 天津</div>
           </a>
           <a class="phase-pill" href="#phase-2">
-            <div><span class="phase-num">阶段 2</span><span class="phase-dt">12/28 – 01/23</span></div>
-            <div class="phase-title">国内探亲休整</div>
-            <div class="phase-route">天津 → G1081 → 山东滕州（26 天）</div>
+            <div><span class="phase-num">2</span><span class="phase-dt">12/29 – 01/23</span></div>
+            <div class="phase-title">滕州休整</div>
+            <div class="phase-route">天津 → G1081 → 滕州</div>
           </a>
           <a class="phase-pill" href="#se-asia">
-            <div><span class="phase-num">阶段 3</span><span class="phase-dt">01/24 – 02/01</span></div>
-            <div class="phase-title">东南亚 9 日 7 人团</div>
-            <div class="phase-route">广州汇合 → 吉隆坡 → 新加坡 → 巴厘岛</div>
+            <div><span class="phase-num">3</span><span class="phase-dt">01/24 – 02/01</span></div>
+            <div class="phase-title">东南亚 7 人团</div>
+            <div class="phase-route">广州 → 吉隆坡 → 新加坡 → 巴厘岛</div>
           </a>
           <a class="phase-pill" href="#phase-4">
-            <div><span class="phase-num">阶段 4</span><span class="phase-dt">02/01 – 02/08</span></div>
-            <div class="phase-title">返程回埃德蒙顿</div>
-            <div class="phase-route">DPS → 香港 → 温哥华 → YEG（2/8 考试）</div>
+            <div><span class="phase-num">4</span><span class="phase-dt">02/01 – 02/08</span></div>
+            <div class="phase-title">返程</div>
+            <div class="phase-route">巴厘岛 → 香港 → 温哥华 → YEG</div>
           </a>
         </div>
 
-        <!-- Collapsible All-16-PDF Quick Hub -->
+        <!-- Collapsible All-Orders PDF Hub (16 PDFs + 8 Missing) -->
         <details class="pdf-hub" id="pdf-hub">
-          <summary>📄 全部 PDF 订单快速入口（共 16 份 · 机场/酒店值机一键打开）</summary>
+          <summary>📄 全部订单 PDF（16 份已备 · 8 项暂缺）</summary>
           <div class="pdf-hub-grid">
             <div class="pdf-hub-col">
-              <h4>阶段 1 · 去程首尔（3 份）</h4>
+              <h4>去程与国内（3 已备 · 4 暂缺）</h4>
               <div class="pdf-hub-list">
                 <a class="pdf-hub-link" href="/my-trip/pdfs/ws321-tw532-yeg-icn.pdf" target="_blank" rel="noopener"><span>✈️ WS321 + TW532（YEG→ICN）</span><span class="pdf-hub-meta">PDF</span></a>
+                <div class="pdf-hub-missing" title="邮箱仅 JPG 图片，无 PDF"><span>🎫 WS321 登机牌（仅 JPG）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
+                <div class="pdf-hub-missing" title="仅 HTML 确认邮件，无 PDF"><span>🚿 达拉休胶囊房（26197878）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
                 <a class="pdf-hub-link" href="/my-trip/pdfs/novotel-seoul-1784534805.pdf" target="_blank" rel="noopener"><span>🏨 首尔龙山诺富特（12/26–28）</span><span class="pdf-hub-meta">PDF</span></a>
                 <a class="pdf-hub-link" href="/my-trip/pdfs/gs7994-icn-tsn.pdf" target="_blank" rel="noopener"><span>✈️ GS7994（首尔→天津）</span><span class="pdf-hub-meta">PDF</span></a>
+                <div class="pdf-hub-missing" title="携程截图，无 PDF"><span>🏨 宜必思天津（12/28–29）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
+                <div class="pdf-hub-missing" title="12306 电子车票，无 PDF"><span>🚄 高铁 G1081（天津→滕州）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
               </div>
             </div>
             <div class="pdf-hub-col">
-              <h4>阶段 3 · 东南亚 7 人团（10 份）</h4>
+              <h4>东南亚 7 人团（10 已备 · 3 暂缺）</h4>
               <div class="pdf-hub-list">
-                <a class="pdf-hub-link" href="/my-trip/pdfs/cz3258-cz3047-xuz-kul-4pax.pdf" target="_blank" rel="noopener"><span>✈️ 徐州 4 人（CZ3258+CZ3047）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/cz2124-cz3047-tsn-kul-xinrui.pdf" target="_blank" rel="noopener"><span>✈️ 天津王欣蕊（CZ2124+CZ3047）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/kl-journal-triple-caixia.pdf" target="_blank" rel="noopener"><span>🏨 KL Journal 三人房（李彩霞）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/kl-journal-king-bowen-xinrui.pdf" target="_blank" rel="noopener"><span>🏨 KL Journal 大床（博文/欣蕊）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/kl-journal-king-taiming-xiuping.pdf" target="_blank" rel="noopener"><span>🏨 KL Journal 大床（泰明/秀萍）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/scoot-tr443-tr282-5pax.pdf" target="_blank" rel="noopener"><span>✈️ 酷航 5 人（GG4GPX · 20kg）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/scoot-tr443-tr282-2pax.pdf" target="_blank" rel="noopener"><span>✈️ 酷航 2 人（H64HQY · 无托运）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/cz3258-cz3047-xuz-kul-4pax.pdf" target="_blank" rel="noopener"><span>✈️ 徐州 4 人（CZ3258+3047）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/cz2124-cz3047-tsn-kul-xinrui.pdf" target="_blank" rel="noopener"><span>✈️ 天津欣蕊（CZ2124+3047）</span><span class="pdf-hub-meta">PDF</span></a>
+                <div class="pdf-hub-missing" title="截图订单 1128151870772022，无 PDF"><span>✈️ 太原 2 人（CZ3702+3047）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
+                <div class="pdf-hub-missing" title="截图订单 3 间，无 PDF"><span>🏨 广州桔子水晶（3 间）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/kl-journal-triple-caixia.pdf" target="_blank" rel="noopener"><span>🏨 KL Journal 三人房（彩霞）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/kl-journal-king-bowen-xinrui.pdf" target="_blank" rel="noopener"><span>🏨 KL Journal 大床（博文）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/kl-journal-king-taiming-xiuping.pdf" target="_blank" rel="noopener"><span>🏨 KL Journal 大床（泰明）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/scoot-tr443-tr282-5pax.pdf" target="_blank" rel="noopener"><span>✈️ 酷航 5 人（GG4GPX）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/scoot-tr443-tr282-2pax.pdf" target="_blank" rel="noopener"><span>✈️ 酷航 2 人（H64HQY）</span><span class="pdf-hub-meta">PDF</span></a>
                 <a class="pdf-hub-link" href="/my-trip/pdfs/sg-grandpark-triple-caixia.pdf" target="_blank" rel="noopener"><span>🏨 新加坡 Grand Park 三人房</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/sg-grandpark-king-bowen-xinrui.pdf" target="_blank" rel="noopener"><span>🏨 新加坡 Grand Park（博文/欣蕊）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/sg-grandpark-king-taiming-xiuping.pdf" target="_blank" rel="noopener"><span>🏨 新加坡 Grand Park（泰明/秀萍）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/sg-grandpark-king-bowen-xinrui.pdf" target="_blank" rel="noopener"><span>🏨 新加坡 Grand Park（博文）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/sg-grandpark-king-taiming-xiuping.pdf" target="_blank" rel="noopener"><span>🏨 新加坡 Grand Park（泰明）</span><span class="pdf-hub-meta">PDF</span></a>
+                <div class="pdf-hub-missing" title="Casanela 别墅待核实，1/31 机场酒店待订"><span>🌴 巴厘岛住宿（别墅 / 机场）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
               </div>
             </div>
             <div class="pdf-hub-col">
-              <h4>阶段 4 · 返程回加 / 济宁（3 份）</h4>
+              <h4>返程（3 已备 · 1 暂缺）</h4>
               <div class="pdf-hub-list">
-                <a class="pdf-hub-link" href="/my-trip/pdfs/cz626-cz3953-dps-jng-3pax.pdf" target="_blank" rel="noopener"><span>✈️ 家人 3 人返济宁（CZ626+3953）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/hx706-hx080-ws318-dps-yeg-2pax.pdf" target="_blank" rel="noopener"><span>✈️ 返加联程（HX706+HX080+WS318）</span><span class="pdf-hub-meta">PDF</span></a>
-                <a class="pdf-hub-link" href="/my-trip/pdfs/radisson-blu-yvr-78040170.pdf" target="_blank" rel="noopener"><span>🏨 温哥华 Radisson Blu（02/01–02）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/cz626-cz3953-dps-jng-3pax.pdf" target="_blank" rel="noopener"><span>✈️ 济宁 3 人（CZ626+3953）</span><span class="pdf-hub-meta">PDF</span></a>
+                <div class="pdf-hub-missing" title="待核实出票"><span>✈️ 太原 2 人（CZ626+3701）</span><span class="pdf-hub-meta-miss">暂缺</span></div>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/hx706-hx080-ws318-dps-yeg-2pax.pdf" target="_blank" rel="noopener"><span>✈️ 返加联程（HX706/080+WS318）</span><span class="pdf-hub-meta">PDF</span></a>
+                <a class="pdf-hub-link" href="/my-trip/pdfs/radisson-blu-yvr-78040170.pdf" target="_blank" rel="noopener"><span>🏨 温哥华 Radisson Blu</span><span class="pdf-hub-meta">PDF</span></a>
               </div>
             </div>
           </div>
@@ -988,19 +1122,19 @@
       </div>
     </section>
 
-    <!-- 2. Calendar Schedule (Continuous Spanning Bars) + Concise Daily Agenda -->
+    <!-- 2. Calendar Schedule + Concise Daily Agenda -->
     <section id="timeline">
       <div class="section-head">
-        <h2>完整行程日程表</h2>
-        <span class="section-sub">点击月历任意长条或日期，直达下方精简日程与 PDF 凭证</span>
+        <h2>日程表</h2>
+        <span class="section-sub">点击长条或日期定位详情</span>
       </div>
 
       <div class="sched-toolbar">
-        <div class="seg-control" role="tablist" aria-label="日程视图切换">
-          <button type="button" class="seg-btn active" data-view="calendar" role="tab" aria-selected="true">📅 日程表视图</button>
-          <button type="button" class="seg-btn" data-view="agenda" role="tab" aria-selected="false">📋 详细每日日程表</button>
+        <div class="seg-control" role="tablist" aria-label="视图切换">
+          <button type="button" class="seg-btn active" data-view="calendar" role="tab" aria-selected="true">📅 月历</button>
+          <button type="button" class="seg-btn" data-view="agenda" role="tab" aria-selected="false">📋 每日日程</button>
         </div>
-        <div class="month-filters" id="month-filter-bar" role="group" aria-label="按月份筛选周历">
+        <div class="month-filters" id="month-filter-bar" role="group" aria-label="月份筛选">
           <button type="button" class="m-btn active" data-month="all">全部</button>
           <button type="button" class="m-btn" data-month="dec">12 月</button>
           <button type="button" class="m-btn" data-month="jan">1 月</button>
@@ -1009,7 +1143,7 @@
       </div>
 
       <div class="cal-legend" id="cal-legend">
-        <span class="legend-item"><span class="legend-dot" style="background:#5EEAD4;border:1px solid #0F766E;"></span>滕州休整长条</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#5EEAD4;border:1px solid #0F766E;"></span>滕州休整</span>
         <span class="legend-item"><span class="legend-dot" style="background:#1E3A8A;"></span>航班</span>
         <span class="legend-item"><span class="legend-dot" style="background:#059669;"></span>住宿</span>
         <span class="legend-item"><span class="legend-dot" style="background:#4338CA;"></span>高铁</span>
@@ -1021,9 +1155,9 @@
 
       <!-- 8-Week Sun–Sat Continuous Spanning-Bar Calendar -->
       <div class="cal-panel" id="calendar-panel">
-        <div class="cal-mobile-hint">← 左右滑动查看完整周历 · 点击任意长条定位当天详情 →</div>
+        <div class="cal-mobile-hint">← 左右滑动查看周历 · 点击长条定位详情 →</div>
         <div class="cal-scroll">
-          <div class="cal-board" role="grid" aria-label="2026年12月至2027年2月多日横跨日程表">
+          <div class="cal-board" role="grid" aria-label="寒假行程月历">
             <div class="cal-dow-row">
               <div class="cal-dow wknd">周日</div>
               <div class="cal-dow">周一</div>
@@ -1034,7 +1168,7 @@
               <div class="cal-dow wknd">周六</div>
             </div>
 
-            <!-- Week 1: Dec 20 (Sun) – Dec 26 (Sat), 2026 -->
+            <!-- Week 1: Dec 20 – Dec 26, 2026 -->
             <div class="cal-week-row" data-months="dec">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell wknd is-muted"></div>
@@ -1050,20 +1184,20 @@
                 <div class="cal-day-hdr is-muted" style="grid-column:2;"><span>21</span></div>
                 <div class="cal-day-hdr is-muted" style="grid-column:3;"><span>22</span></div>
                 <div class="cal-day-hdr is-muted" style="grid-column:4;"><span>23</span></div>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-1224" data-label="12/24（周四）WS321 16:15 YEG→YVR + 晚间 TW532 人工柜台"><span>24</span><span class="cal-loc">YEG→YVR</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-1225" data-label="12/25（周五）TW532 01:15 YVR→ICN"><span>25</span><span class="cal-loc">飞行中</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-1226" data-label="12/26（周六）抵首尔 · 达拉休胶囊房 08:00–13:00 · 龙山诺富特"><span>26</span><span class="cal-loc">首尔</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-1224" data-label="12/24 WS321 YEG→YVR · 晚间 TW532 柜台"><span>24</span><span class="cal-loc">YEG→YVR</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-1225" data-label="12/25 TW532 01:15 YVR→ICN"><span>25</span><span class="cal-loc">飞行中</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-1226" data-label="12/26 抵首尔 · 达拉休 08:00–13:00 · 诺富特"><span>26</span><span class="cal-loc">首尔</span></button>
 
-                <button type="button" class="span-bar bar-hotel cont-right" style="grid-column:7 / span 1;grid-row:2;" data-target="day-1226" data-label="12/26–12/28 首尔龙山诺富特（2 晚）">🏨 首尔诺富特（2 晚）→</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:5 / span 1;grid-row:3;" data-target="day-1224" data-label="12/24 16:15 WS321 埃德蒙顿→温哥华">✈️ WS321 16:15</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:6 / span 1;grid-row:3;" data-target="day-1225" data-label="12/25 01:15 TW532 温哥华→首尔 ICN">✈️ TW532 01:15</button>
+                <button type="button" class="span-bar bar-hotel cont-right" style="grid-column:7 / span 1;grid-row:2;" data-target="day-1226" data-label="12/26–28 首尔龙山诺富特（2 晚）">🏨 首尔诺富特 →</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:5 / span 1;grid-row:3;" data-target="day-1224" data-label="12/24 16:15 WS321 YEG→YVR">✈️ WS321 16:15</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:6 / span 1;grid-row:3;" data-target="day-1225" data-label="12/25 01:15 TW532 YVR→ICN">✈️ TW532 01:15</button>
                 <button type="button" class="span-bar bar-hotel" style="grid-column:7 / span 1;grid-row:3;" data-target="day-1226" data-label="12/26 08:00–13:00 仁川 T1 达拉休胶囊房">🚿 达拉休 08:00–13:00</button>
-                <button type="button" class="span-bar bar-acad" style="grid-column:5 / span 1;grid-row:4;" data-target="day-1225" data-label="12/24 22:15–00:15 YVR 人工柜台值机 TW532">🧳 22:15 TW532柜台</button>
+                <button type="button" class="span-bar bar-acad" style="grid-column:5 / span 1;grid-row:4;" data-target="day-1225" data-label="12/24 22:15–00:15 YVR 人工柜台办 TW532">🧳 22:15 TW532柜台</button>
                 <button type="button" class="span-bar bar-deadline" style="grid-column:6 / span 1;grid-row:4;" data-target="day-1226" data-label="12/25 18:00 KST 达拉休免费取消截止">⚠️ 18:00 胶囊退改止</button>
               </div>
             </div>
 
-            <!-- Week 2: Dec 27 (Sun), 2026 – Jan 2 (Sat), 2027 -->
+            <!-- Week 2: Dec 27, 2026 – Jan 2, 2027 -->
             <div class="cal-week-row" data-months="dec jan">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell wknd"></div>
@@ -1075,25 +1209,25 @@
                 <div class="cal-bg-cell month-jan wknd"></div>
               </div>
               <div class="cal-fg-grid">
-                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-1226" data-label="12/27（周日）首尔自由行 · 住龙山诺富特"><span>27</span><span class="cal-loc">首尔</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-1228" data-label="12/28（周一）GS7994 首尔→天津 + 住宜必思"><span>28</span><span class="cal-loc">ICN→天津</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-1229" data-label="12/29（周二）G1081 天津南→滕州东"><span>29</span><span class="cal-loc">天津→滕州</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-cn-stay" data-label="12/29 – 01/23 山东滕州探亲休整"><span>30</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="12/29 – 01/23 山东滕州探亲休整"><span>31</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-cn-stay" data-label="01/01（周五）2027 元旦 · 滕州休整"><span>1/1</span><span class="cal-month-badge">2027·1月</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-cn-stay" data-label="12/29 – 01/23 山东滕州探亲休整"><span>2</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-1226" data-label="12/27 首尔 · 诺富特"><span>27</span><span class="cal-loc">首尔</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-1228" data-label="12/28 GS7994 首尔→天津 · 宜必思"><span>28</span><span class="cal-loc">ICN→天津</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-1229" data-label="12/29 G1081 天津南→滕州东"><span>29</span><span class="cal-loc">天津→滕州</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州休整"><span>30</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州休整"><span>31</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-cn-stay" data-label="01/01 元旦 · 滕州休整"><span>1/1</span><span class="cal-month-badge">2027·1月</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州休整"><span>2</span></button>
 
-                <button type="button" class="span-bar bar-hotel cont-left" style="grid-column:1 / span 2;grid-row:2;" data-target="day-1226" data-label="12/26–12/28 首尔龙山诺富特（12/28 退房）">← 🏨 首尔龙山诺富特（12/28 退房）</button>
-                <button type="button" class="span-bar bar-tengzhou cont-right" style="grid-column:3 / span 5;grid-row:2;" data-target="day-cn-stay" data-label="12/29 – 01/23 山东滕州探亲休整（共 26 天）">🏡 滕州探亲休整 · 12/29 下午抵滕 → 01/23（共 26 天）→</button>
+                <button type="button" class="span-bar bar-hotel cont-left" style="grid-column:1 / span 2;grid-row:2;" data-target="day-1226" data-label="12/26–28 首尔龙山诺富特（12/28 退房）">← 🏨 首尔诺富特（12/28 退房）</button>
+                <button type="button" class="span-bar bar-tengzhou cont-right" style="grid-column:3 / span 5;grid-row:2;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州休整">🏡 滕州休整（12/29 → 01/23）→</button>
 
                 <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:3;" data-target="day-1228" data-label="12/28 12:00 GS7994 首尔→天津">✈️ GS7994 12:00</button>
                 <button type="button" class="span-bar bar-train" style="grid-column:3 / span 1;grid-row:3;" data-target="day-1229" data-label="12/29 12:40 G1081 天津南→滕州东">🚄 G1081 12:40</button>
-                <button type="button" class="span-bar bar-acad" style="grid-column:6 / span 1;grid-row:3;" data-target="day-cn-stay" data-label="2027/01/01 元旦">🎉 2027 元旦</button>
-                <button type="button" class="span-bar bar-hotel" style="grid-column:2 / span 1;grid-row:4;" data-target="day-1228" data-label="12/28–29 宜必思天津（1 晚）">🏨 宜必思天津</button>
+                <button type="button" class="span-bar bar-acad" style="grid-column:6 / span 1;grid-row:3;" data-target="day-cn-stay" data-label="2027/01/01 元旦">🎉 元旦</button>
+                <button type="button" class="span-bar bar-hotel" style="grid-column:2 / span 1;grid-row:4;" data-target="day-1228" data-label="12/28–29 宜必思天津">🏨 宜必思天津</button>
               </div>
             </div>
 
-            <!-- Week 3: Jan 3 (Sun) – Jan 9 (Sat), 2027 -->
+            <!-- Week 3: Jan 3 – Jan 9, 2027 -->
             <div class="cal-week-row quiet-week-row" data-months="jan">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell month-jan wknd"></div>
@@ -1105,20 +1239,20 @@
                 <div class="cal-bg-cell month-jan wknd"></div>
               </div>
               <div class="cal-fg-grid">
-                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>3</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>4</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>5</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>6</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>7</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>8</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-cn-stay" data-label="01/03 – 01/09 滕州探亲休整"><span>9</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>3</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>4</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>5</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>6</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>7</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>8</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-cn-stay" data-label="01/03–09 滕州休整"><span>9</span></button>
 
-                <button type="button" class="span-bar bar-tengzhou cont-left cont-right" style="grid-column:1 / span 7;grid-row:2;" data-target="day-cn-stay" data-label="12/29 – 01/23 山东滕州探亲休整（持续中）">← 🏡 滕州探亲休整（持续中）→</button>
-                <button type="button" class="span-bar bar-acad" style="grid-column:2 / span 3;grid-row:3;" data-target="chk-v3-cz" data-label="1 月初：致电南航 95539 复核广州过夜直挂">📞 可致电南航 95539 复核广州过夜直挂</button>
+                <button type="button" class="span-bar bar-tengzhou cont-left cont-right" style="grid-column:1 / span 7;grid-row:2;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州休整">← 🏡 滕州休整 →</button>
+                <button type="button" class="span-bar bar-acad" style="grid-column:2 / span 3;grid-row:3;" data-target="chk-v3-cz" data-label="致电南航 95539 复核广州过夜直挂">📞 南航 95539 核广州直挂</button>
               </div>
             </div>
 
-            <!-- Week 4: Jan 10 (Sun) – Jan 16 (Sat), 2027 -->
+            <!-- Week 4: Jan 10 – Jan 16, 2027 -->
             <div class="cal-week-row quiet-week-row" data-months="jan">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell month-jan wknd"></div>
@@ -1130,21 +1264,21 @@
                 <div class="cal-bg-cell month-jan wknd"></div>
               </div>
               <div class="cal-fg-grid">
-                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-cn-stay" data-label="01/10 起办理 7 人印尼 e-VOA 与 Love Bali 税"><span>10</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-cn-stay" data-label="01/10 – 01/20 滕州筹备期"><span>11</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-cn-stay" data-label="01/10 – 01/20 滕州筹备期"><span>12</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-cn-stay" data-label="01/10 – 01/20 滕州筹备期"><span>13</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="01/10 – 01/20 滕州筹备期"><span>14</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="chk-v3-proposal" data-label="1 月中旬：留意 PhD Candidacy Proposal 截止"><span>15</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-cn-stay" data-label="01/10 – 01/20 滕州筹备期"><span>16</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-cn-stay" data-label="01/10 起办印尼 e-VOA & Love Bali"><span>10</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-cn-stay" data-label="01/10–20 筹备期"><span>11</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-cn-stay" data-label="01/10–20 筹备期"><span>12</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-cn-stay" data-label="01/10–20 筹备期"><span>13</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="01/10–20 筹备期"><span>14</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="chk-v3-proposal" data-label="1 月中旬：留意 Proposal 截止"><span>15</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-cn-stay" data-label="01/10–20 筹备期"><span>16</span></button>
 
-                <button type="button" class="span-bar bar-tengzhou cont-left cont-right" style="grid-column:1 / span 7;grid-row:2;" data-target="day-cn-stay" data-label="01/10 – 01/16 滕州探亲休整 · 办 7 人印尼 e-VOA & Love Bali 税">← 🏡 滕州探亲休整 · 办 7 人印尼 e-VOA &amp; Love Bali 税 →</button>
-                <button type="button" class="span-bar bar-bali cont-right" style="grid-column:1 / span 7;grid-row:3;" data-target="chk-v3-bali" data-label="01/10 – 01/20 办理 7 人护照体检 + 印尼 B1 e-VOA + Love Bali 税">🇮🇩 01/10–01/20 推荐窗口：7 人护照核验 + 印尼 B1 e-VOA &amp; Love Bali 税 →</button>
-                <button type="button" class="span-bar bar-acad" style="grid-column:6 / span 1;grid-row:4;" data-target="chk-v3-proposal" data-label="1 月中旬：留意 Candidacy Proposal 截止">📝 核对 Proposal</button>
+                <button type="button" class="span-bar bar-tengzhou cont-left cont-right" style="grid-column:1 / span 7;grid-row:2;" data-target="day-cn-stay" data-label="01/10–16 滕州休整 · 办印尼 e-VOA & Love Bali">← 🏡 滕州休整 · 办印尼 e-VOA &amp; Love Bali →</button>
+                <button type="button" class="span-bar bar-bali cont-right" style="grid-column:1 / span 7;grid-row:3;" data-target="chk-v3-bali" data-label="01/10–20 办理 7 人护照核验 + 印尼 B1 e-VOA & Love Bali">🇮🇩 01/10–20 办理窗口：7 人护照 + B1 e-VOA &amp; Love Bali →</button>
+                <button type="button" class="span-bar bar-acad" style="grid-column:6 / span 1;grid-row:4;" data-target="chk-v3-proposal" data-label="留意 Candidacy Proposal 截止">📝 Proposal 截止</button>
               </div>
             </div>
 
-            <!-- Week 5: Jan 17 (Sun) – Jan 23 (Sat), 2027 -->
+            <!-- Week 5: Jan 17 – Jan 23, 2027 -->
             <div class="cal-week-row" data-months="jan">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell month-jan wknd"></div>
@@ -1156,23 +1290,23 @@
                 <div class="cal-bg-cell month-jan wknd"></div>
               </div>
               <div class="cal-fg-grid">
-                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-cn-stay" data-label="01/17 – 01/23 滕州收尾周"><span>17</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-cn-stay" data-label="01/17 – 01/23 滕州收尾周"><span>18</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="chk-v3-dups" data-label="01/19 前确认去哪儿吉隆坡旧单已退"><span>19</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="chk-v3-schools" data-label="01/20 前办妥 e-VOA 与补报 KTJ 车牌"><span>20</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="01/21–22 查全员 3C 充电宝、备广州过夜包"><span>21</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-cn-stay" data-label="01/17–23 滕州收尾"><span>17</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-cn-stay" data-label="01/17–23 滕州收尾"><span>18</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="chk-v3-dups" data-label="01/19 前确认退 KL 旧单"><span>19</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="chk-v3-schools" data-label="01/20 前办妥 e-VOA 与 KTJ 车牌"><span>20</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-cn-stay" data-label="01/21–22 查 3C 充电宝、备广州过夜包"><span>21</span></button>
                 <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-cn-stay" data-label="01/22 行前打包"><span>22</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="chk-v3-mdac" data-label="01/23 马来西亚 MDAC 开放（01/23–01/25）"><span>23</span><span class="cal-loc">申报日</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="chk-v3-mdac" data-label="01/23 开填 7 人马来西亚 MDAC"><span>23</span><span class="cal-loc">申报日</span></button>
 
-                <button type="button" class="span-bar bar-tengzhou cont-left" style="grid-column:1 / span 7;grid-row:2;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州探亲休整收尾（01/24 徐州出发）">← 🏡 滕州探亲休整 → 01/23 晚收尾（01/24 徐州出发）</button>
-                <button type="button" class="span-bar bar-bali cont-left" style="grid-column:1 / span 4;grid-row:3;" data-target="chk-v3-bali" data-label="01/20 前办妥 e-VOA & 报 KTJ 车牌">← 🇮🇩 办妥 e-VOA / Love Bali · 报 KTJ 车牌</button>
-                <button type="button" class="span-bar bar-acad" style="grid-column:5 / span 2;grid-row:3;" data-target="chk-v3-cz" data-label="01/21–22 查全员 3C 充电宝、备广州过夜包">🔋 查全员 3C · 备广州包</button>
-                <button type="button" class="span-bar bar-bali" style="grid-column:7 / span 1;grid-row:3;" data-target="chk-v3-mdac" data-label="01/23 开填 7 人马来西亚 MDAC">📋 开填 MDAC</button>
-                <button type="button" class="span-bar bar-deadline" style="grid-column:3 / span 1;grid-row:4;" data-target="chk-v3-dups" data-label="01/19 前确认退 KL 旧单">⚠️ 确认退 KL 旧单</button>
+                <button type="button" class="span-bar bar-tengzhou cont-left" style="grid-column:1 / span 7;grid-row:2;" data-target="day-cn-stay" data-label="12/29 – 01/23 滕州休整（01/24 徐州出发）">← 🏡 滕州休整（01/23 收尾）</button>
+                <button type="button" class="span-bar bar-bali cont-left" style="grid-column:1 / span 4;grid-row:3;" data-target="chk-v3-bali" data-label="01/20 前办妥 e-VOA 与补报 KTJ 车牌">← 🇮🇩 办妥 e-VOA · 报 KTJ 车牌</button>
+                <button type="button" class="span-bar bar-acad" style="grid-column:5 / span 2;grid-row:3;" data-target="chk-v3-cz" data-label="查全员 3C 充电宝 · 备广州过夜包">🔋 查 3C · 广州包</button>
+                <button type="button" class="span-bar bar-bali" style="grid-column:7 / span 1;grid-row:3;" data-target="chk-v3-mdac" data-label="01/23–25 填 7 人 MDAC">📋 开填 MDAC</button>
+                <button type="button" class="span-bar bar-deadline" style="grid-column:3 / span 1;grid-row:4;" data-target="chk-v3-dups" data-label="01/19 前确认退 KL 旧单">⚠️ 退 KL 旧单</button>
               </div>
             </div>
 
-            <!-- Week 6: Jan 24 (Sun) – Jan 30 (Sat), 2027 -->
+            <!-- Week 6: Jan 24 – Jan 30, 2027 -->
             <div class="cal-week-row" data-months="jan">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell month-jan wknd"></div>
@@ -1184,33 +1318,33 @@
                 <div class="cal-bg-cell month-jan wknd"></div>
               </div>
               <div class="cal-fg-grid">
-                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="sea-gz" data-label="01/24 三路飞广州汇合 + 住桔子水晶"><span>24</span><span class="cal-loc">广州</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="sea-gz" data-label="01/25 CZ3047 飞吉隆坡 + KL Journal"><span>25</span><span class="cal-loc">吉隆坡</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="sea-kl" data-label="01/26 吉隆坡游览 · SGAC 开放"><span>26</span><span class="cal-loc">吉隆坡</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="sea-kl" data-label="01/27 3 校探校：Epsom → KTJ → Adcote"><span>27</span><span class="cal-loc">3 校探校</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="sea-sg" data-label="01/28 TR443 飞新加坡 + Grand Park"><span>28</span><span class="cal-loc">新加坡</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="sea-gz" data-label="01/24 三路飞广州 · 桔子水晶"><span>24</span><span class="cal-loc">广州</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="sea-gz" data-label="01/25 CZ3047 飞吉隆坡"><span>25</span><span class="cal-loc">吉隆坡</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="sea-kl" data-label="01/26 吉隆坡 · SGAC 开放"><span>26</span><span class="cal-loc">吉隆坡</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="sea-kl" data-label="01/27 探校：Epsom → KTJ → Adcote"><span>27</span><span class="cal-loc">探校</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="sea-sg" data-label="01/28 TR443 飞新加坡 · Grand Park"><span>28</span><span class="cal-loc">新加坡</span></button>
                 <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="sea-bali" data-label="01/29 TR282 飞巴厘岛"><span>29</span><span class="cal-loc">巴厘岛</span></button>
                 <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="sea-bali" data-label="01/30 巴厘岛婚礼场地考察"><span>30</span><span class="cal-loc">巴厘岛</span></button>
 
-                <button type="button" class="span-bar bar-hotel" style="grid-column:1 / span 1;grid-row:2;" data-target="sea-gz" data-label="01/24–25 广州白云机场桔子水晶（3 间）">🏨 广州桔子水晶</button>
-                <button type="button" class="span-bar bar-hotel" style="grid-column:2 / span 3;grid-row:2;" data-target="sea-kl" data-label="01/25–28 吉隆坡 KL Journal Hotel（3 晚 3 间）">🏨 吉隆坡 · KL Journal Hotel（3 晚）</button>
-                <button type="button" class="span-bar bar-hotel" style="grid-column:5 / span 1;grid-row:2;" data-target="sea-sg" data-label="01/28–29 新加坡 Grand Park City Hall（3 间）">🏨 新加坡 Grand Park</button>
-                <button type="button" class="span-bar bar-bali cont-right" style="grid-column:6 / span 2;grid-row:2;" data-target="sea-bali" data-label="01/29–02/01 巴厘岛 3 晚（Casanela 待确认）">🌴 巴厘岛 3 晚（Casanela 待确认）→</button>
+                <button type="button" class="span-bar bar-hotel" style="grid-column:1 / span 1;grid-row:2;" data-target="sea-gz" data-label="01/24–25 广州桔子水晶（3 间）">🏨 广州桔子水晶</button>
+                <button type="button" class="span-bar bar-hotel" style="grid-column:2 / span 3;grid-row:2;" data-target="sea-kl" data-label="01/25–28 吉隆坡 KL Journal（3 晚）">🏨 吉隆坡 KL Journal（3 晚）</button>
+                <button type="button" class="span-bar bar-hotel" style="grid-column:5 / span 1;grid-row:2;" data-target="sea-sg" data-label="01/28–29 新加坡 Grand Park（3 间）">🏨 新加坡 Grand Park</button>
+                <button type="button" class="span-bar bar-bali cont-right" style="grid-column:6 / span 2;grid-row:2;" data-target="sea-bali" data-label="01/29–02/01 巴厘岛 3 晚">🌴 巴厘岛（Casanela 待核）→</button>
 
-                <button type="button" class="span-bar bar-flight" style="grid-column:1 / span 1;grid-row:3;" data-target="sea-gz" data-label="01/24 三路飞广州：CZ3258 / CZ3702 / CZ2124">✈️ 三路飞广州</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:3;" data-target="sea-gz" data-label="01/25 10:25 CZ3047 广州→吉隆坡">✈️ CZ3047 10:25</button>
-                <button type="button" class="span-bar bar-bali" style="grid-column:3 / span 1;grid-row:3;" data-target="chk-v3-sgac" data-label="01/26–28 提交 7 人新加坡 SGAC">🇸🇬 填 SGAC</button>
-                <button type="button" class="span-bar bar-school" style="grid-column:4 / span 1;grid-row:3;" data-target="sea-kl" data-label="01/27 10:30 Epsom → 14:00 KTJ → 15:30 Adcote">🏫 Epsom·KTJ·Adcote</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:5 / span 1;grid-row:3;" data-target="sea-sg" data-label="01/28 17:15 TR443 KUL T2→SIN T1">✈️ TR443 17:15(T2)</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:6 / span 1;grid-row:3;" data-target="sea-sg" data-label="01/29 16:05 TR282 SIN T1→DPS">✈️ TR282 16:05</button>
-                <button type="button" class="span-bar bar-bali" style="grid-column:7 / span 1;grid-row:3;" data-target="sea-bali" data-label="01/30 婚礼场地考察 Alila & Tirtha">💍 考察 Alila/Tirtha</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:1 / span 1;grid-row:3;" data-target="sea-gz" data-label="01/24 三路飞广州">✈️ 三路飞广州</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:3;" data-target="sea-gz" data-label="01/25 10:25 CZ3047→KUL">✈️ CZ3047 10:25</button>
+                <button type="button" class="span-bar bar-bali" style="grid-column:3 / span 1;grid-row:3;" data-target="chk-v3-sgac" data-label="01/26–28 填 7 人 SGAC">🇸🇬 填 SGAC</button>
+                <button type="button" class="span-bar bar-school" style="grid-column:4 / span 1;grid-row:3;" data-target="sea-kl" data-label="01/27 10:30 Epsom · 14:00 KTJ · 15:30 Adcote">🏫 Epsom·KTJ·Adcote</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:5 / span 1;grid-row:3;" data-target="sea-sg" data-label="01/28 17:15 TR443 KUL T2→SIN">✈️ TR443 17:15(T2)</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:6 / span 1;grid-row:3;" data-target="sea-sg" data-label="01/29 16:05 TR282 SIN→DPS">✈️ TR282 16:05</button>
+                <button type="button" class="span-bar bar-bali" style="grid-column:7 / span 1;grid-row:3;" data-target="sea-bali" data-label="01/30 考察 Alila & Tirtha">💍 考察 Alila/Tirtha</button>
 
-                <button type="button" class="span-bar bar-bali" style="grid-column:5 / span 1;grid-row:4;" data-target="chk-v3-allid" data-label="01/27–28 提交 7 人 All Indonesia 卡">🇮🇩 填 All Indonesia</button>
+                <button type="button" class="span-bar bar-bali" style="grid-column:5 / span 1;grid-row:4;" data-target="chk-v3-allid" data-label="01/27–28 填 7 人 All Indonesia 卡">🇮🇩 All Indonesia</button>
                 <button type="button" class="span-bar bar-acad" style="grid-column:7 / span 1;grid-row:4;" data-target="chk-v3-arrivecan" data-label="01/30 11:05 起开放 ArriveCAN">🇨🇦 ArriveCAN 开</button>
               </div>
             </div>
 
-            <!-- Week 7: Jan 31 (Sun) – Feb 6 (Sat), 2027 -->
+            <!-- Week 7: Jan 31 – Feb 6, 2027 -->
             <div class="cal-week-row" data-months="jan feb">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell month-jan wknd"></div>
@@ -1222,26 +1356,26 @@
                 <div class="cal-bg-cell wknd"></div>
               </div>
               <div class="cal-fg-grid">
-                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="sea-bali" data-label="01/31 巴厘岛 · 03:00前退 YVR 旧单 · 称重 HX 7kg"><span>31</span><span class="cal-loc">巴厘岛</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="sea-bali" data-label="01/31 巴厘岛 · 退 YVR 旧单 · 称重 7kg"><span>31</span><span class="cal-loc">巴厘岛</span></button>
                 <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-0201" data-label="02/01 分路返程：家人返济宁/太原，两人经港抵 YVR"><span>2/1</span><span class="cal-month-badge">2027·2月</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-0202" data-label="02/02 WS318 14:30 YVR→17:10 YEG 抵家"><span>2</span><span class="cal-loc">抵家 YEG</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-0208" data-label="02/03–02/07 埃德蒙顿备考"><span>3</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-0208" data-label="02/03–02/07 埃德蒙顿备考"><span>4</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-0208" data-label="02/03–02/07 埃德蒙顿备考"><span>5</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:3;" data-target="day-0202" data-label="02/02 WS318 14:30 YVR→17:10 YEG"><span>2</span><span class="cal-loc">抵家</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:4;" data-target="day-0208" data-label="02/03–07 考前备考"><span>3</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:5;" data-target="day-0208" data-label="02/03–07 考前备考"><span>4</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:6;" data-target="day-0208" data-label="02/03–07 考前备考"><span>5</span></button>
                 <button type="button" class="cal-day-hdr" style="grid-column:7;" data-target="day-0208" data-label="02/06 农历春节"><span>6</span><span class="cal-loc">春节</span></button>
 
                 <button type="button" class="span-bar bar-bali cont-left" style="grid-column:1 / span 1;grid-row:2;" data-target="sea-bali" data-label="01/31 巴厘岛机场酒店（待订）">← 🌴 机场酒店待订</button>
-                <button type="button" class="span-bar bar-hotel" style="grid-column:2 / span 2;grid-row:2;" data-target="day-0201" data-label="02/01–02 温哥华 Radisson Blu YVR → 02/02 抵家">🏨 温哥华 Radisson Blu（02/01–02）</button>
-                <button type="button" class="span-bar bar-acad cont-right" style="grid-column:4 / span 4;grid-row:2;" data-target="day-0208" data-label="02/03–02/07 埃德蒙顿备考 PhD Candidacy（02/06 春节）">📚 埃德蒙顿 · Candidacy 考前备考（02/06 🧧春节）→</button>
+                <button type="button" class="span-bar bar-hotel" style="grid-column:2 / span 2;grid-row:2;" data-target="day-0201" data-label="02/01–02 温哥华 Radisson Blu YVR">🏨 温哥华 Radisson Blu</button>
+                <button type="button" class="span-bar bar-acad cont-right" style="grid-column:4 / span 4;grid-row:2;" data-target="day-0208" data-label="02/03–07 Candidacy 备考（02/06 春节）">📚 Candidacy 备考（02/06 🧧春节）→</button>
 
-                <button type="button" class="span-bar bar-deadline" style="grid-column:1 / span 1;grid-row:3;" data-target="chk-v3-dups" data-label="01/31 03:00前确认退 YVR 旧单">⚠️ 03:00 退 YVR 旧单</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:3;" data-target="day-0201" data-label="02/01 家人 CZ626/3953 返济宁 JNG">✈️ 家人 CZ626→JNG</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:3 / span 1;grid-row:3;" data-target="day-0202" data-label="02/02 14:30 WS318 YVR→17:10 YEG">✈️ WS318 14:30→家</button>
-                <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:4;" data-target="day-0201" data-label="02/01 HX706/HX080 经港→温哥华">✈️ HX706/080→YVR</button>
+                <button type="button" class="span-bar bar-deadline" style="grid-column:1 / span 1;grid-row:3;" data-target="chk-v3-dups" data-label="01/31 03:00 前确认退 YVR 旧单">⚠️ 03:00 退 YVR 旧单</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:3;" data-target="day-0201" data-label="02/01 家人 CZ626/3953 返济宁">✈️ 家人 CZ626→JNG</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:3 / span 1;grid-row:3;" data-target="day-0202" data-label="02/02 14:30 WS318 YVR→YEG">✈️ WS318 14:30→家</button>
+                <button type="button" class="span-bar bar-flight" style="grid-column:2 / span 1;grid-row:4;" data-target="day-0201" data-label="02/01 HX706/080 经港→温哥华">✈️ HX706/080→YVR</button>
               </div>
             </div>
 
-            <!-- Week 8: Feb 7 (Sun) – Feb 13 (Sat), 2027 -->
+            <!-- Week 8: Feb 7 – Feb 13, 2027 -->
             <div class="cal-week-row quiet-week-row" data-months="feb">
               <div class="cal-bg-grid" aria-hidden="true">
                 <div class="cal-bg-cell wknd"></div>
@@ -1254,15 +1388,15 @@
               </div>
               <div class="cal-fg-grid">
                 <button type="button" class="cal-day-hdr" style="grid-column:1;" data-target="day-0208" data-label="02/07 考前冲刺"><span>7</span></button>
-                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-0208" data-label="02/08 14:00–17:00 PhD Candidacy Exam · Room E3-25"><span>8</span><span class="cal-loc">UAlberta</span></button>
+                <button type="button" class="cal-day-hdr" style="grid-column:2;" data-target="day-0208" data-label="02/08 14:00–17:00 PhD Candidacy Exam · E3-25"><span>8</span><span class="cal-loc">UAlberta</span></button>
                 <div class="cal-day-hdr is-muted" style="grid-column:3;"><span>9</span></div>
                 <div class="cal-day-hdr is-muted" style="grid-column:4;"><span>10</span></div>
                 <div class="cal-day-hdr is-muted" style="grid-column:5;"><span>11</span></div>
                 <div class="cal-day-hdr is-muted" style="grid-column:6;"><span>12</span></div>
                 <div class="cal-day-hdr is-muted" style="grid-column:7;"><span>13</span></div>
 
-                <button type="button" class="span-bar bar-acad cont-left" style="grid-column:1 / span 1;grid-row:2;" data-target="day-0208" data-label="02/07 考前冲刺">← 📚 考前冲刺</button>
-                <button type="button" class="span-bar bar-exam" style="grid-column:2 / span 1;grid-row:2;" data-target="day-0208" data-label="02/08 14:00–17:00 PhD Candidacy Exam · Room E3-25">🎓 Candidacy 14:00</button>
+                <button type="button" class="span-bar bar-acad cont-left" style="grid-column:1 / span 1;grid-row:2;" data-target="day-0208" data-label="02/07 考前冲刺">← 📚 冲刺</button>
+                <button type="button" class="span-bar bar-exam" style="grid-column:2 / span 1;grid-row:2;" data-target="day-0208" data-label="02/08 14:00–17:00 PhD Candidacy Exam · E3-25">🎓 Candidacy 14:00</button>
               </div>
             </div>
           </div>
@@ -1271,7 +1405,7 @@
 
       <div class="selected-bar hidden" id="selected-bar">
         <div id="selected-bar-text"></div>
-        <button type="button" class="selected-bar-btn" id="selected-bar-jump">定位日程 ↓</button>
+        <button type="button" class="selected-bar-btn" id="selected-bar-jump">定位 ↓</button>
       </div>
 
       <!-- Phase 1 -->
@@ -1279,7 +1413,7 @@
         <div class="phase-head">
           <div class="phase-head-left">
             <span class="phase-tag">阶段 1</span>
-            <h3>埃德蒙顿 → 温哥华 → 首尔 → 天津</h3>
+            <h3>埃德蒙顿 → 首尔 → 天津</h3>
             <span class="phase-dates">12/24 – 12/28</span>
           </div>
           <a href="#timeline" class="back-cal">↑ 月历</a>
@@ -1294,18 +1428,19 @@
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">✈️ WS321 · 埃德蒙顿 YEG → 温哥华 YVR M</div>
+                <div class="agenda-title">✈️ WS321 · YEG → YVR M</div>
                 <div class="agenda-actions">
                   <span class="badge badge-ok">21E · Gate 54 · 托运 $0</span>
-                  <a class="pdf-pill" href="/my-trip/pdfs/ws321-tw532-yeg-icn.pdf" target="_blank" rel="noopener">📄 PDF</a>
+                  <a class="pdf-pill" href="/my-trip/pdfs/ws321-tw532-yeg-icn.pdf" target="_blank" rel="noopener">📄 机票 PDF</a>
+                  <span class="pdf-missing" title="仅 JPG 图片，无 PDF">📄 登机牌 暂缺</span>
                 </div>
               </div>
               <p class="agenda-line"><strong>15:15 前</strong> Kiosk 打印行李条托运（已含 1×23kg）；<strong>不含登机箱</strong>，仅带 1 件座下随身包；抵 YVR 提行李重托。</p>
               <details>
-                <summary>详情 / PNR / 中转提示</summary>
+                <summary>详情 / PNR</summary>
                 <div class="details-body">
-                  <p><strong>节点：</strong>登机 <code>15:35</code> · 登机口关闭 <code>16:00</code> · 随身包 <code>≤41×15×33 cm</code> · 托运 <code>≤157 cm</code>（<code>NO CARRY-ON / Zone 9</code>）。</p>
-                  <p><strong>YVR 平安夜中转（8h10m）：</strong>国内到达 L2 提行李 → 室内步行约 10 分钟至国际出发 L3；餐厅/CDS 寄存可能早打烊，建议 <code>17:30–20:00</code> 先用餐。</p>
+                  <p><strong>节点：</strong>登机 <code>15:35</code> · 关门 <code>16:00</code> · 随身包 <code>≤41×15×33 cm</code> · 托运 <code>≤157 cm</code>（<code>NO CARRY-ON / Zone 9</code>）。</p>
+                  <p><strong>YVR 中转（8h10m，平安夜）：</strong>国内到达 L2 提行李 → 室内步行约 10m 至国际出发 L3；建议 <code>17:30–20:00</code> 先用餐。</p>
                   <p><strong>凭证：</strong>PNR <code>OFTIHN</code> · 票号 <code>8387588547618/1</code> · 携程 <code>1128151518617782</code> · Rewards <code>712834872</code>。</p>
                 </div>
               </details>
@@ -1320,19 +1455,19 @@
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">✈️ TW532（Trinity Airways）· 温哥华 YVR M → 首尔 ICN T1</div>
+                <div class="agenda-title">✈️ TW532（Trinity Airways）· YVR M → ICN T1</div>
                 <div class="agenda-actions">
                   <span class="badge badge-warn">仅人工柜台</span>
-                  <a class="pdf-pill" href="/my-trip/pdfs/ws321-tw532-yeg-icn.pdf" target="_blank" rel="noopener">📄 PDF</a>
+                  <a class="pdf-pill" href="/my-trip/pdfs/ws321-tw532-yeg-icn.pdf" target="_blank" rel="noopener">📄 机票 PDF</a>
                 </div>
               </div>
-              <p class="agenda-line"><strong>12/24 22:15–00:15</strong> 赴 YVR 人工柜台值机；Smart 含 1×23kg 托运 + 10kg 手提 + 2 餐；机上用笔填韩国纸质入境卡。</p>
+              <p class="agenda-line"><strong>12/24 22:15–00:15</strong> 赴 YVR 人工柜台值机；Smart 含 1×23kg + 10kg 手提 + 2 餐；机上用笔填韩国纸质入境卡。</p>
               <details>
-                <summary>详情 / 过境与充电宝规则</summary>
+                <summary>详情 / 过境与充电宝</summary>
                 <div class="details-body">
-                  <p><strong>值机：</strong>原德威航空已更名 Trinity Airways；YVR 始发不支持网上值机/自助亭/电子登机牌，看大屏找柜台。</p>
-                  <p><strong>B-2-1 过境 &amp; 充电宝：</strong>出示有效加国 TRV 贴纸/枫叶卡 + <code>GS7994</code> 机票 + 首尔酒店单；充电宝单独装透明自封袋、禁放行李架、禁机上充电。</p>
-                  <p><strong>凭证：</strong>PNR <code>WJG2NY</code> · 托运 <code>≤203 cm</code>（不可拼重）· 手提 1 箱（<code>≤55×40×20 cm</code>）+1 小包合并 <code>≤10 kg</code>。</p>
+                  <p><strong>值机：</strong>原德威航空更名 Trinity Airways；YVR 无网上值机/自助亭/电子登机牌，看大屏找柜台。</p>
+                  <p><strong>B-2-1 过境 &amp; 充电宝：</strong>出示有效加国 TRV/枫叶卡 + <code>GS7994</code> 机票 + 首尔酒店单；充电宝装透明自封袋、禁放行李架、禁机上使用。</p>
+                  <p><strong>凭证：</strong>PNR <code>WJG2NY</code> · 托运 <code>≤203 cm</code> · 手提 1 箱（<code>≤55×40×20 cm</code>）+1 小包合并 <code>≤10 kg</code>。</p>
                 </div>
               </details>
             </div>
@@ -1346,18 +1481,19 @@
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">🚿 仁川 T1 达拉休胶囊房 → 🏨 首尔龙山诺富特大使酒店</div>
+                <div class="agenda-title">🚿 达拉休胶囊房 → 🏨 首尔龙山诺富特</div>
                 <div class="agenda-actions">
-                  <span class="badge badge-ok">两家已确认</span>
+                  <span class="badge badge-ok">已确认</span>
+                  <span class="pdf-missing" title="仅 HTML 确认邮件，无 PDF">📄 达拉休 暂缺</span>
                   <a class="pdf-pill" href="/my-trip/pdfs/novotel-seoul-1784534805.pdf" target="_blank" rel="noopener">📄 诺富特 PDF</a>
                 </div>
               </div>
-              <p class="agenda-line"><strong>达拉休（12/26 08:00–13:00）：</strong>先过韩国边检再入 T1 交通中心 1F 陆侧单人房洗漱；下午赴龙山诺富特连住 2 晚。</p>
+              <p class="agenda-line"><strong>达拉休（12/26 08:00–13:00）：</strong>先过韩国边检再入 T1 交通中心 1F 陆侧单人房洗漱；下午赴龙山诺富特住 2 晚。</p>
               <details>
-                <summary>详情 / 预订号 / 退改与电话</summary>
+                <summary>详情 / 预订号与电话</summary>
                 <div class="details-body">
-                  <p><strong>Darakhyu ICN T1（다락휴）：</strong>预订号 <code>26197878</code>（韩文 <code>1798085574RM</code>，邮件在垃圾箱）· 已付 <code>KRW 58,000</code> · 限 1 人 · 入住前不存行李 · 免费取消截止 <code>12/25 18:00 KST</code> · <code>+82-32-743-5000</code>（邮件无 PDF）。</p>
-                  <p><strong>Novotel Ambassador Seoul Yongsan：</strong>Agoda <code>1784534805</code> · 高级大床房（2 成人）· <code>¥2,788.95</code> 不可退 · <code>+82 2-2223-7000</code> · <code>welcome@seouldragoncity.com</code>。</p>
+                  <p><strong>Darakhyu ICN T1（다락휴）：</strong>预订号 <code>26197878</code>（韩文 <code>1798085574RM</code>，在垃圾箱）· <code>KRW 58,000</code> · 限 1 人 · 入住前不存行李 · 免费退改截止 <code>12/25 18:00 KST</code> · <code>+82-32-743-5000</code>。</p>
+                  <p><strong>Novotel Ambassador Seoul Yongsan：</strong>Agoda <code>1784534805</code> · <code>¥2,788.95</code> 不可退 · <code>+82 2-2223-7000</code> · <code>welcome@seouldragoncity.com</code>。</p>
                 </div>
               </details>
             </div>
@@ -1366,23 +1502,24 @@
           <article class="agenda-row accent-blue" id="day-1228">
             <div class="agenda-when">
               <div class="agenda-date">12/28 周一</div>
-              <div class="agenda-time">12:00 → 12:50<br>天津住 1 晚</div>
+              <div class="agenda-time">12:00 → 12:50<br>天津 1 晚</div>
               <div class="agenda-tz"><span class="badge-tz">UTC+9 → UTC+8</span></div>
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">✈️ GS7994 · 首尔 ICN T1 → 天津 TSN T1 · 🏨 宜必思天津</div>
+                <div class="agenda-title">✈️ GS7994 · ICN T1 → TSN T1 · 🏨 宜必思天津</div>
                 <div class="agenda-actions">
                   <span class="badge badge-ok">已确认</span>
                   <a class="pdf-pill" href="/my-trip/pdfs/gs7994-icn-tsn.pdf" target="_blank" rel="noopener">📄 机票 PDF</a>
+                  <span class="pdf-missing" title="截图订单，无 PDF">📄 宜必思 暂缺</span>
                 </div>
               </div>
-              <p class="agenda-line">天津航空手提严限约 <strong>7 kg</strong>，仁川离境充电宝须装自封袋；当晚住<strong>宜必思天津奥体中心天塔酒店</strong>。</p>
+              <p class="agenda-line">手提严限约 <strong>7 kg</strong>，离韩充电宝须装自封袋；当晚住<strong>宜必思天津奥体中心天塔酒店</strong>。</p>
               <details>
                 <summary>详情 / 订单号</summary>
                 <div class="details-body">
                   <p><strong>GS7994：</strong>PNR <code>PEN5XY</code> · 携程 <code>1128151517337654</code>。</p>
-                  <p><strong>宜必思天津奥体中心天塔酒店：</strong>大床房 1 间，<code>¥149.72</code>（12/28–29）。</p>
+                  <p><strong>宜必思天津奥体中心天塔酒店：</strong>大床房 1 间，<code>¥149.72</code>。</p>
                 </div>
               </details>
             </div>
@@ -1395,8 +1532,8 @@
         <div class="phase-head">
           <div class="phase-head-left">
             <span class="phase-tag">阶段 2</span>
-            <h3>天津 → 山东滕州国内段</h3>
-            <span class="phase-dates">12/29 – 01/23（26 天）</span>
+            <h3>天津 → 滕州</h3>
+            <span class="phase-dates">12/29 – 01/23</span>
           </div>
           <a href="#timeline" class="back-cal">↑ 月历</a>
         </div>
@@ -1406,38 +1543,41 @@
             <div class="agenda-when">
               <div class="agenda-date">12/29 周二</div>
               <div class="agenda-time">12:40 → 14:28</div>
-              <div class="agenda-tz"><span class="badge-tz">北京 UTC+8</span></div>
+              <div class="agenda-tz"><span class="badge-tz">UTC+8</span></div>
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">🚄 高铁 G1081 · 天津南 → 滕州东（1h48m）</div>
-                <div class="agenda-actions"><span class="badge badge-ok">检票口 2 · 05车 17F</span></div>
+                <div class="agenda-title">🚄 G1081 · 天津南 → 滕州东（1h48m）</div>
+                <div class="agenda-actions">
+                  <span class="badge badge-ok">检票口 2 · 05车 17F</span>
+                  <span class="pdf-missing" title="12306 电子票，无 PDF">📄 车票 暂缺</span>
+                </div>
               </div>
-              <p class="agenda-line">乘客杨博文，二等座靠窗（¥233），下午抵滕州开启 26 天探亲休整。</p>
+              <p class="agenda-line">二等座靠窗（¥233），下午抵滕州。</p>
             </div>
           </article>
 
           <article class="agenda-row accent-teal" id="day-cn-stay">
             <div class="agenda-when">
               <div class="agenda-date">12/29 – 01/23</div>
-              <div class="agenda-time">连续 26 天</div>
-              <div class="agenda-tz"><span class="badge-tz">北京 UTC+8</span></div>
+              <div class="agenda-time">26 天</div>
+              <div class="agenda-tz"><span class="badge-tz">UTC+8</span></div>
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">🏡 山东滕州探亲休整（对应月历连续长条）</div>
+                <div class="agenda-title">🏡 滕州休整</div>
                 <div class="agenda-actions"><span class="badge badge-teal">4 个筹备节点</span></div>
               </div>
               <div class="milestone-grid">
-                <div class="ms-item"><strong>🇮🇩 01/10–20：</strong>7 人护照体检 + 办印尼 B1 e-VOA &amp; Love Bali 税</div>
-                <div class="ms-item"><strong>📝 1 月中旬：</strong>留意 PhD Candidacy 书面 Proposal 截止</div>
-                <div class="ms-item"><strong>⚠️ 01/19–20：</strong>确认退 KL 旧单 · 补报 KTJ 车牌 · 核南航直挂</div>
-                <div class="ms-item"><strong>📋 01/21–23：</strong>查全员 3C 充电宝 · <strong>01/23 开填 7 人 MDAC</strong></div>
+                <div class="ms-item"><strong>🇮🇩 01/10–20：</strong>7 人护照 + 印尼 B1 e-VOA &amp; Love Bali</div>
+                <div class="ms-item"><strong>📝 1 月中旬：</strong>留意 Candidacy Proposal 截止</div>
+                <div class="ms-item"><strong>⚠️ 01/19–20：</strong>退 KL 旧单 · 报 KTJ 车牌 · 核南航直挂</div>
+                <div class="ms-item"><strong>📋 01/21–23：</strong>查全员 3C 充电宝 · <strong>01/23 填 MDAC</strong></div>
               </div>
               <details>
-                <summary>详情 / 学术与行前备注</summary>
+                <summary>详情</summary>
                 <div class="details-body">
-                  <p>Winter 2027 无 TA 授课冲突，导师 Dr. Liang Li 已批准 1 月请假；致电南航 <code>95539</code> 可复核徐州/天津/太原过夜行李直挂 KUL。</p>
+                  <p>Winter 2027 无 TA 授课冲突，Dr. Liang Li 已批准 1 月请假；致电南航 <code>95539</code> 可复核徐州/天津/太原过夜行李直挂 KUL。</p>
                 </div>
               </details>
             </div>
@@ -1445,86 +1585,85 @@
         </div>
       </div>
 
-      <!-- Phase 3: SE Asia Dedicated Section -->
+      <!-- Phase 3: SE Asia -->
       <div id="se-asia">
         <div class="phase-head">
           <div class="phase-head-left">
             <span class="phase-tag">阶段 3</span>
-            <h3>广州汇合 &amp; 东南亚 9 日 7 人团</h3>
-            <span class="phase-dates">01/24 – 02/01 · 全程 UTC+8</span>
+            <h3>广州 → 东南亚 7 人团</h3>
+            <span class="phase-dates">01/24 – 02/01 · UTC+8</span>
           </div>
           <a href="#timeline" class="back-cal">↑ 月历</a>
         </div>
 
         <div class="sea-hero">
           <div>
-            <h4>🌏 东南亚 9 日详细图文攻略（游客版 / 导游版已同步）</h4>
-            <p>每日玩乐、地图、美食与婚礼场地请直接打开专页；下方仅保留核心已订订单与 PDF 入口。</p>
+            <h4>🌏 东南亚 9 日攻略</h4>
+            <p>每日玩乐路线、地图、美食与婚礼场地见专页</p>
           </div>
           <div class="sea-actions">
-            <a href="https://bowenyang.org/my-trip/" target="_blank" rel="noopener" class="btn-sea">打开游客版攻略 →</a>
-            <a href="https://bowenyang.org/my-trip/guide" target="_blank" rel="noopener" class="btn-sea-ghost">导游版 → /guide</a>
+            <a href="https://bowenyang.org/my-trip/" target="_blank" rel="noopener" class="btn-sea">游客版 →</a>
+            <a href="https://bowenyang.org/my-trip/guide" target="_blank" rel="noopener" class="btn-sea-ghost">导游版 →</a>
           </div>
         </div>
 
         <div class="sea-grid">
-          <!-- GZ + KUL -->
           <div class="mini-card" id="sea-gz">
             <div class="mini-head">
-              <h4>01/24–25 广州汇合 → 吉隆坡</h4>
-              <span class="badge badge-ok">已订妥</span>
+              <h4>01/24–25 广州 → 吉隆坡</h4>
+              <span class="badge badge-ok">已订</span>
             </div>
-            <p class="mini-line"><strong>01/24 抵 CAN T2：</strong>徐州 <code>CZ3258 10:15</code> · 太原 <code>CZ3702 11:50</code> · 天津 <code>CZ2124 12:15</code>，住<strong>桔子水晶酒店（3 间）</strong>。</p>
-            <p class="mini-line"><strong>01/25 同机赴马：</strong><code>CZ3047 10:25 → 14:40</code> KUL T1。<span class="key-tip">行李直挂 KUL，带广州过夜包；严查 3C 充电宝。</span></p>
+            <p class="mini-line"><strong>01/24 抵 CAN T2：</strong>徐州 <code>CZ3258 10:15</code> · 太原 <code>CZ3702 11:50</code> · 天津 <code>CZ2124 12:15</code>，住<strong>桔子水晶（3 间）</strong>。</p>
+            <p class="mini-line"><strong>01/25：</strong><code>CZ3047 10:25 → 14:40</code> KUL T1。<span class="key-tip">行李直挂 KUL，带广州过夜包；严查 3C 充电宝。</span></p>
             <div class="pdf-row">
-              <a class="pdf-pill" href="/my-trip/pdfs/cz3258-cz3047-xuz-kul-4pax.pdf" target="_blank" rel="noopener">📄 徐州 4 人 PDF</a>
-              <a class="pdf-pill" href="/my-trip/pdfs/cz2124-cz3047-tsn-kul-xinrui.pdf" target="_blank" rel="noopener">📄 天津欣蕊 PDF</a>
+              <a class="pdf-pill" href="/my-trip/pdfs/cz3258-cz3047-xuz-kul-4pax.pdf" target="_blank" rel="noopener">📄 徐州 4 人</a>
+              <a class="pdf-pill" href="/my-trip/pdfs/cz2124-cz3047-tsn-kul-xinrui.pdf" target="_blank" rel="noopener">📄 天津欣蕊</a>
+              <span class="pdf-missing" title="截图订单 1128151870772022，无 PDF">📄 太原 2 人 暂缺</span>
+              <span class="pdf-missing" title="截图订单 3 间，无 PDF">📄 广州酒店 暂缺</span>
             </div>
             <details>
-              <summary>详情 / 订单号与酒店信息</summary>
+              <summary>详情 / 订单号</summary>
               <div class="details-body">
-                <p><strong>徐州 4 人</strong>（杨毅/博文/雨涵/彩霞）：PNR <code>MBZMSQ</code> · 携程 <code>1128151870807542</code> · ¥3,708。</p>
-                <p><strong>太原 2 人</strong>（预计王泰明/侯秀萍，姓名待核）：携程 <code>1128151870772022</code> · ¥2,014（截图订单无 PDF）。</p>
-                <p><strong>天津 1 人</strong>（王欣蕊）：PNR <code>QL4QMW</code> · 携程 <code>1128151870658294</code> · ¥1,007。</p>
-                <p><strong>广州白云机场桔子水晶酒店</strong>（花都区迎宾大道 163 号，含接送机班车）：亲子房 1 间 ¥325.31 + 大床房 2 间 ¥565.10。</p>
+                <p><strong>徐州 4 人</strong>（杨毅/博文/雨涵/彩霞）：<code>MBZMSQ</code> · <code>1128151870807542</code> · ¥3,708。</p>
+                <p><strong>太原 2 人</strong>（预计王泰明/侯秀萍，姓名待核）：<code>1128151870772022</code> · ¥2,014。</p>
+                <p><strong>天津 1 人</strong>（王欣蕊）：<code>QL4QMW</code> · <code>1128151870658294</code> · ¥1,007。</p>
+                <p><strong>广州白云机场桔子水晶</strong>（花都区迎宾大道 163 号，含接送机）：亲子房 1 间 ¥325.31 + 大床房 2 间 ¥565.10。</p>
               </div>
             </details>
           </div>
 
-          <!-- KL + Schools -->
           <div class="mini-card" id="sea-kl">
             <div class="mini-head">
-              <h4>01/25–28 吉隆坡 &amp; 01/27 3 校探校</h4>
-              <span class="badge badge-violet">探校衔接紧</span>
+              <h4>01/25–28 吉隆坡 · 01/27 探校</h4>
+              <span class="badge badge-violet">衔接紧</span>
             </div>
-            <p class="mini-line">🏨 <strong>KL Journal Hotel</strong>（3 晚 3 间，仅留新单；<span class="key-tip">1/19 前确认退旧单</span>）。</p>
+            <p class="mini-line">🏨 <strong>KL Journal</strong>（3 晚 3 间，仅留新单；<span class="key-tip">1/19 前退旧单</span>）。</p>
             <div class="school-strip">
-              <div class="school-row"><strong>① 10:30–12:00</strong> Epsom <span style="color:var(--text-muted);">（建议核 10:30 vs 11:30）</span></div>
+              <div class="school-row"><strong>① 10:30–12:00</strong> Epsom <span style="color:var(--text-muted);">（核 10:30/11:30）</span></div>
               <div class="school-row"><strong>② 14:00–15:00</strong> KTJ <span style="color:var(--amber-text);">（待补车牌）</span></div>
-              <div class="school-row"><strong>③ 15:30–16:30</strong> Adcote <span style="color:var(--red);">（KTJ 过来约 38m，需微调）</span></div>
+              <div class="school-row"><strong>③ 15:30–16:30</strong> Adcote <span style="color:var(--red);">（车程 38m 紧）</span></div>
             </div>
             <div class="pdf-row">
-              <a class="pdf-pill" href="/my-trip/pdfs/kl-journal-triple-caixia.pdf" target="_blank" rel="noopener">📄 三人房(彩霞)</a>
+              <a class="pdf-pill" href="/my-trip/pdfs/kl-journal-triple-caixia.pdf" target="_blank" rel="noopener">📄 三人房</a>
               <a class="pdf-pill" href="/my-trip/pdfs/kl-journal-king-bowen-xinrui.pdf" target="_blank" rel="noopener">📄 大床(博文)</a>
               <a class="pdf-pill" href="/my-trip/pdfs/kl-journal-king-taiming-xiuping.pdf" target="_blank" rel="noopener">📄 大床(泰明)</a>
             </div>
             <details>
-              <summary>详情 / 房单号与 3 校联系人</summary>
+              <summary>详情 / 房单与联系人</summary>
               <div class="details-body">
-                <p><strong>保留新单：</strong>三人房 <code>454620365485</code>（¥1,798.95）· 博文大床 <code>454647139358</code>（¥1,424.31）· 泰明大床 <code>454647928416</code>（¥1,424.31）。旧可退单 <code>454620784623</code> / <code>454620681820</code> 弃用。</p>
-                <p><strong>探校：</strong>4 位登记访客（博文/雨涵/杨毅/彩霞）<strong>必带护照原件</strong>；Epsom <code>sinxi.yeoh@epsomcollege.edu.my</code> · KTJ <code>registrar@ktj.edu.my</code>（读访客保护准则）· Adcote <code>melissa.l@matrixschools.edu.my</code>。</p>
+                <p><strong>有效单：</strong>三人房 <code>454620365485</code>（¥1,798.95）· 博文 <code>454647139358</code>（¥1,424.31）· 泰明 <code>454647928416</code>（¥1,424.31）。旧单 <code>454620784623</code> / <code>454620681820</code> 弃用。</p>
+                <p><strong>探校：</strong>4 位访客带<strong>护照原件</strong>；Epsom <code>sinxi.yeoh@epsomcollege.edu.my</code> · KTJ <code>registrar@ktj.edu.my</code>（读保护准则）· Adcote <code>melissa.l@matrixschools.edu.my</code>。</p>
               </div>
             </details>
           </div>
 
-          <!-- Scoot + Singapore -->
           <div class="mini-card" id="sea-sg">
             <div class="mini-head">
               <h4>01/28–29 酷航 → 新加坡 → 巴厘岛</h4>
-              <span class="badge badge-ok">已订妥</span>
+              <span class="badge badge-ok">已订</span>
             </div>
-            <p class="mini-line"><strong>01/28：</strong><code>TR443 17:15</code> <strong>KUL T2</strong> → <code>18:40</code> <strong>SIN T1</strong>；住 <strong>Grand Park City Hall（3 间）</strong>。</p>
-            <p class="mini-line"><strong>01/29：</strong><code>TR282 16:05</code> <strong>SIN T1</strong> → <code>19:00</code> DPS。<span class="key-tip">5 人 20kg 直挂 DPS（新加坡不取行李，带过夜包）；2 人无托运严限 10kg。</span></p>
+            <p class="mini-line"><strong>01/28：</strong><code>TR443 17:15</code> <strong>KUL T2</strong> → <code>18:40</code> <strong>SIN T1</strong>；住 <strong>Grand Park（3 间）</strong>。</p>
+            <p class="mini-line"><strong>01/29：</strong><code>TR282 16:05</code> <strong>SIN T1</strong> → <code>19:00</code> DPS。<span class="key-tip">5 人 20kg 直挂（带新加坡过夜包）；2 人限 10kg 手提。</span></p>
             <div class="pdf-row">
               <a class="pdf-pill" href="/my-trip/pdfs/scoot-tr443-tr282-5pax.pdf" target="_blank" rel="noopener">📄 酷航 5 人</a>
               <a class="pdf-pill" href="/my-trip/pdfs/scoot-tr443-tr282-2pax.pdf" target="_blank" rel="noopener">📄 酷航 2 人</a>
@@ -1533,28 +1672,30 @@
               <a class="pdf-pill" href="/my-trip/pdfs/sg-grandpark-king-taiming-xiuping.pdf" target="_blank" rel="noopener">📄 大床(泰明)</a>
             </div>
             <details>
-              <summary>详情 / PNR 与新加坡房单</summary>
+              <summary>详情 / PNR 与房单</summary>
               <div class="details-body">
-                <p><strong>5 人（GG4GPX）：</strong>欣蕊/博文/彩霞/杨毅/秀萍 · 携程 <code>1128151901473526</code>（¥5,970，含 20kg）。</p>
-                <p><strong>2 人（H64HQY）：</strong>雨涵/泰明 · 携程 <code>1128151901820278</code>（¥1,570，0 托运）。1/28 须 13:30–13:45 出发赴 klia2。</p>
-                <p><strong>Grand Park City Hall（10 Coleman St，押金约 SGD 300）：</strong><code>454620549504</code>（三人间 ¥1,883.38）· <code>454620965377</code>（¥1,359.91）· <code>454620867885</code>（¥1,359.91）。</p>
+                <p><strong>5 人（GG4GPX）：</strong>欣蕊/博文/彩霞/杨毅/秀萍 · <code>1128151901473526</code>（¥5,970，含 20kg）。</p>
+                <p><strong>2 人（H64HQY）：</strong>雨涵/泰明 · <code>1128151901820278</code>（¥1,570，0 托运）。1/28 13:30–13:45 出发赴 klia2。</p>
+                <p><strong>Grand Park（10 Coleman St，押金约 SGD 300）：</strong><code>454620549504</code>（¥1,883.38）· <code>454620965377</code>（¥1,359.91）· <code>454620867885</code>（¥1,359.91）。</p>
               </div>
             </details>
           </div>
 
-          <!-- Bali -->
           <div class="mini-card" id="sea-bali" style="border-left: 3.5px solid var(--amber);">
             <div class="mini-head">
               <h4>01/29–02/01 巴厘岛（3 晚）</h4>
-              <span class="badge badge-warn">住宿待确认</span>
+              <span class="badge badge-warn">待确认</span>
             </div>
-            <p class="mini-line"><strong>1/29–31：</strong>金巴兰 <strong>Casanela 别墅</strong>（待核实下单）· <strong>1/30：</strong>Alila &amp; Tirtha 婚礼场地考察。</p>
-            <p class="mini-line"><strong>1/31：</strong>机场酒店 1 间（待订）。<span class="key-tip">办印尼 e-VOA 须填 1/29 首晚准确地址。</span></p>
+            <p class="mini-line"><strong>1/29–31：</strong><strong>Casanela 别墅</strong>（待核实）· <strong>1/30：</strong>Alila &amp; Tirtha 考察。</p>
+            <p class="mini-line"><strong>1/31：</strong>机场酒店 1 间（待订）。<span class="key-tip">办 e-VOA 须填 1/29 首晚地址。</span></p>
+            <div class="pdf-row">
+              <span class="pdf-missing" title="Casanela 待核实，1/31 机场酒店待订">📄 巴厘岛住宿 暂缺</span>
+            </div>
             <details>
-              <summary>详情 / 地址与安排备注</summary>
+              <summary>详情 / 地址</summary>
               <div class="details-body">
-                <p><strong>Casanela 参考地址：</strong><code>Jalan Puri Gading, South Kuta 80361, Indonesia</code>（邮箱暂未找到确认单）。</p>
-                <p><strong>1/31 机场酒店：</strong>供 7 人退房后放行李洗漱，及次日 <code>08:05 HX706</code> 博文/欣蕊两人过夜。</p>
+                <p><strong>Casanela 参考地址：</strong><code>Jalan Puri Gading, South Kuta 80361, Indonesia</code>。</p>
+                <p><strong>1/31 机场酒店：</strong>供 7 人退房后放行李洗漱，及次日 <code>08:05 HX706</code> 两人过夜。</p>
               </div>
             </details>
           </div>
@@ -1566,7 +1707,7 @@
         <div class="phase-head">
           <div class="phase-head-left">
             <span class="phase-tag">阶段 4</span>
-            <h3>分路返程 → 香港 → 温哥华 → 埃德蒙顿</h3>
+            <h3>巴厘岛 → 埃德蒙顿</h3>
             <span class="phase-dates">02/01 – 02/08</span>
           </div>
           <a href="#timeline" class="back-cal">↑ 月历</a>
@@ -1581,22 +1722,23 @@
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">✈️ 巴厘岛分路返程 · 🏨 温哥华 Radisson Blu YVR</div>
+                <div class="agenda-title">✈️ 分路返程 · 🏨 温哥华 Radisson Blu</div>
                 <div class="agenda-actions">
-                  <a class="pdf-pill" href="/my-trip/pdfs/hx706-hx080-ws318-dps-yeg-2pax.pdf" target="_blank" rel="noopener">📄 返加机票 PDF</a>
-                  <a class="pdf-pill" href="/my-trip/pdfs/radisson-blu-yvr-78040170.pdf" target="_blank" rel="noopener">📄 温哥华酒店 PDF</a>
-                  <a class="pdf-pill" href="/my-trip/pdfs/cz626-cz3953-dps-jng-3pax.pdf" target="_blank" rel="noopener">📄 家人济宁 PDF</a>
+                  <a class="pdf-pill" href="/my-trip/pdfs/hx706-hx080-ws318-dps-yeg-2pax.pdf" target="_blank" rel="noopener">📄 返加机票</a>
+                  <a class="pdf-pill" href="/my-trip/pdfs/radisson-blu-yvr-78040170.pdf" target="_blank" rel="noopener">📄 温哥华酒店</a>
+                  <a class="pdf-pill" href="/my-trip/pdfs/cz626-cz3953-dps-jng-3pax.pdf" target="_blank" rel="noopener">📄 济宁 3 人</a>
+                  <span class="pdf-missing" title="待核实出票">📄 太原返程 暂缺</span>
                 </div>
               </div>
-              <p class="agenda-line"><strong>博文 &amp; 欣蕊：</strong><code>HX706 08:05</code> DPS → <code>13:10</code> HKG T1（手提严限 <strong>7kg</strong>）→ <code>HX080 23:00</code> <strong>HKG T2</strong> → <code>20:05</code> YVR M（<strong>必提全部行李过 CBSA</strong>），住 <strong>Radisson Blu YVR</strong>。</p>
-              <p class="agenda-line"><strong>家人返国：</strong>济宁 3 人 <code>CZ626 00:40</code> → CAN T2 <code>05:55</code> → <code>CZ3953 09:00→11:25</code> <strong>济宁 JNG</strong>；太原 2 人接 <code>CZ3701</code> 约 <code>08:15</code>（待核出票）。</p>
+              <p class="agenda-line"><strong>博文 &amp; 欣蕊：</strong><code>HX706 08:05</code> DPS → <code>13:10</code> HKG T1（手提限 <strong>7kg</strong>）→ <code>HX080 23:00</code> <strong>HKG T2</strong> → <code>20:05</code> YVR M（<strong>必提行李过 CBSA</strong>），住 <strong>Radisson Blu</strong>。</p>
+              <p class="agenda-line"><strong>家人：</strong>济宁 3 人 <code>CZ626 00:40</code> → CAN <code>05:55</code> → <code>CZ3953 09:00→11:25</code> <strong>JNG</strong>；太原 2 人接 <code>CZ3701</code> 约 <code>08:15</code>（待核）。</p>
               <details>
-                <summary>详情 / 票号 / 香港 T2 动线与退旧单提醒</summary>
+                <summary>详情 / 票号 / 香港 T2 与退旧单</summary>
                 <div class="details-body">
-                  <p><strong>返加联程（携程 <code>1128151902076662</code>，¥8,306）：</strong>港航单一 <code>851-</code> 联程票（含 <code>WS318</code>），PNR <code>PH88Y5</code> / <code>KZOCHE</code>；票号 <code>851-9478186418</code>（博文）、<code>851-9478186417</code>（欣蕊）；每人 1×23kg 托运 + 7kg 手提。</p>
-                  <p><strong>香港 9h50m 中转：</strong>行李直挂 YVR；留禁区走 <strong>T1 转机区</strong>；若入境香港（7 天免签，无需入境卡），返场须 <code>20:30–21:00</code> 回到 <strong>HKG T2（港航 Q/R 柜台）</strong>。</p>
-                  <p><strong>温哥华酒店：</strong>有效新单 <code>454666077083</code> / 确认号 <code>78040170</code>（¥688.45 不可退，备实体卡押金 CAD 100–500）；旧单 <code>454619613806</code>（¥764.87）须于北京时间 <code>1/31 03:00</code> 前退订。</p>
-                  <p><strong>济宁 3 人（李彩霞/杨毅/杨雨涵）：</strong>PNR <code>PB54X2</code> · 携程 <code>1128151902822902</code>（¥7,704）。广州转机严查 3C 充电宝。</p>
+                  <p><strong>返加联程（<code>1128151902076662</code>，¥8,306）：</strong>港航单一 <code>851-</code> 联程票，PNR <code>PH88Y5</code> / <code>KZOCHE</code>；票号 <code>851-9478186418</code>（博文）、<code>851-9478186417</code>（欣蕊）；每人 1×23kg + 7kg 手提。</p>
+                  <p><strong>香港 9h50m 中转：</strong>行李直挂 YVR；禁区走 <strong>T1 转机区</strong>；入境香港（7 天免签）返场须 <code>20:30–21:00</code> 回 <strong>HKG T2（Q/R 柜台）</strong>。</p>
+                  <p><strong>Radisson Blu YVR：</strong>有效单 <code>454666077083</code> / <code>78040170</code>（¥688.45，押金 CAD 100–500）；旧单 <code>454619613806</code> 须 <code>1/31 03:00</code> 前退。</p>
+                  <p><strong>济宁 3 人：</strong><code>PB54X2</code> · <code>1128151902822902</code>（¥7,704）。广州严查 3C 充电宝。</p>
                 </div>
               </details>
             </div>
@@ -1610,17 +1752,17 @@
             </div>
             <div>
               <div class="agenda-top">
-                <div class="agenda-title">✈️ WS318 · 温哥华 YVR M → 埃德蒙顿 YEG（抵家）</div>
+                <div class="agenda-title">✈️ WS318 · YVR M → YEG（抵家）</div>
                 <div class="agenda-actions">
-                  <span class="badge badge-ok">Econo · 851- 联程托运</span>
-                  <a class="pdf-pill" href="/my-trip/pdfs/hx706-hx080-ws318-dps-yeg-2pax.pdf" target="_blank" rel="noopener">📄 PDF</a>
+                  <span class="badge badge-ok">Econo · 851- 联程</span>
+                  <a class="pdf-pill" href="/my-trip/pdfs/hx706-hx080-ws318-dps-yeg-2pax.pdf" target="_blank" rel="noopener">📄 机票 PDF</a>
                 </div>
               </div>
-              <p class="agenda-line"><strong>12:00–12:30</strong> 到 YVR 国内出发 L3 柜台，出示 <code>HX080</code> 行李条与 <code>851-</code> 客票延续 1×23kg 免费托运。</p>
+              <p class="agenda-line"><strong>12:00–12:30</strong> 到 YVR 国内 L3 柜台，出示 <code>HX080</code> 行李条与 <code>851-</code> 客票延续 1×23kg 免费托运。</p>
               <details>
-                <summary>详情 / 舱位核验</summary>
+                <summary>详情</summary>
                 <div class="details-body">
-                  <p>实查 WestJet <code>KZOCHE</code> 为 <strong><code>Econo</code> 舱</strong>（非 UltraBasic），含 1 件头顶手提箱 + 1 件随身包；挂港航单一 <code>851-</code> 联程票，无独立 <code>838-</code> 票号。</p>
+                  <p>WestJet <code>KZOCHE</code> 为 <strong><code>Econo</code> 舱</strong>（含 1 件头顶手提箱 + 1 件随身包），挂港航单一 <code>851-</code> 联程票，无独立 <code>838-</code> 票号。</p>
                 </div>
               </details>
             </div>
@@ -1635,11 +1777,11 @@
             <div>
               <div class="agenda-top">
                 <div class="agenda-title">🎓 PhD Candidacy Exam · Room E3-25</div>
-                <div class="agenda-actions"><span class="badge badge-slate">抵家后第 6 天</span></div>
+                <div class="agenda-actions"><span class="badge badge-slate">抵家第 6 天</span></div>
               </div>
-              <p class="agenda-line">02/03–02/07 为考前冲刺期（02/06 为 2027 农历春节）。</p>
+              <p class="agenda-line">02/03–02/07 考前冲刺（02/06 春节）。</p>
               <details>
-                <summary>详情 / 委员会名单</summary>
+                <summary>委员会</summary>
                 <div class="details-body">
                   <p>Liang Li、Ran Zhao、Yunjie Xu、Richard Fahlman，Chair：Arthur Mar。</p>
                 </div>
@@ -1653,17 +1795,17 @@
     <!-- 3. Entry Windows & Checklist (v3) -->
     <section id="checklist">
       <div class="section-head">
-        <h2>行前清单与官方入境窗口</h2>
-        <span class="section-sub">点击每项下方展开具体自检步骤 · 勾选自动保存在本机</span>
+        <h2>行前清单与入境窗口</h2>
+        <span class="section-sub">勾选自动保存 · 点击展开检查方法</span>
       </div>
 
       <div class="table-wrap">
-        <table>
+        <table class="entry-table">
           <thead>
             <tr>
               <th>项目</th>
               <th>适用</th>
-              <th>精准办理窗口</th>
+              <th>窗口</th>
               <th>费用</th>
               <th>官方入口</th>
             </tr>
@@ -1672,49 +1814,49 @@
             <tr>
               <td><strong>🇰🇷 韩国入境卡</strong></td>
               <td>博文</td>
-              <td>12/14–01/06 维护停用 → <strong>机上填纸质卡</strong></td>
+              <td>12/14–01/06 维护 → <strong>机上纸质卡</strong></td>
               <td>免费</td>
               <td><a href="https://www.e-arrivalcard.go.kr" target="_blank" rel="noopener">e-arrivalcard.go.kr</a></td>
             </tr>
             <tr>
               <td><strong>🇮🇩 印尼 B1 e-VOA</strong></td>
               <td>7 人</td>
-              <td><strong>建议 01/10 – 01/20</strong>（先办此项）</td>
-              <td>IDR 500k/人</td>
+              <td><strong>建议 01/10–20</strong>（先办此项）</td>
+              <td>IDR 500k</td>
               <td><a href="https://evisa.imigrasi.go.id" target="_blank" rel="noopener">evisa.imigrasi.go.id</a></td>
             </tr>
             <tr>
               <td><strong>🇮🇩 Love Bali 税</strong></td>
               <td>7 人</td>
-              <td><strong>建议 01/10 – 01/25</strong></td>
-              <td>IDR 150k/人</td>
+              <td><strong>建议 01/10–25</strong></td>
+              <td>IDR 150k</td>
               <td><a href="https://lovebali.baliprov.go.id" target="_blank" rel="noopener">lovebali.baliprov.go.id</a></td>
             </tr>
             <tr>
               <td><strong>🇲🇾 马来西亚 MDAC</strong></td>
               <td>7 人</td>
-              <td><strong>严格 01/23 – 01/25 MYT</strong>（01/22 不可填）</td>
+              <td><strong>严格 01/23–25 MYT</strong>（01/22 不可填）</td>
               <td>免费</td>
               <td><a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">imi.gov.my/mdac</a></td>
             </tr>
             <tr>
               <td><strong>🇸🇬 新加坡 SGAC</strong></td>
               <td>7 人</td>
-              <td><strong>严格 01/26 – 01/28 SGT</strong>（01/25 不可填）</td>
+              <td><strong>严格 01/26–28 SGT</strong>（01/25 不可填）</td>
               <td>免费</td>
               <td><a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">ica.gov.sg/sgarrivalcard</a></td>
             </tr>
             <tr>
               <td><strong>🇮🇩 All Indonesia 卡</strong></td>
               <td>7 人</td>
-              <td><strong>01/26–01/29 WITA</strong>（建议 01/27–28 填）</td>
+              <td><strong>01/26–29 WITA</strong>（建议 01/27–28）</td>
               <td>免费</td>
               <td><a href="https://allindonesia.imigrasi.go.id" target="_blank" rel="noopener">allindonesia.imigrasi.go.id</a></td>
             </tr>
             <tr>
               <td><strong>🇨🇦 ArriveCAN（可选）</strong></td>
               <td>2 人</td>
-              <td><strong>01/30 11:05 WITA/HKT 起</strong>（建议 01/31–02/01）</td>
+              <td><strong>01/30 11:05 起</strong>（建议 01/31–02/01）</td>
               <td>免费</td>
               <td><a href="https://www.canada.ca/en/border-services-agency/services/arrivecan/advance-declaration.html" target="_blank" rel="noopener">canada.ca/arrivecan</a></td>
             </tr>
@@ -1723,11 +1865,11 @@
       </div>
 
       <div class="checklist-toolbar">
-        <div class="filter-pills" role="group" aria-label="清单阶段筛选">
+        <div class="filter-pills" role="group" aria-label="阶段筛选">
           <button type="button" class="filter-btn active" data-filter="all">全部（15）</button>
-          <button type="button" class="filter-btn" data-filter="china">🟡 国内期间 12/28–1/20</button>
-          <button type="button" class="filter-btn" data-filter="sea">🔵 东南亚前 1/23–1/28</button>
-          <button type="button" class="filter-btn" data-filter="return">🟢 返加前 1/31–2/01</button>
+          <button type="button" class="filter-btn" data-filter="china">🟡 国内 12/28–1/20</button>
+          <button type="button" class="filter-btn" data-filter="sea">🔵 东南亚 1/23–1/28</button>
+          <button type="button" class="filter-btn" data-filter="return">🟢 返加 1/31–2/01</button>
         </div>
         <div class="progress-box">
           <span id="progress-text">已完成 0 / 15 项</span>
@@ -1738,19 +1880,19 @@
 
       <!-- Group 1: In China -->
       <div class="check-group" data-group="china">
-        <h3 class="check-group-title"><span class="badge badge-warn">🟡 国内期间 12/28 – 01/20</span>（6 项）</h3>
+        <h3 class="check-group-title"><span class="badge badge-warn">🟡 国内 12/28 – 01/20</span>（6 项）</h3>
         <div class="check-list">
 
           <div class="check-item tier-china" id="chk-v3-passports">
             <input type="checkbox" id="cb-v3-passports">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-passports">1/10 前核验 7 人护照（&gt;2027/08）与王欣蕊返加签证</label>
-              <p class="check-sub">核对有效期、空白页、电子芯片标志与机票拼音一致。</p>
+              <label class="check-title" for="cb-v3-passports">1/10 前核验 7 人护照（&gt;2027/08）与王欣蕊加签</label>
+              <p class="check-sub">有效期、空白页、电子芯片及机票拼音一致。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
                   <ul>
-                    <li>7 本护照均晚于 <code>2027/08</code> 过期、≥3–4 页空白；杨雨涵与双亲同行无需公证，带户口本/出生证明复印件备用。</li>
+                    <li>7 本护照晚于 <code>2027/08</code> 过期、≥3–4 页空白；杨雨涵与双亲同行带户口本/出生证明复印件备用。</li>
                     <li>核实王欣蕊 <code>02/01</code> 登机返加（<code>HX080</code>）所持加签/学工签+多次 TRV/枫叶卡晚于 <code>2027/02/01</code>。</li>
                   </ul>
                 </div>
@@ -1762,13 +1904,13 @@
             <input type="checkbox" id="cb-v3-dups">
             <div class="check-content">
               <label class="check-title" for="cb-v3-dups">去哪儿 App 确认已退旧重复酒店单（KL 1/19 前 · YVR 1/31 前）</label>
-              <p class="check-sub">确认旧可退单为“已取消”避免扣款。</p>
+              <p class="check-sub">确认旧可退单已取消，避免扣款。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
                   <ul>
-                    <li><strong>吉隆坡（1/19 前）：</strong>确认旧单 <code>454620784623</code> / <code>454620681820</code> 已退，仅留 <code>454620365485</code> / <code>454647139358</code> / <code>454647928416</code>。</li>
-                    <li><strong>温哥华（北京时间 1/31 03:00 前）：</strong>确认旧单 <code>454619613806</code> 已退，仅留新单 <code>454666077083</code>（确认号 <code>78040170</code>）。</li>
+                    <li><strong>吉隆坡（1/19 前）：</strong>确认 <code>454620784623</code> / <code>454620681820</code> 已退，仅留 <code>454620365485</code> / <code>454647139358</code> / <code>454647928416</code>。</li>
+                    <li><strong>温哥华（北京时间 1/31 03:00 前）：</strong>确认 <code>454619613806</code> 已退，仅留 <code>454666077083</code>（<code>78040170</code>）。</li>
                   </ul>
                 </div>
               </details>
@@ -1778,7 +1920,7 @@
           <div class="check-item tier-china" id="chk-v3-bali">
             <input type="checkbox" id="cb-v3-bali">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-bali">1/10–1/20 落实巴厘岛酒店并办妥 7 人印尼 B1 e-VOA 与 Love Bali 税</label>
+              <label class="check-title" for="cb-v3-bali">1/10–20 落实巴厘岛酒店并办妥 7 人印尼 B1 e-VOA 与 Love Bali 税</label>
               <p class="check-sub">先拿 1/29 首晚准确地址，再办 e-VOA 与旅游税。</p>
               <details>
                 <summary>检查方法</summary>
@@ -1786,7 +1928,7 @@
                   <ol>
                     <li>确认 <code>Casanela</code> 下单状态及 1/31 机场酒店地址。</li>
                     <li><a href="https://evisa.imigrasi.go.id" target="_blank" rel="noopener">evisa.imigrasi.go.id</a> 办 7 人 B1 e-VOA → 确认 <code>Approved</code> → 下载打印 7 份 PDF/QR。</li>
-                    <li><a href="https://lovebali.baliprov.go.id" target="_blank" rel="noopener">lovebali.baliprov.go.id</a> 缴 7 人旅游税 → 用 <strong>Verify Voucher</strong> 验真并存 7 张 QR。</li>
+                    <li><a href="https://lovebali.baliprov.go.id" target="_blank" rel="noopener">lovebali.baliprov.go.id</a> 缴 7 人税 → 用 <strong>Verify Voucher</strong> 验真并存 7 张 QR。</li>
                   </ol>
                 </div>
               </details>
@@ -1797,14 +1939,14 @@
             <input type="checkbox" id="cb-v3-schools">
             <div class="check-content">
               <label class="check-title" for="cb-v3-schools">1/20 前敲定 1/27 探校包车、向 KTJ 补报车牌并调顺 15:00→15:30 衔接</label>
-              <p class="check-sub">KTJ 到 Adcote 车程约 38 分钟，且 KTJ 要求提前交车牌。</p>
+              <p class="check-sub">KTJ 到 Adcote 约 38 分钟，KTJ 须提前交车牌。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
                   <ol>
-                    <li>邮件 <code>sinxi.yeoh@epsomcollege.edu.my</code> 快速复核 <code>10:30–12:00</code> 与 2028 年 <code>Year 10</code>。</li>
+                    <li>邮件 <code>sinxi.yeoh@epsomcollege.edu.my</code> 复核 <code>10:30–12:00</code> 与 2028 年 <code>Year 10</code>。</li>
                     <li>联系 KTJ（<code>registrar@ktj.edu.my</code>）与 Adcote（<code>melissa.l@matrixschools.edu.my</code>）将 KTJ 控在 14:40 前或 Adcote 延至 15:45–16:00。</li>
-                    <li>提前 ≥48h 发包车车牌/司机信息至 <code>registrar@ktj.edu.my</code>，读完《KTJ 访客保护准则》，4 位访客带护照原件。</li>
+                    <li>提前 ≥48h 发车牌/司机信息至 <code>registrar@ktj.edu.my</code>，读《KTJ 访客保护准则》，4 位访客带护照原件。</li>
                   </ol>
                 </div>
               </details>
@@ -1815,13 +1957,13 @@
             <input type="checkbox" id="cb-v3-cz">
             <div class="check-content">
               <label class="check-title" for="cb-v3-cz">致电南航 95539 复核广州过夜直挂，排查全员 7 人 3C 充电宝</label>
-              <p class="check-sub">中国国内段无清晰 CCC (3C) 标识充电宝必被没收。</p>
+              <p class="check-sub">中国国内航班无清晰 3C (CCC) 标识充电宝必没收。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
                   <ul>
-                    <li>拨 <code>95539</code> 复核徐州/天津/太原始发过夜直挂 KUL，值机看行李条打印 <code>KUL</code>，随身带广州 1 晚过夜包。</li>
-                    <li>肉眼排查全员充电宝：清晰 <code>CCC</code> 标志 + <code>≤100Wh</code> + 非 2025 召回批次（Anker / 罗马仕等）。</li>
+                    <li>拨 <code>95539</code> 复核徐州/天津/太原过夜直挂 KUL，值机核对行李条 <code>KUL</code>，随身带广州过夜包。</li>
+                    <li>肉眼核查全员充电宝：清晰 <code>CCC</code> 标志 + <code>≤100Wh</code> + 非 2025 召回批次（Anker / 罗马仕等）。</li>
                   </ul>
                 </div>
               </details>
@@ -1831,12 +1973,12 @@
           <div class="check-item tier-china" id="chk-v3-proposal">
             <input type="checkbox" id="cb-v3-proposal">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-proposal">核对并按期提交 PhD Candidacy 书面 Proposal（1 月中旬）</label>
-              <p class="check-sub">利用滕州休整期完成提交，避免 1/24 进东南亚后赶工。</p>
+              <label class="check-title" for="cb-v3-proposal">按期提交 PhD Candidacy 书面 Proposal（1 月中旬）</label>
+              <p class="check-sub">滕州期间完成提交，避免进东南亚后赶工。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>核对化学系与委员会主席 Arthur Mar / 导师 Dr. Liang Li 要求的具体截止日（通常在 2/8 考试前 2–3 周）。</p>
+                  <p>核对化学系与委员会主席 Arthur Mar / 导师 Dr. Liang Li 要求的截止日（通常 2/8 考前 2–3 周）。</p>
                 </div>
               </details>
             </div>
@@ -1847,18 +1989,18 @@
 
       <!-- Group 2: Before SE Asia -->
       <div class="check-group" data-group="sea">
-        <h3 class="check-group-title"><span class="badge badge-blue">🔵 东南亚前 01/23 – 01/28</span>（5 项）</h3>
+        <h3 class="check-group-title"><span class="badge badge-blue">🔵 东南亚 01/23 – 01/28</span>（5 项）</h3>
         <div class="check-list">
 
           <div class="check-item tier-sea" id="chk-v3-mdac">
             <input type="checkbox" id="cb-v3-mdac">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-mdac">01/23–01/24 提交 7 人马来西亚 MDAC 并下载 PDF</label>
-              <p class="check-sub">严格窗口 01/23–01/25 MYT，01/22 系统拒收。</p>
+              <label class="check-title" for="cb-v3-mdac">01/23–24 提交 7 人马来西亚 MDAC 并下载 PDF</label>
+              <p class="check-sub">严格窗口 01/23–25 MYT，01/22 系统拒收。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>在 <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">imigresen-online.imi.gov.my/mdac/main</a> 填入境日 <code>25/01/2027</code> → 查邮箱 PIN → 点 <strong>Check Registration</strong> 下载 7 份 PDF 离线保存。</p>
+                  <p>在 <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">imigresen-online.imi.gov.my/mdac/main</a> 填 <code>25/01/2027</code> → 查邮箱 PIN → 点 <strong>Check Registration</strong> 下 7 份 PDF。</p>
                 </div>
               </details>
             </div>
@@ -1867,12 +2009,12 @@
           <div class="check-item tier-sea" id="chk-v3-sgac">
             <input type="checkbox" id="cb-v3-sgac">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-sgac">01/26–01/27 提交 7 人新加坡 SGAC（严禁电子烟）</label>
-              <p class="check-sub">严格窗口 01/26–01/28 SGT，过关后查邮箱收 e-Pass。</p>
+              <label class="check-title" for="cb-v3-sgac">01/26–27 提交 7 人新加坡 SGAC（严禁电子烟）</label>
+              <p class="check-sub">严格窗口 01/26–28 SGT，过关后查邮箱收 e-Pass。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>在 <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">eservices.ica.gov.sg/sgarrivalcard/</a> 或 MyICA App 批量填报，核对 <code>TR443</code>、<code>28/01/2027</code> 与 <code>Grand Park City Hall</code>，确认收到 7 封 DE Number 邮件。</p>
+                  <p><a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">eservices.ica.gov.sg/sgarrivalcard/</a> 或 MyICA 批量填报，核对 <code>TR443</code>、<code>28/01/2027</code>、<code>Grand Park City Hall</code>，确认收 7 封 DE Number 邮件。</p>
                 </div>
               </details>
             </div>
@@ -1881,12 +2023,12 @@
           <div class="check-item tier-sea" id="chk-v3-allid">
             <input type="checkbox" id="cb-v3-allid">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-allid">01/27–01/28 提交 7 人印尼 All Indonesia 入境卡</label>
-              <p class="check-sub">已合并海关与健康申报；B1 e-VOA 获批后填写并存 7 张 QR。</p>
+              <label class="check-title" for="cb-v3-allid">01/27–28 提交 7 人印尼 All Indonesia 入境卡</label>
+              <p class="check-sub">B1 e-VOA 获批后填写，离线存 7 张独立 QR 码。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>在 <a href="https://allindonesia.imigrasi.go.id" target="_blank" rel="noopener">allindonesia.imigrasi.go.id</a> 填报，核对 <code>TR282</code>、<code>29/01/2027</code> 与巴厘岛酒店地址，离线保存 7 张独立 QR 码。</p>
+                  <p><a href="https://allindonesia.imigrasi.go.id" target="_blank" rel="noopener">allindonesia.imigrasi.go.id</a> 填报，核对 <code>TR282</code>、<code>29/01/2027</code> 与巴厘岛酒店地址，存 7 张 QR。</p>
                 </div>
               </details>
             </div>
@@ -1895,12 +2037,12 @@
           <div class="check-item tier-sea" id="chk-v3-scoot">
             <input type="checkbox" id="cb-v3-scoot">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-scoot">01/27 晚酷航称重打包：备新加坡过夜包 · 01/28 赴 KLIA2 (T2)</label>
-              <p class="check-sub">5 人 20kg 直挂 DPS 不在新加坡取行李；2 人无托运严限 10kg。</p>
+              <label class="check-title" for="cb-v3-scoot">01/27 晚酷航称重：备新加坡过夜包 · 01/28 赴 KLIA2 (T2)</label>
+              <p class="check-sub">5 人 20kg 直挂 DPS 不取行李；2 人无托运严限 10kg。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>1/27 晚称重 <code>H64HQY</code>（雨涵/泰明）合并手提 <code>≤10kg</code>，超重分摊进 <code>GG4GPX</code> 5 人托运箱；1/28 <code>13:30–13:45</code> 出发赴 <strong>KLIA2 (T2)</strong>，核对行李条打印 <code>DPS</code>。</p>
+                  <p>1/27 晚称重 <code>H64HQY</code>（雨涵/泰明）合并手提 <code>≤10kg</code>，超重分摊进 <code>GG4GPX</code>；1/28 <code>13:30–13:45</code> 出发赴 <strong>KLIA2 (T2)</strong>，核对行李条 <code>DPS</code>。</p>
                 </div>
               </details>
             </div>
@@ -1910,11 +2052,11 @@
             <input type="checkbox" id="cb-v3-seapay">
             <div class="check-content">
               <label class="check-title" for="cb-v3-seapay">新加坡地铁一卡一人 · 巴厘岛 ATM 拒绝 DCC</label>
-              <p class="check-sub">SimplyGo 外卡不可代刷；巴厘岛取现一律按 IDR 结算。</p>
+              <p class="check-sub">SimplyGo 不可代刷；巴厘岛按 IDR 结算。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>新加坡公交地铁拍非接触卡/手机 Pay（<code>SGD 0.60/天</code>），每人独立一卡；巴厘岛用 BCA/Mandiri/BNI 网点 ATM 并选 <code>Decline DCC / Charge in IDR</code>。</p>
+                  <p>新加坡公交地铁拍非接触卡/手机 Pay（<code>SGD 0.60/天</code>），每人独立一卡；巴厘岛用 BCA/Mandiri/BNI 网点机选 <code>Decline DCC / Charge in IDR</code>。</p>
                 </div>
               </details>
             </div>
@@ -1925,18 +2067,18 @@
 
       <!-- Group 3: Return to Canada -->
       <div class="check-group" data-group="return">
-        <h3 class="check-group-title"><span class="badge badge-ok">🟢 返加前 01/31 – 02/01（博文 &amp; 王欣蕊）</span>（4 项）</h3>
+        <h3 class="check-group-title"><span class="badge badge-ok">🟢 返加 01/31 – 02/01（博文 &amp; 欣蕊）</span>（4 项）</h3>
         <div class="check-list">
 
           <div class="check-item tier-return" id="chk-v3-hx">
             <input type="checkbox" id="cb-v3-hx">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-hx">01/31 晚称重：HX706/HX080 手提严限 7 kg + 核对随身证件包</label>
-              <p class="check-sub">重物放进 23kg 托运箱；护照、TRV、学签原件与 VOE 绝不托运。</p>
+              <label class="check-title" for="cb-v3-hx">01/31 晚称重：HX706/080 手提限 7 kg + 核对随身证件包</label>
+              <p class="check-sub">重物放 23kg 托运箱；护照/TRV/学签原件/VOE 随身带。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>登机包 + 随身包合计 <code>≤7 kg</code>（含免税品）；充电宝限 2 个且禁放行李架/禁机上使用；随身核对护照 + TRV/枫叶卡 + Study Permit 原件 + Winter 2027 VOE 打印件。</p>
+                  <p>登机包 + 随身包合计 <code>≤7 kg</code>（含免税品）；充电宝限 2 个禁放行李架/禁使用；核对护照 + TRV/枫叶卡 + Study Permit 原件 + Winter 2027 VOE 打印件。</p>
                 </div>
               </details>
             </div>
@@ -1945,12 +2087,12 @@
           <div class="check-item tier-return" id="chk-v3-arrivecan">
             <input type="checkbox" id="cb-v3-arrivecan">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-arrivecan">01/31–02/01 填 ArriveCAN 提前申报（可选）· 所有食品必申报</label>
-              <p class="check-sub">01/30 11:05 WITA/HKT 起开放；严禁任何肉类制品入境加拿大。</p>
+              <label class="check-title" for="cb-v3-arrivecan">01/31–02/01 填 ArriveCAN（可选）· 所有食品必申报</label>
+              <p class="check-sub">01/30 11:05 起开放；严禁肉类制品入境。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>在 <a href="https://www.canada.ca/en/border-services-agency/services/arrivecan/advance-declaration.html" target="_blank" rel="noopener">ArriveCAN</a> 提前提交走 YVR 快速通道；居民免税额 <code>CAD $800</code>；现金 ≥<code>CAD $10,000</code> 必报；零食干货茶叶均须申报，禁带肉脯/香肠/肉月饼。</p>
+                  <p><a href="https://www.canada.ca/en/border-services-agency/services/arrivecan/advance-declaration.html" target="_blank" rel="noopener">ArriveCAN</a> 提前申报走快速通道；免税额 <code>CAD $800</code>；现金 ≥<code>CAD $10,000</code> 必报；零食干货茶叶必申报，禁肉脯/香肠/肉月饼。</p>
                 </div>
               </details>
             </div>
@@ -1959,12 +2101,12 @@
           <div class="check-item tier-return" id="chk-v3-hkg">
             <input type="checkbox" id="cb-v3-hkg">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-hkg">02/01 香港 9h50m 中转：禁区走 T1，入境返场回 T2（Q/R 柜台）</label>
-              <p class="check-sub">港航离境值机在 HKG Terminal 2；香港无需入境卡。</p>
+              <label class="check-title" for="cb-v3-hkg">02/01 香港中转：禁区走 T1，入境返场回 T2（Q/R 柜台）</label>
+              <p class="check-sub">港航离境值机在 HKG Terminal 2；香港免入境卡。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>DPS 值机确认行李直挂 <code>YVR</code> 并拿两段登机牌；若入境香港（7 天免签过境，留小白条），务必于 <code>20:30–21:00</code> 回 <strong>HKG T2</strong>，用 My HKG App 查登机口。</p>
+                  <p>DPS 确认行李直挂 <code>YVR</code> 并拿两段登机牌；入境香港（7 天免签，留小白条）须 <code>20:30–21:00</code> 回 <strong>HKG T2</strong>，用 My HKG 查登机口。</p>
                 </div>
               </details>
             </div>
@@ -1973,12 +2115,12 @@
           <div class="check-item tier-return" id="chk-v3-yvr">
             <input type="checkbox" id="cb-v3-yvr">
             <div class="check-content">
-              <label class="check-title" for="cb-v3-yvr">02/01 温哥华提行李过 CBSA；02/02 凭 851- 客票与港航行李条重托 WS318</label>
-              <p class="check-sub">WS318 已核为 Econo（含手提箱）且延续港航 1×23kg 联程托运。</p>
+              <label class="check-title" for="cb-v3-yvr">02/01 温哥华提行李过 CBSA；02/02 凭 851- 客票重托 WS318</label>
+              <p class="check-sub">WS318 为 Econo（含手提箱），延续港航 1×23kg 托运。</p>
               <details>
                 <summary>检查方法</summary>
                 <div class="details-body">
-                  <p>02/01 落地 YVR 国际到达 L2 后必提全部托运行李带回 Radisson Blu；保留 <code>HX080</code> 行李条与 <code>851-9478186418/17</code> 客票 PDF，02/02 <code>12:00–12:30</code> 在 YVR 国内出发 L3 WestJet 柜台出示重托。</p>
+                  <p>02/01 抵 YVR 国际到达 L2 后必提行李回 Radisson Blu；留好 <code>HX080</code> 行李条与 <code>851-9478186418/17</code> 客票 PDF，02/02 <code>12:00–12:30</code> 在 YVR 国内 L3 出示重托。</p>
                 </div>
               </details>
             </div>
@@ -1991,27 +2133,27 @@
     <!-- 4. Pending Confirmations -->
     <section id="pending">
       <div class="section-head">
-        <h2>待确认事项</h2>
-        <span class="section-sub">出发前逐项敲定即可</span>
+        <h2>待确认</h2>
+        <span class="section-sub">出发前落定</span>
       </div>
 
       <div class="ok-strip">
-        ✅ <a href="https://bowenyang.org/my-trip/" target="_blank" rel="noopener"><strong>bowenyang.org/my-trip/</strong>（游客版）</a> 与 <a href="https://bowenyang.org/my-trip/guide" target="_blank" rel="noopener"><strong>/guide</strong>（导游版）</a> 已同步修正上线。
+        ✅ <a href="https://bowenyang.org/my-trip/" target="_blank" rel="noopener"><strong>游客版</strong></a> 与 <a href="https://bowenyang.org/my-trip/guide" target="_blank" rel="noopener"><strong>导游版</strong></a> 已同步上线。
       </div>
 
       <div class="confirm-panel">
         <ol>
-          <li><strong>7 人护照 &amp; 王欣蕊加签：</strong>核实 7 本护照均晚于 <code>2027/08</code> 过期；确认王欣蕊 2/1 返加所持加签/学签/枫叶卡有效期。</li>
-          <li><strong>太原 2 人往返机票：</strong>核实 <code>CZ3702</code>（<code>1128151870772022</code>）乘客为王泰明/侯秀萍；确认 2/1 返程 <code>CZ626 + CZ3701</code> 是否已出票（中转仅 ~2h20m）。</li>
-          <li><strong>巴厘岛住宿与婚礼考察：</strong>确认 <code>Casanela</code>（1/29–31）下单状态、1/31 机场酒店预订，以及 1/30 Alila / Tirtha 考察预约。</li>
-          <li><strong>1/27 探校与当地包车：</strong>确认 Epsom 最终时间（<code>10:30</code> vs <code>11:30</code>）、探校人数（4 人或 7 人）、KTJ→Adcote 衔接调整及吉隆坡/巴厘岛包车。</li>
-          <li><strong>返程与退单：</strong>确认 2/1 香港中转是否出机场，以及去哪儿 KL / YVR 重复旧酒店单已退订。</li>
+          <li><strong>7 人护照 &amp; 王欣蕊加签：</strong>确认 7 本护照晚于 <code>2027/08</code>，王欣蕊返加签证/学签/枫叶卡有效。</li>
+          <li><strong>太原 2 人往返：</strong>核实 <code>CZ3702</code>（<code>1128151870772022</code>）乘客姓名及 2/1 <code>CZ626 + CZ3701</code> 出票时刻（中转 ~2h20m）。</li>
+          <li><strong>巴厘岛住宿与婚礼考察：</strong>确认 <code>Casanela</code> 下单、1/31 机场酒店及 1/30 Alila / Tirtha 预约。</li>
+          <li><strong>1/27 探校与包车：</strong>核实 Epsom 时间（<code>10:30</code> vs <code>11:30</code>）、人数（4 或 7 人）、KTJ→Adcote 衔接及吉隆坡/巴厘岛包车。</li>
+          <li><strong>返程与退单：</strong>2/1 香港是否出机场；去哪儿 KL / YVR 旧酒店单已取消。</li>
         </ol>
       </div>
     </section>
 
     <footer>
-      2026–2027 寒假行程日程表 · 实时核验：2026/12/24 · 打印请按 <code>⌘P</code> / <code>Ctrl+P</code>
+      2026–2027 寒假行程 · 核验 2026/12/24 · 打印 <code>⌘P</code> / <code>Ctrl+P</code>
     </footer>
   </main>
 
@@ -2084,7 +2226,7 @@
           var label = item.getAttribute('data-label') || '';
           currentTargetId = item.getAttribute('data-target') || null;
           if (selectedBar && selectedBarText) {
-            selectedBarText.innerHTML = '<strong>已选日程：</strong>' + label;
+            selectedBarText.innerHTML = '<strong>已选：</strong>' + label;
             selectedBar.classList.remove('hidden');
           }
           focusTarget(currentTargetId, true);

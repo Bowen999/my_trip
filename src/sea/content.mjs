@@ -586,6 +586,99 @@ export const PACK = [
   { g: '药品与电子', i: ['常用药(英文药名)', '肠胃药、退烧药、创可贴', '驱蚊液(登革热)', '英标三脚 + 欧标圆脚转换头', '多口充电器与带清晰 CCC(3C)标志的充电宝(≤100Wh、非召回批次;国内航班无 3C 会被没收)'] },
 ];
 
+/* ------------------------------------------------------------------ */
+/*  导游版专用:各天与汇总订单 PDF 凭证(游客版不显示)                     */
+/* ------------------------------------------------------------------ */
+export const DAY_PDFS = {
+  1: [
+    { label: 'CZ3258+CZ3047 徐州 4 人', file: 'cz3258-cz3047-xuz-kul-4pax.pdf' },
+    { label: 'CZ2124+CZ3047 天津王欣蕊', file: 'cz2124-cz3047-tsn-kul-xinrui.pdf' },
+    { label: 'CZ3702+CZ3047 太原 2 人', why: '仅截图' },
+    { label: '广州白云机场桔子水晶酒店 3 间', why: '仅截图' },
+  ],
+  2: [
+    { label: 'CZ3047 广州→吉隆坡（徐州 4 人）', file: 'cz3258-cz3047-xuz-kul-4pax.pdf' },
+    { label: 'CZ3047 广州→吉隆坡（天津 1 人）', file: 'cz2124-cz3047-tsn-kul-xinrui.pdf' },
+    { label: 'CZ3047 广州→吉隆坡（太原 2 人）', why: '仅截图' },
+    { label: '吉隆坡杂志酒店 · 三人房（LI/CAIXIA）', file: 'kl-journal-triple-caixia.pdf' },
+    { label: '吉隆坡杂志酒店 · 大床房（博文/欣蕊）', file: 'kl-journal-king-bowen-xinrui.pdf' },
+    { label: '吉隆坡杂志酒店 · 大床房（泰明/秀萍）', file: 'kl-journal-king-taiming-xiuping.pdf' },
+  ],
+  4: [
+    { label: '1/27 探校 10 座包车凭证', why: '待订' },
+  ],
+  5: [
+    { label: '酷航 TR443+TR282（5 人含 20kg 托运）', file: 'scoot-tr443-tr282-5pax.pdf' },
+    { label: '酷航 TR443+TR282（2 人手提 10kg）', file: 'scoot-tr443-tr282-2pax.pdf' },
+    { label: '新加坡格兰帕克市政厅 · 三人间（彩霞/雨涵/毅）', file: 'sg-grandpark-triple-caixia.pdf' },
+    { label: '新加坡格兰帕克市政厅 · 大床房（博文/欣蕊）', file: 'sg-grandpark-king-bowen-xinrui.pdf' },
+    { label: '新加坡格兰帕克市政厅 · 大床房（泰明/秀萍）', file: 'sg-grandpark-king-taiming-xiuping.pdf' },
+  ],
+  6: [
+    { label: '酷航 TR282 新加坡→巴厘岛（5 人含托运）', file: 'scoot-tr443-tr282-5pax.pdf' },
+    { label: '酷航 TR282 新加坡→巴厘岛（2 人手提）', file: 'scoot-tr443-tr282-2pax.pdf' },
+    { label: '巴厘岛卡萨内拉别墅（Casanela，1/29–31）', why: '待确认' },
+    { label: '巴厘岛包车（1/29–31）', why: '待订' },
+  ],
+  8: [
+    { label: '巴厘岛 1/31 机场附近酒店（1 间房）', why: '待订' },
+  ],
+  9: [
+    { label: 'CZ626+CZ3953 济宁 3 人', file: 'cz626-cz3953-dps-jng-3pax.pdf' },
+    { label: 'CZ626+CZ3701 太原 2 人', why: '待核出票' },
+    { label: 'HX706+HX080+WS318 返加 2 人', file: 'hx706-hx080-ws318-dps-yeg-2pax.pdf' },
+    { label: '温哥华 Radisson Blu（2/1–2）', file: 'radisson-blu-yvr-78040170.pdf' },
+  ],
+};
+
+export const ALL_PDF_GROUPS = [
+  {
+    g: '去程与广州（1/24–25）',
+    items: [
+      { label: 'CZ3258+CZ3047 徐州 4 人', file: 'cz3258-cz3047-xuz-kul-4pax.pdf' },
+      { label: 'CZ2124+CZ3047 天津王欣蕊', file: 'cz2124-cz3047-tsn-kul-xinrui.pdf' },
+      { label: 'CZ3702+CZ3047 太原 2 人', why: '仅截图' },
+      { label: '广州白云机场桔子水晶酒店 3 间', why: '仅截图' },
+    ],
+  },
+  {
+    g: '吉隆坡与探校（1/25–28）',
+    items: [
+      { label: '吉隆坡杂志酒店 · 三人房（LI/CAIXIA）', file: 'kl-journal-triple-caixia.pdf' },
+      { label: '吉隆坡杂志酒店 · 大床房（博文/欣蕊）', file: 'kl-journal-king-bowen-xinrui.pdf' },
+      { label: '吉隆坡杂志酒店 · 大床房（泰明/秀萍）', file: 'kl-journal-king-taiming-xiuping.pdf' },
+      { label: '1/27 探校 10 座包车', why: '待订' },
+    ],
+  },
+  {
+    g: '新加坡与酷航（1/28–29）',
+    items: [
+      { label: '酷航 TR443+TR282（5 人含 20kg 托运）', file: 'scoot-tr443-tr282-5pax.pdf' },
+      { label: '酷航 TR443+TR282（2 人手提 10kg）', file: 'scoot-tr443-tr282-2pax.pdf' },
+      { label: '新加坡格兰帕克市政厅 · 三人间', file: 'sg-grandpark-triple-caixia.pdf' },
+      { label: '新加坡格兰帕克市政厅 · 大床房（博文/欣蕊）', file: 'sg-grandpark-king-bowen-xinrui.pdf' },
+      { label: '新加坡格兰帕克市政厅 · 大床房（泰明/秀萍）', file: 'sg-grandpark-king-taiming-xiuping.pdf' },
+    ],
+  },
+  {
+    g: '巴厘岛住宿与用车（1/29–31）',
+    items: [
+      { label: '巴厘岛卡萨内拉别墅（1/29–31）', why: '待确认' },
+      { label: '巴厘岛包车（1/29–31）', why: '待订' },
+      { label: '巴厘岛 1/31 机场酒店（1 间）', why: '待订' },
+    ],
+  },
+  {
+    g: '返程航班与温哥华住宿（2/1–2）',
+    items: [
+      { label: 'CZ626+CZ3953 济宁 3 人', file: 'cz626-cz3953-dps-jng-3pax.pdf' },
+      { label: 'CZ626+CZ3701 太原 2 人', why: '待核出票' },
+      { label: 'HX706+HX080+WS318 返加 2 人', file: 'hx706-hx080-ws318-dps-yeg-2pax.pdf' },
+      { label: '温哥华 Radisson Blu（2/1–2）', file: 'radisson-blu-yvr-78040170.pdf' },
+    ],
+  },
+];
+
 export const SOURCES = [
   ['新加坡外交部 · 中新互免 30 天签证', 'https://mfa.gov.sg/Overseas-Mission/Hong-Kong/Announcements/Mutual-30-Day-Visa-Exemption-Arrangement'],
   ['SG Arrival Card(官方入口)', 'https://eservices.ica.gov.sg/sgarrivalcard/'],
