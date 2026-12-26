@@ -897,16 +897,16 @@
     @media (max-width: 640px) {
       .app-header {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
         min-height: 0;
-        gap: 8px;
+        gap: 6px;
         padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
       }
       .brand-col, .controls-col { display: contents; }
-      .brand-titles h1 { font-size: 1rem; }
+      .brand-titles h1 { font-size: 0.96rem; }
       .brand-sub, .wide-only { display: none; }
-      .back-pill { padding: 0 10px; font-size: 0.78rem; }
-      .seg-dark button { padding: 0 12px; }
+      .back-pill { padding: 0 9px; font-size: 0.76rem; }
+      .seg-dark button { padding: 0 10px; }
       .seg-light { grid-column: 1 / -1; display: flex; }
       .seg-light button { flex: 1; justify-content: center; padding: 0 4px; gap: 4px; font-size: 0.78rem; }
 
@@ -963,6 +963,8 @@
     </div>
 
     <div class="controls-col">
+      <a class="back-pill" href="korea-shopping.html">🛍️ <span><span class="wide-only">购物</span>清单</span></a>
+
       <div class="seg-dark" role="tablist" aria-label="视图切换">
         <button type="button" id="btn-view-map" class="active" data-view="map" role="tab" aria-selected="true"><span class="wide-only">🗺️ </span>地图</button>
         <button type="button" id="btn-view-board" data-view="board" role="tab" aria-selected="false"><span class="wide-only">📋 地点</span>卡片</button>

@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>首尔 · 购物清单</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b2c2c'/%3E%3Cpath d='M20 33l8 8 16-18' fill='none' stroke='%23fbf8f2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="极简首尔旅行购物待办清单：Olive Young、韩国药店维生素以及待挑选的羽绒服和收纳袋。">
+  <style>
+    :root {
+      --bg: #fbf8f2;
+      --surface: #ffffff;
+      --ink: #242525;
+      --muted: #7a6b5d;
+      --faint: #a7998c;
+      --line: rgba(36, 37, 37, 0.09);
+      --line-strong: rgba(36, 37, 37, 0.18);
+      --hover: rgba(36, 37, 37, 0.035);
+      --pill-bg: #f1ebe0;
+      --done: #5d8c46;
+      --tbd: #b85d4b;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Hiragino Sans GB", "Noto Sans SC", "Inter", system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(64px, env(safe-area-inset-bottom));
+    }
+
+    /* Top Minimal Nav */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+      transition: color 0.14s;
+    }
+    .nav-link:hover { color: var(--ink); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: color 0.14s;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    /* Page Title Header */
+    .page-head {
+      margin-bottom: 18px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .progress-counter {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .meta-sub {
+      margin: 6px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-sep { opacity: 0.4; }
+
+    /* Thin Hairline Progress */
+    .hairline-progress {
+      height: 2px;
+      background: var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 14px 0 16px;
+    }
+    .hairline-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Whisper-Quiet Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .filter-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 8px 0 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.14s;
+    }
+    .filter-tab:hover { color: var(--ink); }
+    .filter-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .filter-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+    .filter-tab .tab-count {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--faint);
+      margin-left: 3px;
+    }
+
+    /* Section Label */
+    .group-block {
+      margin-top: 18px;
+    }
+
+    .group-label {
+      margin: 0 0 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+      padding: 4px 0;
+    }
+
+    /* Minimalist To-Do List */
+    .todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .todo-row {
+      border-bottom: 1px solid var(--line);
+      transition: background 0.14s, opacity 0.18s;
+    }
+    .todo-row:hover {
+      background: var(--hover);
+    }
+
+    .todo-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 4px;
+    }
+
+    /* Circular Checkbox */
+    .check-btn {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 1.6px solid var(--line-strong);
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.16s ease;
+    }
+    .check-btn:hover {
+      border-color: var(--ink);
+    }
+    .check-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: scale(0.6);
+      opacity: 0;
+      transition: all 0.15s ease;
+    }
+
+    .todo-row.is-done .check-btn {
+      background: var(--done);
+      border-color: var(--done);
+      color: #ffffff;
+    }
+    .todo-row.is-done .check-btn svg {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Row Text Content */
+    .todo-content {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .todo-line-1 {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .todo-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .todo-row.is-done .todo-title {
+      text-decoration: line-through;
+      color: var(--faint);
+      font-weight: 500;
+    }
+
+    .todo-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--pill-bg);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .todo-tag.is-tbd {
+      color: var(--tbd);
+      background: rgba(184, 93, 75, 0.1);
+    }
+
+    .todo-price {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+      padding: 0 3px;
+      border-radius: 4px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .todo-price:hover {
+      background: var(--pill-bg);
+      color: var(--ink);
+    }
+
+    .todo-qty-badge {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .todo-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .todo-row.is-done .todo-sub {
+      opacity: 0.55;
+    }
+
+    .ko-inline {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: left;
+      border-bottom: 1px dotted rgba(122, 107, 93, 0.45);
+      transition: color 0.14s, border-color 0.14s;
+    }
+    .ko-inline:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .todo-note-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .todo-row.is-done .todo-note-preview { opacity: 0.5; }
+
+    /* Compact Square Thumbnail */
+    .todo-thumb {
+      flex: 0 0 auto;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #efeae0;
+      padding: 0;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .todo-thumb:hover {
+      transform: scale(1.04);
+      border-color: var(--line-strong);
+    }
+    .todo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .todo-row.is-done .todo-thumb img {
+      filter: grayscale(0.55) opacity(0.65);
+    }
+
+    /* Inline Expanded Details (clean drawer inside row) */
+    .todo-expand {
+      display: none;
+      padding: 0 4px 14px 39px;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .todo-row.is-open .todo-expand {
+      display: flex;
+    }
+
+    .expand-tip {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .expand-memo {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      background: transparent;
+      padding: 5px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.14s;
+    }
+    .expand-memo::placeholder { color: var(--faint); }
+    .expand-memo:focus { border-bottom-color: var(--ink); }
+
+    .expand-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .expand-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: background 0.13s;
+    }
+    .mini-btn:hover { background: var(--pill-bg); }
+    .mini-btn.danger { color: var(--tbd); border-color: rgba(184, 93, 75, 0.35); }
+    .mini-btn.danger:hover { background: rgba(184, 93, 75, 0.08); }
+
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .mini-qty button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.88rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-qty button:hover { background: var(--pill-bg); }
+    .mini-qty span {
+      font-family: var(--mono);
+      min-width: 16px;
+      text-align: center;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Quick Inline Add Row (Things / Reminders style) */
+    .quick-add-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    .quick-add-plus {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--faint);
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .quick-add-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+      padding: 2px 0;
+    }
+    .quick-add-input::placeholder { color: var(--faint); }
+
+    .quick-add-store {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 4px 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .quick-add-submit {
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      opacity: 0.9;
+      transition: opacity 0.14s;
+    }
+    .quick-add-submit:hover { opacity: 1; }
+
+    .empty-msg {
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--faint);
+    }
+
+    /* Quiet Footer */
+    .foot-note {
+      margin-top: 28px;
+      font-size: 0.76rem;
+      color: var(--faint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox Modal ("给店员看") */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 23, 22, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox-backdrop.open { display: flex; }
+
+    .lightbox-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92dvh;
+      background: var(--bg);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+      animation: fadeUp 0.18s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lb-top {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lb-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .lb-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.4rem;
+      line-height: 1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-close:hover { background: var(--pill-bg); color: var(--ink); }
+
+    .lb-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lb-clerk-ask {
+      text-align: center;
+      padding: 10px 12px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 12px;
+    }
+    .lb-clerk-ask strong {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+    .lb-clerk-ask span {
+      font-size: 0.74rem;
+      opacity: 0.72;
+    }
+
+    .lb-stage {
+      background: #171615;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 46vh;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 46vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lb-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.78rem;
+    }
+    .lb-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 2px 4px;
+    }
+    .lb-toggle button.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .lb-names {
+      text-align: center;
+      padding: 4px 2px;
+    }
+    .lb-ko {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .lb-en {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lb-foot {
+      padding: 11px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lb-foot-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s, transform 0.16s;
+      z-index: 900;
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: max(14px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom)); }
+      .page-head h1 { font-size: 1.38rem; }
+      .todo-thumb { width: 46px; height: 46px; }
+      .todo-expand { padding-left: 35px; }
+      .quick-add-store { max-width: 92px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav" aria-label="页面导航">
+      <a class="nav-link" href="korea.html">← 首尔地图</a>
+      <div class="nav-right">
+        <a class="nav-link" href="timeline.html">总日程</a>
+        <button type="button" class="text-btn" id="btn-reset">重置勾选</button>
+      </div>
+    </nav>
+
+    <header class="page-head">
+      <div class="title-row">
+        <h1>首尔购物清单</h1>
+        <span class="progress-counter" id="progress-counter">0 / 9</span>
+      </div>
+      <div class="meta-sub" id="meta-sub"></div>
+      <div class="hairline-progress" aria-hidden="true">
+        <div class="hairline-progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <div class="filter-tabs" role="tablist" aria-label="清单筛选" id="filter-tabs">
+      <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">全部<span class="tab-count" id="c-all"></span></button>
+      <button type="button" class="filter-tab" data-filter="todo" role="tab" aria-selected="false">待买<span class="tab-count" id="c-todo"></span></button>
+      <button type="button" class="filter-tab" data-filter="done" role="tab" aria-selected="false">已买<span class="tab-count" id="c-done"></span></button>
+      <button type="button" class="filter-tab" data-filter="Olive Young" role="tab" aria-selected="false">Olive Young</button>
+      <button type="button" class="filter-tab" data-filter="韩国药店" role="tab" aria-selected="false">药店</button>
+      <button type="button" class="filter-tab" data-filter="tbd" role="tab" aria-selected="false">待挑选</button>
+    </div>
+
+    <div id="list-root"></div>
+
+    <form class="quick-add-form" id="quick-add-form">
+      <span class="quick-add-plus" aria-hidden="true">+</span>
+      <input class="quick-add-input" id="quick-add-input" type="text" placeholder="添加想买的东西，按回车加入…" autocomplete="off">
+      <select class="quick-add-store" id="quick-add-store" aria-label="选择门店">
+        <option value="Olive Young">Olive Young</option>
+        <option value="韩国药店">药店</option>
+        <option value="线下门店">线下门店</option>
+        <option value="待挑选" selected>待挑选</option>
+      </select>
+      <button type="submit" class="quick-add-submit">添加</button>
+    </form>
+
+    <footer class="foot-note">
+      <span>点圆圈勾选 · 点商品名展开备注与数量 · 点右侧小图放大给店员看</span>
+      <span>自动保存在本机</span>
+    </footer>
+  </main>
+
+  <!-- Minimal Lightbox ("给店员看") -->
+  <div class="lightbox-backdrop" id="lb-backdrop" aria-hidden="true">
+    <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lb-top">
+        <span class="lb-title" id="lb-title"></span>
+        <button type="button" class="lb-close" id="lb-close" aria-label="关闭">×</button>
+      </div>
+      <div class="lb-body">
+        <div class="lb-clerk-ask">
+          <strong id="lb-ask-ko">이 제품 있나요?</strong>
+          <span id="lb-ask-sub">请问有这款吗？（可直接给店员看）</span>
+        </div>
+        <div class="lb-stage">
+          <img id="lb-img" src="" alt="">
+        </div>
+        <div class="lb-toggle" id="lb-toggle" style="display:none;">
+          <button type="button" id="lb-btn-crop" class="active">单品图</button>
+          <button type="button" id="lb-btn-orig">完整笔记原图</button>
+        </div>
+        <div class="lb-names">
+          <div class="lb-ko" id="lb-ko"></div>
+          <div class="lb-en" id="lb-en"></div>
+        </div>
+      </div>
+      <div class="lb-foot">
+        <button type="button" class="mini-btn" id="lb-copy">复制韩文</button>
+        <div class="lb-foot-right">
+          <button type="button" class="mini-btn" id="lb-prev">←</button>
+          <button type="button" class="mini-btn" id="lb-next">→</button>
+          <button type="button" class="mini-btn" id="lb-done">标记已买</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'seoul_shopping_todo_v1';
+      var KRW_RATE = 190;
+
+      var BASE_ITEMS = [
+        {
+          id: 'klairs-water-cream',
+          group: 'skincare',
+          store: 'Olive Young',
+          storeLabel: 'Olive Young',
+          name: 'Klairs 午夜蓝水霜',
+          en: 'Klairs Midnight Blue Clearing Water Cream · 50g',
+          ko: '클레어스 미드나잇 블루 클리어링 워터 크림',
+          refPrice: 120,
+          img: 'images/korea-shopping/klairs-water-cream.jpg',
+          origImg: 'images/korea-shopping/ref-creams-full.jpg',
+          tip: '敏肌亲妈，泛红时涂一会儿就压下去，保湿不油腻。'
+        },
+        {
+          id: 'snature-squalane',
+          group: 'skincare',
+          store: 'Olive Young',
+          storeLabel: 'Olive Young',
+          name: 'S.NATURE 角鲨烷保湿面霜',
+          en: 'S.NATURE Aqua Squalane Moisturizing Cream · 60ml',
+          ko: '에스네이처 아쿠아 스쿠알란 수분크림',
+          refPrice: 80,
+          img: 'images/korea-shopping/snature-cream.jpg',
+          origImg: 'images/korea-shopping/ref-creams-full.jpg',
+          tip: '非常保湿、妆前不搓泥，油皮干皮四季都适用。'
+        },
+        {
+          id: 'pleuvoir-lotion',
+          group: 'skincare',
+          store: '线下门店',
+          storeLabel: 'Pleuvoir 门店 / 免税',
+          name: 'Pleuvoir 身体乳（Take Me Home）',
+          en: 'Pleuvoir Body Lotion Take Me Home · 250ml',
+          ko: '플르부아 바디로션 테이크 미 홈',
+          refPrice: 130,
+          img: 'images/korea-shopping/pleuvoir-lotion.jpg',
+          origImg: 'images/korea-shopping/ref-lotions-full.jpg',
+          tip: 'Jennie 同款，晚香玉木质调，留香很久。'
+        },
+        {
+          id: 'longtake-sandalwood',
+          group: 'skincare',
+          store: 'Olive Young',
+          storeLabel: 'Olive Young',
+          name: 'Longtake 檀香身体乳',
+          en: 'Longtake Sandalwood Intensive Body Lotion · 200ml',
+          ko: '롱테이크 샌달우드 인텐시브 바디로션',
+          refPrice: 150,
+          img: 'images/korea-shopping/longtake-lotion.jpg',
+          origImg: 'images/korea-shopping/ref-lotions-full.jpg',
+          tip: '爱茉莉旗下高端线，雪野松檀清冷木质香（神似 33），保湿不黏腻。'
+        },
+        {
+          id: 'fillimilli-cooler',
+          group: 'skincare',
+          store: 'Olive Young',
+          storeLabel: 'Olive Young',
+          name: 'Fillimilli 冰敷按摩仪',
+          en: 'Fillimilli Cooling Massager',
+          ko: '필리밀리 쿨링 마사저',
+          refPrice: 80,
+          img: 'images/korea-shopping/fillimilli-cooler.jpg',
+          origImg: 'images/korea-shopping/ref-fillimilli-full.jpg',
+          tip: '早上消水肿出下颌线，不用放冰箱、摇几下就冰。'
+        },
+        {
+          id: 'optima-immune',
+          group: 'health',
+          store: '韩国药店',
+          storeLabel: '韩国药店',
+          name: 'Optima Immune 复合维生素',
+          en: 'Optima Immune Multi-Vitamin & Mineral · 7 bottles',
+          ko: '옵티마 이뮨 멀티비타민 & 미네랄',
+          refPrice: null,
+          img: 'images/korea-shopping/optima-immune.jpg',
+          origImg: null,
+          tip: '药店图左下角那款，液体+片剂二合一，缓解疲劳、增加抵抗力。'
+        },
+        {
+          id: 'korea-eundan-vc',
+          group: 'health',
+          store: 'Olive Young',
+          storeLabel: 'Olive Young / 药店',
+          name: '高丽银丹 维生素C 1000',
+          en: 'Korea Eundan Vitamin C 1000 · 120粒',
+          ko: '고려은단 비타민C 1000',
+          refPrice: null,
+          img: 'images/korea-shopping/korea-eundan-vc.jpg',
+          origImg: 'images/korea-shopping/ref-vc-full.jpg',
+          tip: '韩国国民级维C（每粒 1,000mg），含量较高建议饭后吃。'
+        },
+        {
+          id: 'tbd-down-jacket',
+          group: 'tbd',
+          isTbd: true,
+          store: '线下门店',
+          storeLabel: '待挑选',
+          name: '羽绒服',
+          en: 'Down Jacket · 还没具体挑好',
+          ko: '패딩 / 다운 재킷',
+          refPrice: null,
+          img: 'images/korea-shopping/tbd-down-jacket.jpg',
+          origImg: null,
+          tip: '尚未选定具体款式；逛街时可留意 TNF 白标、National Geographic、Discovery 或现代百货。'
+        },
+        {
+          id: 'tbd-storage-bags',
+          group: 'tbd',
+          isTbd: true,
+          store: '线下门店',
+          storeLabel: '待挑选 · Daiso / MUJI',
+          name: '收纳袋',
+          en: 'Travel Storage / Compression Bags · 还没具体挑好',
+          ko: '여행용 파우치 / 압축팩',
+          refPrice: null,
+          img: 'images/korea-shopping/tbd-storage-bags.jpg',
+          origImg: null,
+          tip: '尚未选定具体款式；可在明洞大创（Daiso）或无印良品挑衣物分装袋、压缩袋。'
+        }
+      ];
+
+      var GROUP_LABELS = {
+        skincare: '护肤 · 个护与工具',
+        health: '药店 · 维生素保健',
+        tbd: '待挑选',
+        custom: '临时新增'
+      };
+
+      var state = loadState();
+      var activeFilter = 'all';
+      var openIds = {};
+      var lbItemId = null;
+      var lbOrig = false;
+      var toastTimer = null;
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            return {
+              done: p.done || {},
+              qty: p.qty || {},
+              prices: p.prices || {},
+              notes: p.notes || {},
+              custom: Array.isArray(p.custom) ? p.custom : []
+            };
+          }
+        } catch (e) {}
+        return { done: {}, qty: {}, prices: {}, notes: {}, custom: [] };
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function getAllItems() {
+        return BASE_ITEMS.concat(state.custom);
+      }
+
+      function getQty(id) {
+        var n = Number(state.qty[id]);
+        return n >= 1 ? n : 1;
+      }
+
+      function getPrice(item) {
+        if (state.prices[item.id] !== undefined && state.prices[item.id] !== null && state.prices[item.id] !== '') {
+          var v = Number(state.prices[item.id]);
+          return isNaN(v) ? null : v;
+        }
+        return item.refPrice;
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(function () { fallbackCopy(text, msg); });
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function matchesFilter(item) {
+        var isDone = !!state.done[item.id];
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'todo') return !isDone;
+        if (activeFilter === 'done') return isDone;
+        if (activeFilter === 'tbd') return !!item.isTbd || item.group === 'tbd';
+        if (activeFilter === '韩国药店') return item.store === '韩国药店' || (item.storeLabel && item.storeLabel.indexOf('药店') !== -1);
+        return item.store === activeFilter;
+      }
+
+      function renderSummary() {
+        var items = getAllItems();
+        var total = items.length;
+        var doneCount = 0;
+        var totalCny = 0;
+        var unknownCount = 0;
+
+        items.forEach(function (it) {
+          if (state.done[it.id]) doneCount++;
+          var p = getPrice(it);
+          if (p !== null) totalCny += p * getQty(it);
+          else unknownCount++;
+        });
+
+        var pct = total ? Math.round((doneCount / total) * 100) : 0;
+        document.getElementById('progress-counter').textContent = doneCount + ' / ' + total;
+        document.getElementById('progress-fill').style.width = pct + '%';
+
+        var plus = unknownCount > 0 ? '+' : '';
+        var sub = document.getElementById('meta-sub');
+        sub.innerHTML =
+          '<span>' + (doneCount === total ? '全部已买齐' : '还有 ' + (total - doneCount) + ' 件待买') + '</span>' +
+          '<span class="meta-sep">·</span>' +
+          '<span>已标价参考 ≈ ¥' + totalCny.toLocaleString() + plus + '（₩' + Math.round(totalCny * KRW_RATE).toLocaleString() + plus + '）</span>';
+
+        document.getElementById('c-all').textContent = total;
+        document.getElementById('c-todo').textContent = total - doneCount;
+        document.getElementById('c-done').textContent = doneCount;
+      }
+
+      function renderRow(item) {
+        var isDone = !!state.done[item.id];
+        var isOpen = !!openIds[item.id];
+        var qty = getQty(item.id);
+        var price = getPrice(item);
+        var userNote = state.notes[item.id] || '';
+        var hasCustomPrice = state.prices[item.id] !== undefined && state.prices[item.id] !== null && state.prices[item.id] !== '';
+
+        var priceLabel = price !== null
+          ? (hasCustomPrice ? '¥' + price : '≈¥' + price)
+          : '记价';
+
+        var thumbHtml = item.img
+          ? '<button type="button" class="todo-thumb" data-action="lightbox" data-id="' + escapeHtml(item.id) + '" aria-label="放大查看 ' + escapeHtml(item.name) + '（给店员看）">' +
+              '<img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.name) + '" loading="lazy">' +
+            '</button>'
+          : '';
+
+        var koSub = item.ko
+          ? '<button type="button" class="ko-inline" data-action="copy-ko" data-ko="' + escapeHtml(item.ko) + '" title="点击复制韩文名">' + escapeHtml(item.ko) + '</button>'
+          : '';
+
+        var inlineMemoPreview = userNote
+          ? '<div class="todo-note-preview">备注：' + escapeHtml(userNote) + '</div>'
+          : (item.isTbd ? '<div class="todo-note-preview">还没具体挑好 · 点击展开记录款式/尺码</div>' : '');
+
+        var deleteHtml = item.isCustom
+          ? '<button type="button" class="mini-btn danger" data-action="delete" data-id="' + escapeHtml(item.id) + '">删除</button>'
+          : '';
+
+        return (
+          '<li class="todo-row' + (isDone ? ' is-done' : '') + (isOpen ? ' is-open' : '') + '" data-id="' + escapeHtml(item.id) + '">' +
+            '<div class="todo-main">' +
+              '<button type="button" class="check-btn" data-action="toggle" data-id="' + escapeHtml(item.id) + '" aria-label="' + (isDone ? '取消勾选 ' : '勾选已买 ') + escapeHtml(item.name) + '">' +
+                '<svg viewBox="0 0 16 16"><path d="M3.2 8.4L6.6 11.8L13 4.8"/></svg>' +
+              '</button>' +
+              '<div class="todo-content">' +
+                '<div class="todo-line-1">' +
+                  '<span class="todo-title" data-action="expand" data-id="' + escapeHtml(item.id) + '">' + escapeHtml(item.name) + '</span>' +
+                  (qty > 1 ? '<span class="todo-qty-badge">×' + qty + '</span>' : '') +
+                  '<span class="todo-tag' + (item.isTbd ? ' is-tbd' : '') + '">' + escapeHtml(item.storeLabel || item.store) + '</span>' +
+                  '<button type="button" class="todo-price" data-action="price" data-id="' + escapeHtml(item.id) + '" title="点击记录单价（¥）">' + priceLabel + '</button>' +
+                '</div>' +
+                (koSub ? '<div class="todo-sub">' + koSub + '</div>' : '') +
+                inlineMemoPreview +
+              '</div>' +
+              thumbHtml +
+            '</div>' +
+            '<div class="todo-expand">' +
+              (item.tip ? '<p class="expand-tip">' + escapeHtml(item.tip) + '</p>' : '') +
+              '<input type="text" class="expand-memo" data-memo-id="' + escapeHtml(item.id) + '" value="' + escapeHtml(userNote) + '" placeholder="' + (item.isTbd ? '记录看中的品牌、颜色、尺码或预算…' : '添加备注（色号 / 实付价 / 帮谁带）…') + '">' +
+              '<div class="expand-actions">' +
+                '<div class="expand-left-actions">' +
+                  (item.img ? '<button type="button" class="mini-btn" data-action="lightbox" data-id="' + escapeHtml(item.id) + '">放大给店员看</button>' : '') +
+                  (item.ko ? '<button type="button" class="mini-btn" data-action="copy-ko" data-ko="' + escapeHtml(item.ko) + '">复制韩文名</button>' : '') +
+                  deleteHtml +
+                '</div>' +
+                '<div class="mini-qty">' +
+                  '<span>数量</span>' +
+                  '<button type="button" data-action="dec" data-id="' + escapeHtml(item.id) + '" aria-label="减少">−</button>' +
+                  '<span>' + qty + '</span>' +
+                  '<button type="button" data-action="inc" data-id="' + escapeHtml(item.id) + '" aria-label="增加">+</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</li>'
+        );
+      }
+
+      function render() {
+        renderSummary();
+        var root = document.getElementById('list-root');
+        var visible = getAllItems().filter(matchesFilter);
+
+        if (!visible.length) {
+          root.innerHTML = '<div class="empty-msg">当前分类下暂无项目</div>';
+          return;
+        }
+
+        // In "all" or "todo" view, group cleanly; in single store/done view, show flat clean list
+        if (activeFilter === 'all' || activeFilter === 'todo') {
+          var order = ['skincare', 'health', 'tbd', 'custom'];
+          var html = '';
+          order.forEach(function (g) {
+            var rows = visible.filter(function (it) { return it.group === g; });
+            if (!rows.length) return;
+            html +=
+              '<section class="group-block">' +
+                '<h2 class="group-label">' + GROUP_LABELS[g] + '</h2>' +
+                '<ul class="todo-list">' + rows.map(renderRow).join('') + '</ul>' +
+              '</section>';
+          });
+          root.innerHTML = html;
+        } else {
+          root.innerHTML =
+            '<section class="group-block">' +
+              '<ul class="todo-list">' + visible.map(renderRow).join('') + '</ul>' +
+            '</section>';
+        }
+      }
+
+      /* Lightbox */
+      function getImgItems() {
+        return getAllItems().filter(function (it) { return !!it.img; });
+      }
+
+      function openLightbox(id) {
+        var item = getAllItems().find(function (it) { return it.id === id; });
+        if (!item || !item.img) return;
+        lbItemId = id;
+        lbOrig = false;
+        renderLightbox(item);
+        var bd = document.getElementById('lb-backdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderLightbox(item) {
+        document.getElementById('lb-title').textContent = item.name;
+        var askKo = document.getElementById('lb-ask-ko');
+        var askSub = document.getElementById('lb-ask-sub');
+        if (item.isTbd) {
+          askKo.textContent = item.id === 'tbd-down-jacket' ? '다운 패딩 보고 있어요' : '여행용 파우치 / 압축팩 어디 있나요?';
+          askSub.textContent = item.id === 'tbd-down-jacket' ? '我在看羽绒服（方便向店员询问）' : '请问旅行收纳袋 / 压缩袋在哪里？';
+        } else {
+          askKo.textContent = '이 제품 있나요?';
+          askSub.textContent = '请问有这款产品吗？（可直接把屏幕给店员看）';
+        }
+        var img = document.getElementById('lb-img');
+        img.src = lbOrig && item.origImg ? item.origImg : item.img;
+        img.alt = item.name;
+
+        var toggle = document.getElementById('lb-toggle');
+        if (item.origImg) {
+          toggle.style.display = 'flex';
+          document.getElementById('lb-btn-crop').classList.toggle('active', !lbOrig);
+          document.getElementById('lb-btn-orig').classList.toggle('active', lbOrig);
+        } else {
+          toggle.style.display = 'none';
+        }
+
+        document.getElementById('lb-ko').textContent = item.ko || item.name;
+        document.getElementById('lb-en').textContent = item.en || '';
+        document.getElementById('lb-done').textContent = state.done[item.id] ? '✓ 已买' : '标记已买';
+      }
+
+      function closeLightbox() {
+        var bd = document.getElementById('lb-backdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+        lbItemId = null;
+        document.body.style.overflow = '';
+      }
+
+      function stepLightbox(delta) {
+        var list = getImgItems();
+        if (!list.length) return;
+        var idx = list.findIndex(function (it) { return it.id === lbItemId; });
+        var next = list[(idx + delta + list.length) % list.length];
+        lbItemId = next.id;
+        lbOrig = false;
+        renderLightbox(next);
+      }
+
+      /* Events */
+      document.getElementById('filter-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#filter-tabs button').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        render();
+      });
+
+      document.getElementById('list-root').addEventListener('click', function (e) {
+        var target = e.target.closest('[data-action]');
+        if (!target) return;
+        var action = target.getAttribute('data-action');
+        var id = target.getAttribute('data-id');
+
+        if (action === 'toggle') {
+          state.done[id] = !state.done[id];
+          saveState();
+          render();
+          return;
+        }
+        if (action === 'expand') {
+          openIds[id] = !openIds[id];
+          render();
+          return;
+        }
+        if (action === 'lightbox') {
+          e.stopPropagation();
+          openLightbox(id);
+          return;
+        }
+        if (action === 'copy-ko') {
+          e.stopPropagation();
+          var ko = target.getAttribute('data-ko');
+          if (ko) copyText(ko, '已复制：' + ko);
+          return;
+        }
+        if (action === 'inc') {
+          state.qty[id] = getQty(id) + 1;
+          saveState();
+          render();
+          return;
+        }
+        if (action === 'dec') {
+          state.qty[id] = Math.max(1, getQty(id) - 1);
+          saveState();
+          render();
+          return;
+        }
+        if (action === 'price') {
+          e.stopPropagation();
+          var item = getAllItems().find(function (it) { return it.id === id; });
+          if (!item) return;
+          var cur = getPrice(item);
+          var raw = window.prompt('输入「' + item.name + '」的单价（人民币 ¥，留空恢复默认）：', cur !== null ? String(cur) : '');
+          if (raw === null) return;
+          var trimmed = raw.trim();
+          if (trimmed === '') {
+            delete state.prices[id];
+          } else {
+            var v = Number(trimmed);
+            if (!isNaN(v) && v >= 0) state.prices[id] = Math.round(v);
+            else { showToast('请输入有效数字'); return; }
+          }
+          saveState();
+          render();
+          return;
+        }
+        if (action === 'delete') {
+          var custom = state.custom.find(function (it) { return it.id === id; });
+          if (!custom) return;
+          if (!window.confirm('删除「' + custom.name + '」？')) return;
+          state.custom = state.custom.filter(function (it) { return it.id !== id; });
+          delete state.done[id];
+          delete state.qty[id];
+          delete state.prices[id];
+          delete state.notes[id];
+          saveState();
+          render();
+          showToast('已删除');
+        }
+      });
+
+      document.getElementById('list-root').addEventListener('input', function (e) {
+        var inp = e.target.closest('input[data-memo-id]');
+        if (!inp) return;
+        state.notes[inp.getAttribute('data-memo-id')] = inp.value;
+        saveState();
+      });
+
+      document.getElementById('quick-add-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('quick-add-input');
+        var name = inp.value.trim();
+        if (!name) return;
+        var storeVal = document.getElementById('quick-add-store').value;
+        var isTbd = storeVal === '待挑选';
+        var item = {
+          id: 'custom-' + Date.now(),
+          isCustom: true,
+          isTbd: isTbd,
+          group: isTbd ? 'tbd' : 'custom',
+          store: storeVal,
+          storeLabel: storeVal,
+          name: name,
+          en: '',
+          ko: '',
+          refPrice: null,
+          img: null,
+          origImg: null,
+          tip: ''
+        };
+        state.custom.push(item);
+        saveState();
+        inp.value = '';
+        render();
+        showToast('已加入：' + name);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        if (!window.confirm('重置所有已买勾选、数量和价格记录？（备注和新增项会保留）')) return;
+        state.done = {};
+        state.qty = {};
+        state.prices = {};
+        saveState();
+        render();
+        showToast('已重置');
+      });
+
+      /* Lightbox events */
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      document.getElementById('lb-backdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.getElementById('lb-prev').addEventListener('click', function () { stepLightbox(-1); });
+      document.getElementById('lb-next').addEventListener('click', function () { stepLightbox(1); });
+      document.getElementById('lb-btn-crop').addEventListener('click', function () {
+        var it = getAllItems().find(function (x) { return x.id === lbItemId; });
+        if (!it) return;
+        lbOrig = false;
+        renderLightbox(it);
+      });
+      document.getElementById('lb-btn-orig').addEventListener('click', function () {
+        var it = getAllItems().find(function (x) { return x.id === lbItemId; });
+        if (!it || !it.origImg) return;
+        lbOrig = true;
+        renderLightbox(it);
+      });
+      document.getElementById('lb-copy').addEventListener('click', function () {
+        var it = getAllItems().find(function (x) { return x.id === lbItemId; });
+        if (!it) return;
+        copyText(it.ko || it.name, '已复制：' + (it.ko || it.name));
+      });
+      document.getElementById('lb-done').addEventListener('click', function () {
+        if (!lbItemId) return;
+        state.done[lbItemId] = !state.done[lbItemId];
+        saveState();
+        render();
+        var it = getAllItems().find(function (x) { return x.id === lbItemId; });
+        if (it) renderLightbox(it);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lbItemId) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
